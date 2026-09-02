@@ -1,0 +1,527 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-09-02",
+  "title": "后端知识交互式学习站 · 知识地图",
+  "audience": "已掌握至少一门编程语言基础语法、后端零基础的学习者",
+  "levels": {
+    "L1": "基础认知（初级）",
+    "L2": "原理与实战（中级）",
+    "L3": "架构设计与权衡（高级）"
+  },
+  "modules": [
+    {
+      "id": "net",
+      "name": "01-计算机网络",
+      "dir": "01-network",
+      "type": "skeleton",
+      "color": "#3b82f6",
+      "summary": "从输入 URL 到全球加速：请求的完整旅程",
+      "chapters": [
+        {
+          "id": "net-ch1",
+          "title": "一次请求的旅程",
+          "points": [
+            { "id": "net-overview", "title": "从输入 URL 到页面显示", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "net-dns", "title": "DNS：域名如何变成 IP", "level": "L1", "prerequisites": ["net-overview"], "estMinutes": 10 },
+            { "id": "net-http-basics", "title": "HTTP 报文、方法与状态码", "level": "L1", "prerequisites": ["net-overview"], "estMinutes": 15 },
+            { "id": "net-http-versions", "title": "HTTP/1.1、HTTP/2 与 HTTP/3 演进", "level": "L2", "prerequisites": ["net-http-basics"], "estMinutes": 15 }
+          ]
+        },
+        {
+          "id": "net-ch2",
+          "title": "传输层：TCP 与 UDP",
+          "points": [
+            { "id": "net-tcp-handshake", "title": "TCP 三次握手", "level": "L1", "prerequisites": ["net-overview"], "estMinutes": 12 },
+            { "id": "net-tcp-wave", "title": "TCP 四次挥手与 TIME_WAIT", "level": "L2", "prerequisites": ["net-tcp-handshake"], "estMinutes": 15 },
+            { "id": "net-tcp-reliable", "title": "重传、滑动窗口与拥塞控制", "level": "L2", "prerequisites": ["net-tcp-handshake"], "estMinutes": 20 },
+            { "id": "net-udp-quic", "title": "UDP 与 QUIC", "level": "L2", "prerequisites": ["net-tcp-handshake", "net-http-versions"], "estMinutes": 15 }
+          ]
+        },
+        {
+          "id": "net-ch3",
+          "title": "网络互联与加速",
+          "points": [
+            { "id": "net-ip-basics", "title": "IP 地址与子网", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "net-nat", "title": "NAT：内网如何访问公网", "level": "L1", "prerequisites": ["net-ip-basics"], "estMinutes": 10 },
+            { "id": "net-routing", "title": "路由与转发", "level": "L2", "prerequisites": ["net-ip-basics"], "estMinutes": 12 },
+            { "id": "net-cdn", "title": "CDN 内容分发网络", "level": "L2", "prerequisites": ["net-dns", "net-http-basics"], "estMinutes": 12 }
+          ]
+        },
+        {
+          "id": "net-ch4",
+          "title": "安全连接与接入扩展",
+          "points": [
+            { "id": "net-tls", "title": "HTTPS 与 TLS 握手", "level": "L2", "prerequisites": ["net-http-basics", "net-tcp-handshake"], "estMinutes": 18 },
+            { "id": "net-websocket", "title": "WebSocket 与服务端推送", "level": "L2", "prerequisites": ["net-http-basics"], "estMinutes": 12 },
+            { "id": "net-lb", "title": "负载均衡：四层与七层", "level": "L3", "prerequisites": ["net-ip-basics", "net-http-basics"], "estMinutes": 20 },
+            { "id": "net-gslb", "title": "全局负载均衡与多机房接入", "level": "L3", "prerequisites": ["net-dns", "net-lb"], "estMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os",
+      "name": "02-操作系统",
+      "dir": "02-os",
+      "type": "skeleton",
+      "color": "#10b981",
+      "summary": "进程、内存与 I/O：服务运行的底座",
+      "chapters": [
+        {
+          "id": "os-ch1",
+          "title": "进程与线程",
+          "points": [
+            { "id": "os-process-thread", "title": "进程与线程", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "os-context-switch", "title": "上下文切换与进程调度", "level": "L2", "prerequisites": ["os-process-thread"], "estMinutes": 15 },
+            { "id": "os-ipc", "title": "进程间通信 IPC", "level": "L2", "prerequisites": ["os-process-thread"], "estMinutes": 15 },
+            { "id": "os-fork", "title": "fork 与写时复制", "level": "L2", "prerequisites": ["os-process-thread"], "estMinutes": 12 }
+          ]
+        },
+        {
+          "id": "os-ch2",
+          "title": "内存管理",
+          "points": [
+            { "id": "os-virtual-memory", "title": "虚拟内存与地址空间", "level": "L1", "prerequisites": ["os-process-thread"], "estMinutes": 15 },
+            { "id": "os-page-table", "title": "分页、页表与 TLB", "level": "L2", "prerequisites": ["os-virtual-memory"], "estMinutes": 15 },
+            { "id": "os-memory-alloc", "title": "内存分配器与内存池", "level": "L2", "prerequisites": ["os-virtual-memory"], "estMinutes": 15 },
+            { "id": "os-oom", "title": "OOM：服务为何被杀", "level": "L3", "prerequisites": ["os-page-table", "os-memory-alloc"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "os-ch3",
+          "title": "文件与 I/O",
+          "points": [
+            { "id": "os-file-io", "title": "文件描述符与文件 I/O", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "os-io-model", "title": "五种 I/O 模型与 epoll", "level": "L2", "prerequisites": ["os-file-io"], "estMinutes": 20 },
+            { "id": "os-zero-copy", "title": "零拷贝：sendfile 与 mmap", "level": "L2", "prerequisites": ["os-file-io"], "estMinutes": 15 },
+            { "id": "os-io-arch", "title": "Reactor 与 Proactor 模型", "level": "L3", "prerequisites": ["os-io-model"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "os-ch4",
+          "title": "并发与同步",
+          "points": [
+            { "id": "os-lock", "title": "锁与临界区", "level": "L1", "prerequisites": ["os-process-thread"], "estMinutes": 12 },
+            { "id": "os-deadlock", "title": "死锁：条件与避免", "level": "L2", "prerequisites": ["os-lock"], "estMinutes": 15 },
+            { "id": "os-concurrency-model", "title": "并发模型选型：线程池、协程与事件循环", "level": "L3", "prerequisites": ["os-io-arch", "os-lock"], "estMinutes": 25 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "name": "03-数据库与存储",
+      "dir": "03-database",
+      "type": "skeleton",
+      "color": "#f59e0b",
+      "summary": "从一条 SQL 到分库分表：数据如何被存取",
+      "chapters": [
+        {
+          "id": "db-ch1",
+          "title": "关系数据库基础",
+          "points": [
+            { "id": "db-rdbms", "title": "关系模型与 SQL 入门", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "db-index", "title": "索引与 B+ 树", "level": "L1", "prerequisites": ["db-rdbms"], "estMinutes": 15 },
+            { "id": "db-txn", "title": "事务与 ACID", "level": "L1", "prerequisites": ["db-rdbms"], "estMinutes": 12 },
+            { "id": "db-isolation", "title": "隔离级别与并发异常", "level": "L2", "prerequisites": ["db-txn"], "estMinutes": 15 }
+          ]
+        },
+        {
+          "id": "db-ch2",
+          "title": "存储引擎内幕",
+          "points": [
+            { "id": "db-btree-lsm", "title": "B+ 树 vs LSM 树", "level": "L2", "prerequisites": ["db-index"], "estMinutes": 15 },
+            { "id": "db-mvcc", "title": "MVCC 多版本并发控制", "level": "L2", "prerequisites": ["db-isolation"], "estMinutes": 15 },
+            { "id": "db-wal", "title": "WAL 与崩溃恢复", "level": "L2", "prerequisites": ["db-txn"], "estMinutes": 15 },
+            { "id": "db-column", "title": "列式存储与 OLAP", "level": "L2", "prerequisites": ["db-rdbms"], "estMinutes": 12 }
+          ]
+        },
+        {
+          "id": "db-ch3",
+          "title": "查询优化与水平扩展",
+          "points": [
+            { "id": "db-sql-opt", "title": "执行计划与慢查询优化", "level": "L2", "prerequisites": ["db-index"], "estMinutes": 15 },
+            { "id": "db-locks", "title": "数据库锁与死锁排查", "level": "L2", "prerequisites": ["db-isolation"], "estMinutes": 15 },
+            { "id": "db-sharding", "title": "分库分表", "level": "L3", "prerequisites": ["db-index", "db-rdbms"], "estMinutes": 25 }
+          ]
+        },
+        {
+          "id": "db-ch4",
+          "title": "复制与存储生态",
+          "points": [
+            { "id": "db-replication", "title": "主从复制与读写分离", "level": "L1", "prerequisites": ["db-txn"], "estMinutes": 12 },
+            { "id": "db-nosql", "title": "NoSQL 家族", "level": "L2", "prerequisites": ["db-rdbms"], "estMinutes": 15 },
+            { "id": "db-cap", "title": "CAP 与存储选型", "level": "L3", "prerequisites": ["db-replication", "db-nosql"], "estMinutes": 20 },
+            { "id": "db-newsql", "title": "分布式事务与 NewSQL", "level": "L3", "prerequisites": ["db-cap"], "estMinutes": 25 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cache",
+      "name": "04-缓存",
+      "dir": "04-cache",
+      "type": "skeleton",
+      "color": "#ef4444",
+      "summary": "用空间换时间：缓存思维、三大问题与 Redis 实战",
+      "chapters": [
+        {
+          "id": "cache-ch1",
+          "title": "缓存思维",
+          "points": [
+            { "id": "cache-why", "title": "为什么需要缓存", "level": "L1", "prerequisites": [], "estMinutes": 10 },
+            { "id": "cache-pattern", "title": "旁路缓存与读写模式", "level": "L1", "prerequisites": ["cache-why"], "estMinutes": 12 },
+            { "id": "cache-local", "title": "本地缓存与分布式缓存", "level": "L1", "prerequisites": ["cache-why"], "estMinutes": 10 }
+          ]
+        },
+        {
+          "id": "cache-ch2",
+          "title": "缓存三大经典问题",
+          "points": [
+            { "id": "cache-penetration", "title": "缓存穿透", "level": "L2", "prerequisites": ["cache-pattern"], "estMinutes": 12 },
+            { "id": "cache-breakdown", "title": "缓存击穿", "level": "L2", "prerequisites": ["cache-pattern"], "estMinutes": 12 },
+            { "id": "cache-avalanche", "title": "缓存雪崩", "level": "L2", "prerequisites": ["cache-pattern"], "estMinutes": 12 },
+            { "id": "cache-consistency", "title": "缓存与数据库一致性", "level": "L2", "prerequisites": ["cache-pattern"], "estMinutes": 15 }
+          ]
+        },
+        {
+          "id": "cache-ch3",
+          "title": "淘汰、过滤与多级架构",
+          "points": [
+            { "id": "cache-ttl", "title": "过期时间与删除策略", "level": "L1", "prerequisites": ["cache-pattern"], "estMinutes": 10 },
+            { "id": "cache-eviction", "title": "LRU、LFU 与 FIFO 淘汰", "level": "L2", "prerequisites": ["cache-ttl"], "estMinutes": 15 },
+            { "id": "cache-bloom", "title": "布隆过滤器", "level": "L2", "prerequisites": ["cache-penetration"], "estMinutes": 12 },
+            { "id": "cache-multilevel", "title": "多级缓存架构", "level": "L3", "prerequisites": ["cache-local", "cache-eviction"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "cache-ch4",
+          "title": "Redis 实战",
+          "points": [
+            { "id": "cache-redis-data", "title": "Redis 数据结构与场景", "level": "L2", "prerequisites": ["cache-pattern"], "estMinutes": 15 },
+            { "id": "cache-redis-persist", "title": "RDB 与 AOF 持久化", "level": "L2", "prerequisites": ["cache-redis-data"], "estMinutes": 15 },
+            { "id": "cache-redis-cluster", "title": "Redis 集群与分片", "level": "L3", "prerequisites": ["cache-redis-data"], "estMinutes": 20 },
+            { "id": "cache-redis-lock", "title": "分布式锁与 Redlock 争议", "level": "L3", "prerequisites": ["cache-redis-data"], "estMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mq",
+      "name": "05-消息队列",
+      "dir": "05-mq",
+      "type": "skeleton",
+      "color": "#8b5cf6",
+      "summary": "异步的艺术：削峰解耦、可靠投递与积压治理",
+      "chapters": [
+        {
+          "id": "mq-ch1",
+          "title": "为什么需要消息队列",
+          "points": [
+            { "id": "mq-why", "title": "削峰、解耦、异步", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "mq-model", "title": "点对点与发布订阅", "level": "L1", "prerequisites": ["mq-why"], "estMinutes": 10 },
+            { "id": "mq-selection", "title": "消息队列选型", "level": "L2", "prerequisites": ["mq-model"], "estMinutes": 15 }
+          ]
+        },
+        {
+          "id": "mq-ch2",
+          "title": "核心机制",
+          "points": [
+            { "id": "mq-partition", "title": "分区与消费者组", "level": "L2", "prerequisites": ["mq-model"], "estMinutes": 15 },
+            { "id": "mq-ack", "title": "消息确认与重试", "level": "L2", "prerequisites": ["mq-partition"], "estMinutes": 12 },
+            { "id": "mq-order", "title": "消息顺序性保证", "level": "L2", "prerequisites": ["mq-partition"], "estMinutes": 12 },
+            { "id": "mq-duplicate", "title": "至少一次与幂等去重", "level": "L2", "prerequisites": ["mq-ack"], "estMinutes": 12 }
+          ]
+        },
+        {
+          "id": "mq-ch3",
+          "title": "可靠性工程",
+          "points": [
+            { "id": "mq-reliable-delivery", "title": "消息不丢失全链路", "level": "L2", "prerequisites": ["mq-ack", "mq-duplicate"], "estMinutes": 15 },
+            { "id": "mq-backlog", "title": "消息积压处理", "level": "L2", "prerequisites": ["mq-partition"], "estMinutes": 12 },
+            { "id": "mq-delay", "title": "延迟消息与定时任务", "level": "L2", "prerequisites": ["mq-partition"], "estMinutes": 10 },
+            { "id": "mq-transactional", "title": "事务消息与本地消息表", "level": "L3", "prerequisites": ["mq-reliable-delivery"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "mq-ch4",
+          "title": "存储与架构",
+          "points": [
+            { "id": "mq-storage", "title": "Kafka 存储原理", "level": "L2", "prerequisites": ["mq-partition"], "estMinutes": 15 },
+            { "id": "mq-pushpull", "title": "推模式与拉模式", "level": "L2", "prerequisites": ["mq-model"], "estMinutes": 10 },
+            { "id": "mq-event-driven", "title": "事件驱动架构与 Saga", "level": "L3", "prerequisites": ["mq-transactional"], "estMinutes": 20 },
+            { "id": "mq-cdc", "title": "CDC 变更数据捕获", "level": "L3", "prerequisites": ["mq-storage"], "estMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dist",
+      "name": "06-分布式系统",
+      "dir": "06-distributed",
+      "type": "skeleton",
+      "color": "#06b6d4",
+      "summary": "单机之外的世界：一致性、共识与容错",
+      "chapters": [
+        {
+          "id": "dist-ch1",
+          "title": "分布式基石",
+          "points": [
+            { "id": "dist-why", "title": "从单机到分布式", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "dist-clock", "title": "时钟与事件排序", "level": "L2", "prerequisites": ["dist-why"], "estMinutes": 12 },
+            { "id": "dist-consistent-hash", "title": "一致性哈希", "level": "L2", "prerequisites": ["dist-why"], "estMinutes": 15 },
+            { "id": "dist-rpc", "title": "RPC 远程调用", "level": "L2", "prerequisites": ["dist-why"], "estMinutes": 12 }
+          ]
+        },
+        {
+          "id": "dist-ch2",
+          "title": "一致性与共识",
+          "points": [
+            { "id": "dist-consistency-model", "title": "一致性模型", "level": "L2", "prerequisites": ["dist-why"], "estMinutes": 15 },
+            { "id": "dist-quorum", "title": "Quorum 过半机制", "level": "L2", "prerequisites": ["dist-consistency-model"], "estMinutes": 15 },
+            { "id": "dist-raft", "title": "Raft 共识算法", "level": "L3", "prerequisites": ["dist-quorum"], "estMinutes": 25 },
+            { "id": "dist-2pc", "title": "两阶段提交与 TCC", "level": "L3", "prerequisites": ["dist-consistency-model"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "dist-ch3",
+          "title": "容错设计",
+          "points": [
+            { "id": "dist-failover", "title": "故障检测与主从切换", "level": "L2", "prerequisites": ["dist-quorum"], "estMinutes": 12 },
+            { "id": "dist-retry", "title": "超时、重试与退避", "level": "L2", "prerequisites": ["dist-rpc"], "estMinutes": 12 },
+            { "id": "dist-idempotent", "title": "幂等设计", "level": "L2", "prerequisites": ["dist-retry"], "estMinutes": 12 },
+            { "id": "dist-split-brain", "title": "脑裂与过半提交", "level": "L3", "prerequisites": ["dist-failover", "dist-quorum"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "dist-ch4",
+          "title": "规模化演进",
+          "points": [
+            { "id": "dist-config", "title": "配置中心", "level": "L2", "prerequisites": ["dist-why"], "estMinutes": 10 },
+            { "id": "dist-cell", "title": "异地多活与单元化", "level": "L3", "prerequisites": ["dist-split-brain"], "estMinutes": 25 },
+            { "id": "dist-gossip", "title": "Gossip 协议", "level": "L3", "prerequisites": ["dist-clock"], "estMinutes": 15 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "name": "07-微服务与架构设计",
+      "dir": "07-microservice",
+      "type": "skeleton",
+      "color": "#ec4899",
+      "summary": "从单体到微服务：拆分、治理、可观测与权衡",
+      "chapters": [
+        {
+          "id": "arch-ch1",
+          "title": "架构演进",
+          "points": [
+            { "id": "arch-evolution", "title": "从单体到微服务", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "arch-api", "title": "API 设计与 REST", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "arch-microservice", "title": "服务拆分与 DDD 入门", "level": "L2", "prerequisites": ["arch-evolution"], "estMinutes": 20 },
+            { "id": "arch-gateway", "title": "API 网关", "level": "L2", "prerequisites": ["arch-api", "arch-evolution"], "estMinutes": 15 }
+          ]
+        },
+        {
+          "id": "arch-ch2",
+          "title": "服务治理",
+          "points": [
+            { "id": "arch-registry", "title": "服务注册与发现", "level": "L2", "prerequisites": ["arch-microservice"], "estMinutes": 15 },
+            { "id": "arch-lb-client", "title": "客户端负载均衡", "level": "L2", "prerequisites": ["arch-registry"], "estMinutes": 12 },
+            { "id": "arch-circuit", "title": "熔断、降级与舱壁隔离", "level": "L2", "prerequisites": ["dist-retry"], "estMinutes": 15 },
+            { "id": "arch-ratelimit", "title": "限流算法", "level": "L2", "prerequisites": [], "estMinutes": 15 }
+          ]
+        },
+        {
+          "id": "arch-ch3",
+          "title": "可观测性",
+          "points": [
+            { "id": "arch-observability", "title": "可观测性三支柱", "level": "L2", "prerequisites": ["arch-microservice"], "estMinutes": 15 },
+            { "id": "arch-tracing", "title": "分布式链路追踪", "level": "L2", "prerequisites": ["arch-observability"], "estMinutes": 12 },
+            { "id": "arch-slo", "title": "SLO 与错误预算", "level": "L3", "prerequisites": ["arch-observability"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "arch-ch4",
+          "title": "设计方法论",
+          "points": [
+            { "id": "arch-highavail", "title": "高可用设计方法论", "level": "L3", "prerequisites": ["arch-circuit", "db-replication"], "estMinutes": 25 },
+            { "id": "arch-scalability", "title": "无状态与水平扩展", "level": "L3", "prerequisites": ["arch-evolution", "dist-consistent-hash"], "estMinutes": 20 },
+            { "id": "arch-tradeoff", "title": "架构权衡与 ADR", "level": "L3", "prerequisites": ["arch-microservice"], "estMinutes": 20 },
+            { "id": "arch-api-versioning", "title": "API 版本与兼容性", "level": "L2", "prerequisites": ["arch-api"], "estMinutes": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec",
+      "name": "08-安全与稳定性",
+      "dir": "08-security",
+      "type": "skeleton",
+      "color": "#84cc16",
+      "summary": "攻防与止损：认证授权、密码学、发布与应急",
+      "chapters": [
+        {
+          "id": "sec-ch1",
+          "title": "Web 安全",
+          "points": [
+            { "id": "sec-authn", "title": "认证：Session 与 JWT", "level": "L1", "prerequisites": [], "estMinutes": 15 },
+            { "id": "sec-authz", "title": "授权与 RBAC", "level": "L1", "prerequisites": ["sec-authn"], "estMinutes": 12 },
+            { "id": "sec-owasp", "title": "OWASP Top 10 全景", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "sec-injection", "title": "SQL 注入、XSS 与 CSRF", "level": "L2", "prerequisites": ["sec-owasp", "db-rdbms"], "estMinutes": 18 }
+          ]
+        },
+        {
+          "id": "sec-ch2",
+          "title": "密码学与数据安全",
+          "points": [
+            { "id": "sec-hash", "title": "哈希、加盐与密码存储", "level": "L2", "prerequisites": [], "estMinutes": 12 },
+            { "id": "sec-encrypt", "title": "对称与非对称加密", "level": "L2", "prerequisites": ["sec-hash"], "estMinutes": 15 },
+            { "id": "sec-secrets", "title": "密钥与敏感数据管理", "level": "L2", "prerequisites": ["sec-encrypt"], "estMinutes": 12 }
+          ]
+        },
+        {
+          "id": "sec-ch3",
+          "title": "发布与稳定性",
+          "points": [
+            { "id": "sec-graceful", "title": "优雅停机与无损发布", "level": "L2", "prerequisites": [], "estMinutes": 12 },
+            { "id": "sec-release", "title": "灰度发布与回滚", "level": "L2", "prerequisites": ["sec-graceful"], "estMinutes": 12 },
+            { "id": "sec-capacity", "title": "容量规划与压测", "level": "L3", "prerequisites": ["arch-ratelimit"], "estMinutes": 20 },
+            { "id": "sec-oncall", "title": "故障应急与复盘", "level": "L3", "prerequisites": ["sec-release"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "sec-ch4",
+          "title": "纵深防御",
+          "points": [
+            { "id": "sec-ddos", "title": "DDoS 攻击与防护", "level": "L2", "prerequisites": [], "estMinutes": 12 },
+            { "id": "sec-waf", "title": "WAF 与反爬虫", "level": "L2", "prerequisites": ["sec-owasp"], "estMinutes": 12 },
+            { "id": "sec-audit", "title": "最小权限与安全审计", "level": "L1", "prerequisites": [], "estMinutes": 10 },
+            { "id": "sec-zero-trust", "title": "零信任架构", "level": "L3", "prerequisites": ["sec-authn", "sec-authz"], "estMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "09-Java与Spring",
+      "dir": "09-java-spring",
+      "type": "language",
+      "color": "#f97316",
+      "summary": "JVM、并发与 Spring 生态：Java 后端主线",
+      "chapters": [
+        {
+          "id": "java-ch1",
+          "title": "JVM",
+          "points": [
+            { "id": "java-jvm-memory", "title": "JVM 内存区域", "level": "L2", "prerequisites": ["os-virtual-memory"], "estMinutes": 18 },
+            { "id": "java-gc", "title": "垃圾回收与收集器", "level": "L2", "prerequisites": ["java-jvm-memory"], "estMinutes": 20 },
+            { "id": "java-classload", "title": "类加载与双亲委派", "level": "L2", "prerequisites": [], "estMinutes": 12 },
+            { "id": "java-jvm-tuning", "title": "JVM 调优与 OOM 排查", "level": "L3", "prerequisites": ["java-gc", "os-oom"], "estMinutes": 25 }
+          ]
+        },
+        {
+          "id": "java-ch2",
+          "title": "Java 并发",
+          "points": [
+            { "id": "java-thread", "title": "线程与线程池", "level": "L1", "prerequisites": ["os-process-thread"], "estMinutes": 15 },
+            { "id": "java-jmm", "title": "Java 内存模型与 volatile", "level": "L2", "prerequisites": ["java-thread"], "estMinutes": 18 },
+            { "id": "java-lock", "title": "synchronized 与 AQS", "level": "L2", "prerequisites": ["java-jmm", "os-lock"], "estMinutes": 20 },
+            { "id": "java-virtual-thread", "title": "虚拟线程", "level": "L3", "prerequisites": ["java-thread", "os-concurrency-model"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "java-ch3",
+          "title": "Spring 生态",
+          "points": [
+            { "id": "spring-ioc", "title": "IoC 与依赖注入", "level": "L1", "prerequisites": [], "estMinutes": 15 },
+            { "id": "spring-bean-lifecycle", "title": "Bean 生命周期与循环依赖", "level": "L2", "prerequisites": ["spring-ioc"], "estMinutes": 18 },
+            { "id": "spring-tx", "title": "Spring 事务与失效场景", "level": "L2", "prerequisites": ["spring-bean-lifecycle", "db-txn"], "estMinutes": 15 },
+            { "id": "spring-cloud", "title": "Spring Cloud 微服务落地", "level": "L3", "prerequisites": ["spring-ioc", "arch-registry"], "estMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "name": "10-Go",
+      "dir": "10-go",
+      "type": "language",
+      "color": "#14b8a6",
+      "summary": "并发即语言本能：Goroutine、GMP 与运行时",
+      "chapters": [
+        {
+          "id": "go-ch1",
+          "title": "Go 并发",
+          "points": [
+            { "id": "go-goroutine", "title": "Goroutine 与并发单元", "level": "L1", "prerequisites": ["os-process-thread"], "estMinutes": 12 },
+            { "id": "go-channel", "title": "Channel 与 CSP 模型", "level": "L2", "prerequisites": ["go-goroutine"], "estMinutes": 15 },
+            { "id": "go-sync", "title": "sync 并发原语", "level": "L2", "prerequisites": ["go-goroutine"], "estMinutes": 12 },
+            { "id": "go-context", "title": "Context 与取消传播", "level": "L2", "prerequisites": ["go-goroutine", "dist-retry"], "estMinutes": 15 }
+          ]
+        },
+        {
+          "id": "go-ch2",
+          "title": "Go 运行时",
+          "points": [
+            { "id": "go-gmp", "title": "GMP 调度模型", "level": "L3", "prerequisites": ["go-goroutine", "os-context-switch"], "estMinutes": 25 },
+            { "id": "go-gc", "title": "Go GC 与三色标记", "level": "L2", "prerequisites": ["java-gc"], "estMinutes": 18 },
+            { "id": "go-memory", "title": "内存分配与逃逸分析", "level": "L2", "prerequisites": ["os-memory-alloc"], "estMinutes": 15 },
+            { "id": "go-pprof", "title": "pprof 性能分析", "level": "L3", "prerequisites": ["go-gmp", "go-memory"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "go-ch3",
+          "title": "Go 工程实践",
+          "points": [
+            { "id": "go-http", "title": "net/http 与 Web 服务", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "go-error", "title": "错误处理与 errors 包", "level": "L2", "prerequisites": [], "estMinutes": 12 },
+            { "id": "go-interface", "title": "接口与组合", "level": "L2", "prerequisites": [], "estMinutes": 15 },
+            { "id": "go-micro", "title": "Go 微服务生态", "level": "L3", "prerequisites": ["go-http", "arch-microservice"], "estMinutes": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py",
+      "name": "11-Python与Node",
+      "dir": "11-python-node",
+      "type": "language",
+      "color": "#eab308",
+      "summary": "脚本语言的两种后端形态：协程、事件循环与选型",
+      "chapters": [
+        {
+          "id": "py-ch1",
+          "title": "Python 后端",
+          "points": [
+            { "id": "py-framework", "title": "Python Web 框架分层", "level": "L1", "prerequisites": [], "estMinutes": 12 },
+            { "id": "py-gil", "title": "GIL 与多线程限制", "level": "L2", "prerequisites": ["os-process-thread"], "estMinutes": 15 },
+            { "id": "py-asyncio", "title": "asyncio 与协程", "level": "L2", "prerequisites": ["py-gil", "os-io-model"], "estMinutes": 18 },
+            { "id": "py-asgi", "title": "WSGI 到 ASGI 演进", "level": "L3", "prerequisites": ["py-asyncio", "py-framework"], "estMinutes": 18 }
+          ]
+        },
+        {
+          "id": "py-ch2",
+          "title": "Node 后端",
+          "points": [
+            { "id": "node-loop", "title": "Node 事件循环", "level": "L1", "prerequisites": [], "estMinutes": 15 },
+            { "id": "node-async", "title": "Promise 与 async-await", "level": "L2", "prerequisites": ["node-loop"], "estMinutes": 15 },
+            { "id": "node-cluster", "title": "cluster 与 worker_threads", "level": "L2", "prerequisites": ["node-loop", "os-process-thread"], "estMinutes": 15 },
+            { "id": "node-stream", "title": "Stream 流式处理", "level": "L2", "prerequisites": ["node-loop"], "estMinutes": 15 }
+          ]
+        },
+        {
+          "id": "py-ch3",
+          "title": "工程与选型",
+          "points": [
+            { "id": "node-typescript", "title": "TypeScript 后端实践", "level": "L2", "prerequisites": ["node-async"], "estMinutes": 12 },
+            { "id": "py-deploy", "title": "Python 部署实践", "level": "L2", "prerequisites": ["py-asgi"], "estMinutes": 15 },
+            { "id": "node-deploy", "title": "Node 部署与优雅退出", "level": "L2", "prerequisites": ["node-cluster", "sec-graceful"], "estMinutes": 15 },
+            { "id": "py-node-selection", "title": "后端语言选型", "level": "L3", "prerequisites": ["py-gil", "node-loop", "go-goroutine"], "estMinutes": 20 }
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": { "total": 157, "L1": 33, "L2": 90, "L3": 34 }
+}
