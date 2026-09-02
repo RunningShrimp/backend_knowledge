@@ -18,7 +18,8 @@
   function $(id) { return document.getElementById(id); }
 
   function apply() {
-    view.k = Math.max(MIN_SCALE, Math.min(MAX_SCALE, view.k));
+    // 0.3–3x 的范围钳制只作用于交互缩放（zoomAt）；适配容器/初始适配的结果直接生效，
+    // 否则小屏 contain 适配值（可低至 ~0.12）会被强抬到 0.3 造成内容溢出错位
     if (vpG) vpG.setAttribute('transform', 'translate(' + view.x + ',' + view.y + ') scale(' + view.k + ')');
     var label = $('mm-zoom-label');
     if (label) label.textContent = Math.round(view.k * 100) + '%';
@@ -42,16 +43,23 @@
     apply();
   }
 
-  /* 初始适配：与 fit() 等价并水平+垂直居中；桌面端缩放取 min(适配值, 0.8) 保证节点可读，移动端保持适配值 */
+  /* 初始适配：按内容实际包围盒计算并水平+垂直居中。
+     桌面端取 min(高度适配值, 0.8)：内容填满画布高度、无大片留白且节点文字可读（宽度超出部分可平移）；
+     移动端保持 contain 适配值（整图可见，可缩放平移）。「适配容器」按钮仍为完整 contain 适配。 */
   function initialFit() {
-    var s = svgSize(), b = boxSize();
-    if (!s.w || !s.h || !b.w || !b.h) return;
-    var k = Math.min(b.w / s.w, b.h / s.h);
+    if (!vpG || !vpG.getBBox) return;
+    var b = boxSize();
+    if (!b.w || !b.h) return;
+    var bbox;
+    try { bbox = vpG.getBBox(); } catch (e) { return; }
+    if (!bbox.width || !bbox.height) return;
     var isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-    if (!isMobile) k = Math.min(k, 0.8);
+    var k = isMobile
+      ? Math.min(b.w / bbox.width, b.h / bbox.height)
+      : Math.min(b.h / bbox.height, 0.8);
     view.k = k;
-    view.x = (b.w - s.w * view.k) / 2;
-    view.y = (b.h - s.h * view.k) / 2;
+    view.x = b.w / 2 - (bbox.x + bbox.width / 2) * k;
+    view.y = b.h / 2 - (bbox.y + bbox.height / 2) * k;
     apply();
   }
 
