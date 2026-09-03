@@ -3,6 +3,12 @@ id: go-context
 title: Context 与取消传播
 module: 10-Go
 level: L2
+hot2026: false
+sources:
+  - name: Golang 社招面经集合 - 牛客网
+    url: https://www.nowcoder.com/discuss/842908696819593216
+  - name: Golang面试题 - 小林coding
+    url: https://www.xiaolincoding.com/interview/golang.html
 oneLiner: 携带取消信号与请求元数据，沿调用链向下传播超时与退出
 prerequisites: [go-goroutine, dist-retry]
 links:

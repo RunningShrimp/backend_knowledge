@@ -3,6 +3,7 @@ id: dist-raft
 title: Raft 共识算法
 module: 06-分布式系统
 level: L3
+hot2026: false
 oneLiner: 选主、复制日志、过半提交三步走,让多数派对操作顺序达成一致
 prerequisites: [dist-quorum]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: Raft 如何保证已提交的日志在新主上任后不丢?
   points: 选举限制要求候选人日志不比投票者旧才能获票,因此新主必然包含全部已提交条目;旧任期条目不能靠计数直接提交,须由当前任期条目间接带提交
+sources:
+  - name: Raft 官网
+    url: https://raft.github.io/
+  - name: MIT 6.824/6.5840 Lab：Raft
+    url: https://pdos.csail.mit.edu/6.824/labs/lab-raft1.html
 ---
 
 ## 生活类比
@@ -65,6 +71,8 @@ interview:
 **日志复制**:所有写请求先到 Leader,它把命令追加为一条日志,并行转发给各 Follower;当**连同自己在内过半节点**确认写入,该条目被提交,Leader 通知大家应用到状态机,再回复客户端成功。这层过半确认正是上一节 Quorum 的直接应用。
 
 **安全性**是 Raft 最容易被面试官追问的部分:Leader 更替时,「选举限制」保证新主拥有全部已提交日志——因为日志落后的人拉不到过半票。但有一条微妙规则:**Leader 不能仅凭过半计数去直接提交旧任期的日志条目**,必须等自己任期的条目提交时将其间接带过。经典论文用反例证明:跳过这条规则,一条已被复制到多数节点但未提交的旧条目,可能在换主后被覆盖,已回复客户端的数据就丢了。Raft 通过「当前任期条目带提交旧条目」堵死这个洞,这也是它对 Paxos 最著名的一次工程化补全。
+
+> 截至 2026-09：2026 版面试资料已把 Raft 直接挂到 etcd 与 Kubernetes 的底层实现上提问，「etcd、K8s 底层都用 Raft 保证一致性」已成高频真题；这一云原生载体的新问法，以及 etcd 提供的 lease、watch、选举等分布式原语，见新知识点 dist-cloud-native《云原生一致性：etcd 与 Kubernetes》。
 
 ```quiz
 - type: design

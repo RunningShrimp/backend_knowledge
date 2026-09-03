@@ -3,6 +3,7 @@ id: net-lb
 title: 负载均衡：四层与七层
 module: 01-计算机网络
 level: L3
+hot2026: false
 oneLiner: 四层改包转发扛海量连接，七层读懂内容做精细路由
 prerequisites: [net-ip-basics, net-http-basics]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 四层负载均衡与七层负载均衡有什么区别？如何配合使用？
   points: 四层工作在传输层，只看 IP 与端口改写转发，性能高但不懂业务；七层解析 HTTP，可按域名、路径、Cookie 路由，灵活但开销大；生产常见两级架构，四层在前扛流量，七层在后做业务路由；配合健康检查、会话保持与多种分发算法
+sources:
+  - name: JavaGuide 面试突击版·高性能系统面试题总结
+    url: https://interview.javaguide.cn/high-performance/high-performance-system-interview-questions.html
+  - name: 稀土掘金·正向代理、反向代理和 CDN 的区别
+    url: https://juejin.cn/post/6844903800365383687
+  - name: 牛客网·计算机网络基础常考面试题题库
+    url: https://www.nowcoder.com/ta/review-network
 ---
 
 ## 生活类比

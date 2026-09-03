@@ -3,6 +3,7 @@ id: db-mvcc
 title: MVCC 多版本并发控制
 module: 03-数据库与存储
 level: L2
+hot2026: false
 oneLiner: 每行保留多个历史版本，读不加锁、读写互不阻塞
 prerequisites: [db-isolation]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: MVCC 如何做到读写不阻塞？快照从哪里来？
   points: 每行有隐藏的事务 id 与回滚指针构成版本链；事务一致性读基于 ReadView 判断版本可见性；不可见就沿回滚指针到 undo log 取旧版本；旧版本无人引用后由 purge 回收
+sources:
+  - name: JavaGuide 面试突击版：MySQL 面试题总结
+    url: https://interview.javaguide.cn/database/mysql.html
+  - name: 阿里云开发者社区：MySQL MVCC 实现原理分析
+    url: https://developer.aliyun.com/article/1699448
+  - name: 牛客：MySQL面试八股文背诵版
+    url: https://www.nowcoder.com/discuss/353158449435451392
 ---
 
 ## 生活类比

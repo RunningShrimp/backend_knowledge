@@ -3,6 +3,7 @@ id: arch-circuit
 title: 熔断、降级与舱壁隔离
 module: 07-微服务与架构设计
 level: L2
+hot2026: false
 oneLiner: 依赖持续失败时快速失败并降级，防止故障拖垮自身
 prerequisites: ["dist-retry"]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 熔断、降级、舱壁隔离分别是什么？
   points: 熔断器三态 closed、open、half-open，失败率超阈值后快速失败；降级返回兜底结果保住主流程；舱壁用线程池或信号量隔离不同依赖，防止一个依赖耗尽全部资源
+sources:
+  - name: 腾讯云开发者社区
+    url: https://cloud.tencent.com/developer/article/2442037
+  - name: Sentinel 官方文档
+    url: https://sentinelguard.io/zh-cn/docs/introduction.html
+  - name: 美团技术团队（服务容错模式）
+    url: https://tech.meituan.com/2016/11/11/service-fault-tolerant-pattern.html
 ---
 
 ## 生活类比

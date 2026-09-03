@@ -3,6 +3,14 @@ id: java-virtual-thread
 title: 虚拟线程
 module: 09-Java与Spring
 level: L3
+hot2026: true
+sources:
+  - name: OpenJDK：JEP 444 Virtual Threads（JDK 21 定稿）
+    url: https://openjdk.org/jeps/444
+  - name: 阿里云开发者社区：虚拟线程、模式匹配 switch、结构化并发、序列集合
+    url: https://developer.aliyun.com/article/1735858
+  - name: dev.to：Java 25 for Spring Boot Services: What to Turn On, What to Skip
+    url: https://dev.to/jamilxt/java-25-for-spring-boot-services-what-to-turn-on-what-to-skip-l5k
 oneLiner: 阻塞即卸载，少量载体线程驮起海量轻量任务
 prerequisites: [java-thread, os-concurrency-model]
 links:
@@ -57,6 +65,8 @@ interview:
 原理一句话：虚拟线程不再一对一映射内核线程，而是由 JVM 把大量虚拟线程**挂载**（mount）到少数载体线程（Carrier Thread）上执行。关键在「阻塞即卸载」：虚拟线程执行阻塞 I/O 时，JVM 把它的栈从载体线程上拷出来，载体线程立刻去跑别的虚拟线程；I/O 就绪后再把栈挂回任意空闲载体线程继续跑。等待的代价从「占着一条昂贵的内核线程」降为「占着一段堆内存里的栈」。
 
 于是有两条使用铁律。其一，**不要池化**：虚拟线程廉价、数量即并发，`Executors.newVirtualThreadPerTaskExecutor()` 每任务一线程才地道；要限并发用 Semaphore，而不是池子大小。其二，小心**钉住**（Pinning）：JDK 21 中在 synchronized 块内阻塞会导致载体线程无法卸载当前虚拟线程，热点路径应改用 ReentrantLock（后续 JDK 已针对性解决，以实际版本为准）。最后记住：虚拟线程不提升 CPU 密集任务——没有等待，就没有让出。
+
+截至 2026-09：虚拟线程进入成熟期——JDK 24 的 JEP 491 已解决 synchronized 块内阻塞钉住载体线程的问题，JDK 25 又定稿 Scoped Values（JEP 506）作为共享不可变数据的现代替代；上文第二条铁律的钉住风险在升级 JDK 后即成历史，面试追问的重心已转向调度原理与 pinning 的边界场景。
 
 ```quiz
 - type: scenario

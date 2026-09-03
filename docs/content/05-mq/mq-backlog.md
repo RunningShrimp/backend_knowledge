@@ -3,6 +3,14 @@ id: mq-backlog
 title: 消息积压处理
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: 牛客网：腾讯面试——大厂必问消息队列场景面试题
+    url: https://www.nowcoder.com/discuss/765502779900162048
+  - name: JavaGuide：2026 消息队列面试题总结
+    url: https://javaguide.cn/high-performance/message-queue/message-queue-interview-questions.html
+  - name: 李锋镝的博客：深度解析 Kafka Rebalance
+    url: https://www.lifengdi.com/zhong-jian-jian/4548
 oneLiner: 积压先定位消费瓶颈，再扩分区扩消费者或批量降级快速追平
 prerequisites: [mq-partition]
 links:

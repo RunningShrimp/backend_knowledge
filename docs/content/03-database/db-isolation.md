@@ -3,6 +3,7 @@ id: db-isolation
 title: 隔离级别与并发异常
 module: 03-数据库与存储
 level: L2
+hot2026: false
 oneLiner: 隔离级别决定并发事务之间能互相看见多少数据
 prerequisites: [db-txn]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 脏读、不可重复读、幻读分别是什么？InnoDB 默认什么隔离级别？
   points: 脏读是读到他人未提交的数据；不可重复读是同一行两次读值不同；幻读是同一条件两次读行数不同；InnoDB 默认 REPEATABLE READ，靠 MVCC 与间隙锁基本避免幻读
+sources:
+  - name: JavaGuide：MySQL常见面试题总结
+    url: https://javaguide.cn/database/mysql/mysql-questions-01.html
+  - name: 沉默王二：60 道 MySQL 精选面试题
+    url: https://javabetter.cn/interview/mysql-60.html
+  - name: 牛客：全牛客史上最全MySQL大厂常问面试题合集
+    url: https://www.nowcoder.com/discuss/353150719765192704
 ---
 
 ## 生活类比

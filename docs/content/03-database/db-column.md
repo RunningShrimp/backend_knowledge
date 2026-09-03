@@ -3,6 +3,7 @@ id: db-column
 title: 列式存储与 OLAP
 module: 03-数据库与存储
 level: L2
+hot2026: false
 oneLiner: 按列存储让分析查询只读需要的列，压缩率也更高
 prerequisites: [db-rdbms]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 列式存储为什么适合 OLAP？行式存储为什么适合 OLTP？
   points: 分析查询常只聚合少数列，列存只扫所需列且同列类型一致压缩率高；OLTP 高频按行取整行并增删改，行存一次读出整行、原地更新更划算
+sources:
+  - name: 阿里云 PolarDB 数据库内核月报
+    url: http://mysql.taobao.org/monthly/
+  - name: 小林coding：图解MySQL
+    url: https://www.xiaolincoding.com/mysql/
 ---
 
 ## 生活类比

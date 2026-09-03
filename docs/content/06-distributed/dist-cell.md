@@ -3,6 +3,7 @@ id: dist-cell
 title: 异地多活与单元化
 module: 06-分布式系统
 level: L3
+hot2026: false
 oneLiner: 按用户把流量与数据切成单元分布到多城市,单城故障全局可服务
 prerequisites: [dist-split-brain]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 单元化解决了异地多活的什么核心矛盾?
   points: 跨城网络延迟使全量同步与全局写都不可行;按用户分片让每个单元对归属用户「数据闭环、本单元读写」,平时低延迟无跨城依赖,故障时按单元整体切流,把一致性收敛问题限制在切流瞬间
+sources:
+  - name: PingCAP 官方文档：TiDB 最佳实践
+    url: https://docs.pingcap.com/zh/best-practices/tidb-best-practices/
+  - name: 阿里云帮助文档：应用系统同城双活演练方案
+    url: https://help.aliyun.com/zh/document_detail/2929421.html
 ---
 
 ## 生活类比

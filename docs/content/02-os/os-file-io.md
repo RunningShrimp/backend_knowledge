@@ -3,6 +3,14 @@ id: os-file-io
 title: 文件描述符与文件 I/O
 module: 02-操作系统
 level: L1
+hot2026: false
+sources:
+  - name: 小林coding：图解系统
+    url: https://www.xiaolincoding.com/os/
+  - name: JavaGuide：操作系统常见面试题
+    url: https://javaguide.cn/cs-basics/operating-system/operating-system-basic-questions-01.html
+  - name: 牛客网：【操作系统】面试题汇总
+    url: https://www.nowcoder.com/discuss/825678
 oneLiner: 用整数句柄代表打开的文件，按偏移量读写并在用完后关闭
 prerequisites: []
 links:

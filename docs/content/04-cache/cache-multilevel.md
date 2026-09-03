@@ -3,6 +3,7 @@ id: cache-multilevel
 title: 多级缓存架构
 module: 04-缓存
 level: L3
+hot2026: false
 oneLiner: 本地、分布式到源站的多层缓存逐层拦截读请求
 prerequisites: [cache-local, cache-eviction]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 为什么要做多级缓存？会引入哪些新问题？
   points: 逐层拦截让越靠近用户的层响应越快，源站压力越小；代价是层级越多一致性与失效越复杂，本地缓存实例间不一致需要短 TTL 或广播失效，还要处理热点同步、容量与回源风暴
+sources:
+  - name: 美团技术团队《缓存那些事》
+    url: https://tech.meituan.com/2017/03/17/cache-about.html
+  - name: 京东云开发者《毫秒级热 key 探测框架设计与实践》
+    url: https://developer.jdcloud.com/article/2855
+  - name: GitHub：facebook/CacheLib
+    url: https://github.com/facebook/CacheLib
 ---
 
 ## 生活类比

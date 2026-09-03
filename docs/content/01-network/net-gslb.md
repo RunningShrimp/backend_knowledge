@@ -3,6 +3,7 @@ id: net-gslb
 title: 全局负载均衡与多机房接入
 module: 01-计算机网络
 level: L3
+hot2026: false
 oneLiner: 用智能 DNS 与健康探测把用户调度到最近且可用的机房入口
 prerequisites: [net-dns, net-lb]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: GSLB 如何实现就近接入与故障切换？
   points: 智能 DNS 按用户来源 IP 与运营商返回不同机房入口；结合健康探测自动摘除故障机房；DNS TTL 决定切换生效速度；就近不是纯地理最近，要平衡容量水位与故障域；多活架构还需数据层同步支撑
+sources:
+  - name: 稀土掘金·CDN 的实现原理
+    url: https://juejin.cn/post/7332836966353092623
+  - name: JavaGuide 面试突击版·高性能系统面试题总结
+    url: https://interview.javaguide.cn/high-performance/high-performance-system-interview-questions.html
+  - name: 腾讯云开发者社区·美团点评移动端网络优化实践
+    url: https://developer.cloud.tencent.com/article/1635100
 ---
 
 ## 生活类比

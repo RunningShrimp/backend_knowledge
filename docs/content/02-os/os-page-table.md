@@ -3,6 +3,14 @@ id: os-page-table
 title: 分页、页表与 TLB
 module: 02-操作系统
 level: L2
+hot2026: false
+sources:
+  - name: kernel.org：内存管理官方文档
+    url: https://www.kernel.org/doc/html/latest/admin-guide/mm/index.html
+  - name: 小林coding：图解系统
+    url: https://www.xiaolincoding.com/os/
+  - name: GitHub：vllm-project/vllm（PagedAttention 借鉴分页）
+    url: https://github.com/vllm-project/vllm
 oneLiner: 内存按页切分，页表记录映射，TLB 缓存翻译结果加速访存
 prerequisites: [os-virtual-memory]
 links:
@@ -142,6 +150,8 @@ interview:
 但多级又带来新问题：一次翻译可能要查三级、四级表，等于一次访存变成了四五次访存，性能崩了。救场的是 TLB（Translation Lookaside Buffer，地址翻译缓存）——CPU 里专门缓存「最近用过的虚拟页号到物理页号映射」的小型高速缓存。程序访存有很强的局部性：刚访问过的数据、正在顺序遍历的数组，其页映射会反复用到，所以 TLB 命中率通常高达 99% 以上。命中时翻译一步完成；未命中才老老实实走多级查表，并把结果补进 TLB。
 
 还有一个重要分支：查页表时发现目标页根本不在物理内存（被换出或还没加载），硬件触发缺页异常（Page Fault），内核从磁盘把页调进来、更新页表再恢复执行。缺页是正常机制的一部分，COW、mmap 文件读取都靠它实现；但如果进程频繁缺页、内存在磁盘间来回倒腾，就会出现「颠簸」，这是排查服务性能劣化时要重点盯的指标。
+
+> **2026 注记（截至 2026-09）**：分页概念重新成为热门考点——AI 推理框架 vLLM 的 PagedAttention 明确借鉴操作系统分页思想管理 KV Cache：把每个请求的 KV Cache 切成固定大小的块（block），像页表一样按块分配、映射与共享，从而消解显存碎片并支持前缀复用。大模型推理成为主流后端负载后，这道老题有了新语境。
 
 ```quiz
 - type: single

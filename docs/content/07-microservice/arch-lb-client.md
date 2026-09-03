@@ -3,6 +3,7 @@ id: arch-lb-client
 title: 客户端负载均衡
 module: 07-微服务与架构设计
 level: L2
+hot2026: false
 oneLiner: 调用方从实例列表中自选节点，省去中间转发一跳
 prerequisites: ["arch-registry"]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 客户端负载均衡与服务端负载均衡的区别？
   points: 服务端 LB 有独立节点（Nginx、LVS）统一转发；客户端 LB 由调用方持有列表自己选节点（以 Ribbon、gRPC 为例）；客户端方案少一跳、去中心化，代价是 SDK 与语言绑定、策略升级困难
+sources:
+  - name: 牛客网
+    url: https://www.nowcoder.com/discuss/353159408542752768
+  - name: 腾讯云开发者社区
+    url: https://cloud.tencent.com/developer/article/2442037
+  - name: OSCHINA
+    url: https://my.oschina.net/emacs_7988370/blog/19671927
 ---
 
 ## 生活类比

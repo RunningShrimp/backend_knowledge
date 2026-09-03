@@ -3,6 +3,14 @@ id: mq-model
 title: 点对点与发布订阅
 module: 05-消息队列
 level: L1
+hot2026: false
+sources:
+  - name: 美团技术团队：消息队列设计精要
+    url: https://tech.meituan.com/2016/07/01/mq-design.html
+  - name: JavaGuide：2026 消息队列面试题总结
+    url: https://javaguide.cn/high-performance/message-queue/message-queue-interview-questions.html
+  - name: 牛客网：消息队列高频面试题
+    url: https://www.nowcoder.com/discuss/382858431475052544
 oneLiner: 点对点一条消息只被一个消费者消费，发布订阅一条消息可被多个订阅者各自消费
 prerequisites: [mq-why]
 links:

@@ -3,6 +3,7 @@ id: sec-owasp
 title: OWASP Top 10 全景
 module: 08-安全与稳定性
 level: L1
+hot2026: false
 oneLiner: OWASP Top 10 是业界公认的最常见 Web 安全风险清单
 prerequisites: []
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 说出几类你熟悉的 OWASP Top 10 风险及对应防护？
   points: 失效的访问控制、加密失败、注入、不安全设计、安全配置错误等；防护分别对应权限校验、加密存储、参数化查询、威胁建模与基线加固
+sources:
+  - name: OWASP Top 10:2025 官方 Introduction
+    url: https://owasp.org/Top10/2025/0x00_2025-Introduction/
+  - name: OWASP Top 10:2025 主页
+    url: https://owasp.org/Top10/2025/
+  - name: CSDN：OWASP Top 10 2025 最新版解读
+    url: https://blog.csdn.net/SwTesting/article/details/155574812
 ---
 
 ## 生活类比
@@ -57,6 +65,8 @@ OWASP Top 10 像医院发布的「十大常见病清单」：不是要把所有�
 理解榜单只需抓住几类代表。**失效的访问控制**常年排第一：没校验权限就放行操作，比如把订单号改一下就能看到别人的订单（越权）。**加密失败**：该加密的数据没加密，如明文存密码、明文传敏感信息。**注入**：用户输入被当成代码执行，如 SQL 注入。**安全配置错误**：默认口令没改、调试接口暴露在公网。**使用含已知漏洞的组件**：引的开源库有洞却长期不升级。
 
 Top 10 的正确用法不是背下来，而是当作**自查清单与防御优先级**：上线前逐项对照——权限有没有集中校验？密码怎么存的？查询是不是参数化的？配置有没有收敛？依赖有没有扫描？它不能覆盖全部风险，但能以极低成本挡住绝大多数常见攻击，这也是它成为行业标准参考的原因。
+
+**截至 2026-09**，标准答案需要按新版清单更新：OWASP Top 10:2025 已于 2025 年 11 月正式发布，重要变化有三处——新增 **A03「软件供应链失效」（Software Supply Chain Failures）**并直接升至第 3 位，对应 npm 投毒等依赖攻击的高发；新增 **A10「异常条件处理不当」（Mishandling of Exceptional Conditions）**，提醒开发者认真处理报错与异常路径；**SSRF（服务端请求伪造）不再单列，并入 A01「失效的访问控制」**。面试中引用 Top 10 时，应先说明自己依据的是 2025 版清单。
 
 ```quiz
 - type: multi

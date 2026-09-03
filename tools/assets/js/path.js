@@ -1,8 +1,24 @@
 /* path.js — 学习路径页逻辑
    勾选切换知识点「已学」状态；顶部总时长与完成进度实时刷新；
-   各模块计数与状态圆点随 kb:change 刷新 */
+   各模块计数与状态圆点随 kb:change 刷新；
+   「只看 2026 热点」筛选仅控制显隐，不影响进度/勾选统计 */
 (function () {
   'use strict';
+
+  /* 热点筛选：body.hot-only 由 CSS 隐藏非热点条目；
+     空 path-group / path-mod 由这里收起，避免留下空标题 */
+  function applyHotFilter() {
+    var cb = document.getElementById('path-hot-only');
+    if (!cb) return;
+    var on = cb.checked;
+    document.body.classList.toggle('hot-only', on);
+    document.querySelectorAll('.path-group').forEach(function (g) {
+      g.hidden = on && !g.querySelector('.path-item[data-hot="1"]');
+    });
+    document.querySelectorAll('.path-mod').forEach(function (m) {
+      m.hidden = on && !m.querySelector('.path-item[data-hot="1"]');
+    });
+  }
 
   function refresh() {
     var data = window.KB_DATA;
@@ -62,12 +78,17 @@
         window.KBStore.setLearned(input.getAttribute('data-learn-toggle'), input.checked);
       });
     });
-    document.addEventListener('kb:change', refresh);
+    var hotOnly = document.getElementById('path-hot-only');
+    if (hotOnly) hotOnly.addEventListener('change', applyHotFilter);
+    document.addEventListener('kb:change', function () {
+      applyHotFilter();
+      refresh();
+    });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { bind(); refresh(); });
+    document.addEventListener('DOMContentLoaded', function () { bind(); applyHotFilter(); refresh(); });
   } else {
-    bind(); refresh();
+    bind(); applyHotFilter(); refresh();
   }
 })();

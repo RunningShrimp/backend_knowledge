@@ -3,6 +3,7 @@ id: cache-redis-lock
 title: 分布式锁与 Redlock 争议
 module: 04-缓存
 level: L3
+hot2026: false
 oneLiner: 以 Redis 为例：原子加锁防死锁，释放须校验持有者
 prerequisites: [cache-redis-data]
 links:
@@ -15,6 +16,15 @@ links:
 interview:
   q: 用 Redis 实现分布式锁要注意哪些细节？Redlock 的争议是什么？
   points: 加锁要原子（以 Redis 为例 SET key 唯一值 NX PX 过期）；锁值用唯一标识防止误删他人锁，释放用 Lua 原子校验再删；业务超时要考虑看门狗续期；Redlock 多节点多数派方案在时钟假设与 fencing token 上存在学术争议，强正确场景改用共识系统或以幂等兜底
+sources:
+  - name: redis.io：Distributed Locks with Redis
+    url: https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/
+  - name: Martin Kleppmann：How to do distributed locking
+    url: https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html
+  - name: antirez：Is Redlock safe?
+    url: https://antirez.com/news/101
+  - name: 牛客网：Redis 十大高频面试题详解
+    url: https://www.nowcoder.com/discuss/775780163052236800
 ---
 
 ## 生活类比

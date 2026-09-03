@@ -3,6 +3,7 @@ id: dist-failover
 title: 故障检测与主从切换
 module: 06-分布式系统
 level: L2
+hot2026: false
 oneLiner: 心跳超时判生死,过半投票选新主,租约与令牌防旧主还魂
 prerequisites: [dist-quorum]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 为什么不能凭一次心跳丢失就判定节点死亡?切换时如何防止旧主继续写?
   points: 丢一次心跳可能只是网络抖动,误判会引发无谓切换;主流做法是连续多次超时或按心跳间隔估算怀疑度再判死。防旧主靠租约到期失效与单调递增 fencing 令牌,存储层拒收旧令牌的写入
+sources:
+  - name: MIT 6.824/6.5840 Lab：Raft
+    url: https://pdos.csail.mit.edu/6.824/labs/lab-raft1.html
+  - name: GitHub：etcd-io/etcd
+    url: https://github.com/etcd-io/etcd
 ---
 
 ## 生活类比

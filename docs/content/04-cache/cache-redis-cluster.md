@@ -3,6 +3,7 @@ id: cache-redis-cluster
 title: Redis 集群与分片
 module: 04-缓存
 level: L3
+hot2026: false
 oneLiner: 以 Redis 为例：数据按 16384 个哈希槽分片到多节点
 prerequisites: [cache-redis-data]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 单机 Redis 撑不住怎么办？以 Redis Cluster 为例，分片是如何工作的？
   points: 按容量与 QPS 估算后水平拆分；以 Redis Cluster 为例把键空间划成 16384 个哈希槽，key 按 CRC16 值取模决定归属，节点各持一段槽区间；多 key 操作与事务受槽限制，可用哈希标签约束同槽；扩容靠在线迁移槽，热点靠本地缓存与 key 打散
+sources:
+  - name: SegmentFault：美团大规模 KV 存储挑战与架构实践
+    url: https://segmentfault.com/a/1190000044714888
+  - name: 小林 coding《Redis 常见面试题》
+    url: https://www.xiaolincoding.com/redis/base/redis_interview.html
 ---
 
 ## 生活类比

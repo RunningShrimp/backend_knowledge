@@ -3,6 +3,14 @@ id: os-oom
 title: OOM：服务为何被杀
 module: 02-操作系统
 level: L3
+hot2026: false
+sources:
+  - name: kernel.org：内存管理官方文档
+    url: https://www.kernel.org/doc/html/latest/admin-guide/mm/index.html
+  - name: 阿里云：Alibaba Cloud Linux THP 性能调优
+    url: https://help.aliyun.com/zh/alinux/support/performance-tuning-method-related-to-transparent-large-page-thp-in
+  - name: 掘金：后端面试必看 Linux 高频面试题
+    url: https://juejin.cn/post/7629679767084040243
 oneLiner: 内存耗尽时内核按评分挑选进程强制杀掉以腾出内存
 prerequisites: [os-page-table, os-memory-alloc]
 links:
@@ -102,6 +110,8 @@ interview:
 排查有固定套路。第一步看 dmesg 或 journalctl 里的 OOM 报告，里面有被杀进程的虚拟内存、RSS、评分，以及当时全系统的内存快照，能判断是整机内存耗尽还是容器限额触发。第二步区分「泄漏」还是「水位问题」：把服务 RSS 按小时画成趋势线，如果持续单调上涨、发布新版本后重置又继续涨，基本可断定泄漏，需要用堆快照或内存剖析工具定位；如果只是高峰期冲高，就是容量问题。
 
 预防要成体系，这已经上升到架构层：给进程或容器设内存限额并保证限额之和小于物理内存；按「限额即预期峰值」做容量规划，压测到峰值水位；监控 RSS 趋势和增长斜率，在撞线前告警；关键服务调低 oom_score_adj 争取牺牲顺序靠后；对确实无法避免的内存压力，用背压和限流把请求挡在门外，而不是让内存先炸。
+
+> **2026 注记（截至 2026-09）**：大页与透明大页（THP）调优在 AI 推理负载下重新受关注：推理服务的访存模式对 TLB 缺失敏感，阿里云发布了 THP 在推理与通用负载下的官方调优指引。排查 OOM 与内存异常时也别忽略它——THP 在减少 TLB 缺失的同时可能放大实际内存占用，是「内存虚高」的常见隐性因素，需结合负载特征显式启用或禁用。
 
 ```quiz
 - type: design

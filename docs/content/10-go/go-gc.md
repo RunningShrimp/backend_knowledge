@@ -3,6 +3,12 @@ id: go-gc
 title: Go GC 与三色标记
 module: 10-Go
 level: L2
+hot2026: false
+sources:
+  - name: Golang 大厂面试真题 - 稀土掘金
+    url: https://juejin.cn/post/7417846306976874507
+  - name: GO常见面试题汇总 - 阿里云开发者社区
+    url: https://developer.aliyun.com/article/1413572
 oneLiner: 并发三色标记清除，靠写屏障把 STW 压到亚毫秒级
 prerequisites: [java-gc]
 links:

@@ -3,6 +3,7 @@ id: db-btree-lsm
 title: B+ 树 vs LSM 树
 module: 03-数据库与存储
 level: L2
+hot2026: false
 oneLiner: 读多选 B+ 树，写多选 LSM 树，核心是读放大与写放大的权衡
 prerequisites: [db-index]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: LSM 树为什么写入快？它的代价是什么？
   points: 写入先进内存表再顺序刷盘，把随机写变成顺序写；代价是读可能要逐层查找多个 SSTable 造成读放大，后台合并还会带来额外写放大
+sources:
+  - name: 美团技术团队：MySQL索引原理及慢查询优化
+    url: https://tech.meituan.com/2014/06/30/mysql-index.html
+  - name: 小林coding：图解MySQL
+    url: https://www.xiaolincoding.com/mysql/
+  - name: 阿里云 PolarDB 数据库内核月报
+    url: http://mysql.taobao.org/monthly/
 ---
 
 ## 生活类比

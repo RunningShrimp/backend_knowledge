@@ -3,6 +3,7 @@ id: net-nat
 title: NAT：内网如何访问公网
 module: 01-计算机网络
 level: L1
+hot2026: false
 oneLiner: 出口设备改写地址与端口并记账，让内网多设备共享一个公网 IP
 prerequisites: [net-ip-basics]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: NAT 的工作原理是什么？有什么局限？
   points: 出方向改写源 IP 与端口并记录映射；回程按表还原；节省 IPv4 公网地址并隐藏内网结构；默认外网无法主动访问内网设备，需端口映射；对 P2P 穿透不友好
+sources:
+  - name: 稀土掘金·一文带你掌握计算机网络常见面试题
+    url: https://juejin.cn/post/7644781814766927923
+  - name: GitHub·CyC2018/CS-Notes
+    url: https://github.com/CyC2018/CS-Notes
+  - name: 牛客网·计算机网络基础常考面试题题库
+    url: https://www.nowcoder.com/ta/review-network
 ---
 
 ## 生活类比

@@ -3,6 +3,7 @@ id: arch-registry
 title: 服务注册与发现
 module: 07-微服务与架构设计
 level: L2
+hot2026: false
 oneLiner: 服务上线登记、故障摘除，调用方动态获取可用实例
 prerequisites: ["arch-microservice"]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 服务注册与发现的原理是什么？
   points: 服务启动时向注册中心登记地址与元数据，靠心跳维持在线状态；调用方订阅或拉取实例列表并本地缓存；注册中心宕机时靠本地缓存兜底，不把系统可用性强耦合到注册中心
+sources:
+  - name: 腾讯云开发者社区
+    url: https://cloud.tencent.com/developer/article/2442037
+  - name: CSDN
+    url: https://blog.csdn.net/huzhangka7378/article/details/161360707
+  - name: OSCHINA
+    url: https://my.oschina.net/emacs_7988370/blog/19671927
 ---
 
 ## 生活类比

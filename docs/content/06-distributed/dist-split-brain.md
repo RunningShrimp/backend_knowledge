@@ -3,6 +3,7 @@ id: dist-split-brain
 title: 脑裂与过半提交
 module: 06-分布式系统
 level: L3
+hot2026: false
 oneLiner: 分区时两拨节点各认各的主,过半票与令牌是防数据分叉的底线
 prerequisites: [dist-failover, dist-quorum]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 过半机制为什么能防止脑裂?
   points: 集群中任意两个过半集合必然有交集,因此同一时刻不可能有两个主都获得过半支持;少数侧旧主因凑不齐过半确认无法提交写入,fencing 令牌再由存储层拒绝其外部写入
+sources:
+  - name: GitHub：etcd-io/etcd
+    url: https://github.com/etcd-io/etcd
+  - name: JavaGuide：2026 最新分布式系统面试题总结
+    url: https://javaguide.cn/distributed-system/distributed-system-interview-questions.html
 ---
 
 ## 生活类比

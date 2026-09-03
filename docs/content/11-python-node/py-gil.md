@@ -3,6 +3,14 @@ id: py-gil
 title: GIL 与多线程限制
 module: 11-Python与Node
 level: L2
+hot2026: false
+sources:
+  - name: Python面经 - 牛客网
+    url: https://www.nowcoder.com/feed/main/detail/38645c0fc0644293b888b7befb422311
+  - name: Python 高频面试题之进程篇 - 掘金
+    url: https://juejin.cn/post/7158642917828427807
+  - name: What's New in Python 3.13 — Python 官方文档
+    url: https://docs.python.org/3/whatsnew/3.13.html
 oneLiner: CPython 的一把全局锁让同一时刻只有一个线程执行字节码
 prerequisites: [os-process-thread]
 links:
@@ -59,6 +67,8 @@ GIL 是 CPython 解释器里的一把互斥锁，它保证同一时刻同一个�
 那爬虫为什么快了？因为线程发起网络请求后会进入阻塞等待，等待期间 GIL 会被主动释放，别的线程立刻拿锁继续跑。也就是说，IO 密集任务的多线程本质是「并发等待」——等待时间可以互相重叠，而计算时间不能。
 
 版本语境要记住：CPython 3.12 仍然默认带 GIL；3.13 起提供了实验性的自由线程（free-threading）构建，但尚未成为生产主流。因此在当下，CPU 密集任务的主流解法依旧是多进程（multiprocessing），或把热点计算交给会在 C 层释放 GIL 的扩展（如 NumPy 的向量化运算）。
+
+截至 2026-09：Python 3.14 起 free-threading（无 GIL 构建）经 PEP 779 正式进入官方支持阶段，但仍非默认构建，本节结论对默认构建依旧成立。「GIL 什么时候消失、生产环境如何选构建」已成为新面试题，详见本章新知识点 py-freethread。
 
 ```quiz
 - type: single

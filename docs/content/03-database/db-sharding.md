@@ -3,6 +3,7 @@ id: db-sharding
 title: 分库分表
 module: 03-数据库与存储
 level: L3
+hot2026: false
 oneLiner: 单表撑不住就按分片键水平拆分，代价是跨片查询与事务
 prerequisites: [db-index, db-rdbms]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 分片键怎么选？跨片查询、扩容迁移怎么办？
   points: 分片键要覆盖主要查询路径，避免一次查询路由到全部分片；哈希分片分布均匀但扩容要迁移数据，范围分片利于范围查询但易热点；扩容常用成倍扩容或一致性哈希；跨片事务尽量通过设计规避，必要时引入最终一致或分布式事务
+sources:
+  - name: 小林coding：MySQL面试题
+    url: https://www.xiaolincoding.com/interview/mysql.html
+  - name: JavaGuide：MySQL常见面试题总结
+    url: https://javaguide.cn/database/mysql/mysql-questions-01.html
 ---
 
 ## 生活类比

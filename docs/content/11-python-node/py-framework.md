@@ -3,6 +3,12 @@ id: py-framework
 title: Python Web 框架分层
 module: 11-Python与Node
 level: L1
+hot2026: false
+sources:
+  - name: FastAPI 官方文档：Concurrency and async/await
+    url: https://fastapi.tiangolo.com/async/
+  - name: PEP 3333 – Python Web Server Gateway Interface
+    url: https://peps.python.org/pep-3333/
 oneLiner: 服务器、框架与 ORM 各司其职，一条请求逐层向下再逐层返回
 prerequisites: []
 links:

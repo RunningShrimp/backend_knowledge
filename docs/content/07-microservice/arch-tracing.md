@@ -3,6 +3,7 @@ id: arch-tracing
 title: 分布式链路追踪
 module: 07-微服务与架构设计
 level: L2
+hot2026: false
 oneLiner: 用全链路唯一的 TraceID 把跨服务调用串成时间线
 prerequisites: ["arch-observability"]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: Trace、Span、TraceID 分别是什么？
   points: Trace 是一次请求的完整链路；Span 是一个调用片段，带父子关系与耗时；TraceID 跨进程传播把片段串起来；采样控制采集成本，优先保留慢请求与错误请求
+sources:
+  - name: 阿里云开发者社区
+    url: https://developer.aliyun.com/article/1739884
+  - name: OSCHINA
+    url: https://my.oschina.net/emacs_7994310/blog/19671946
+  - name: CSDN
+    url: https://blog.csdn.net/huzhangka7378/article/details/161360707
 ---
 
 ## 生活类比

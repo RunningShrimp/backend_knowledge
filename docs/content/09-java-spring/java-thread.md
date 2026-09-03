@@ -3,6 +3,12 @@ id: java-thread
 title: 线程与线程池
 module: 09-Java与Spring
 level: L1
+hot2026: false
+sources:
+  - name: 美团技术团队：Java 线程池实现原理及其在美团业务中的实践
+    url: https://tech.meituan.com/2020/04/02/java-pooling-pratice-in-meituan.html
+  - name: 牛客网：美团 9 大高频问题和答案【后端】
+    url: https://www.nowcoder.com/discuss/353159038143766528
 oneLiner: 线程昂贵需复用，线程池用队列削峰并设上限
 prerequisites: [os-process-thread]
 links:

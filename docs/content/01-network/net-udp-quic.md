@@ -3,6 +3,7 @@ id: net-udp-quic
 title: UDP 与 QUIC
 module: 01-计算机网络
 level: L2
+hot2026: true
 oneLiner: UDP 只管快，QUIC 在 UDP 上重建可靠与安全并消除队头阻塞
 prerequisites: [net-tcp-handshake, net-http-versions]
 links:
@@ -15,6 +16,15 @@ links:
 interview:
   q: UDP 和 TCP 的区别是什么？QUIC 为什么选择基于 UDP？
   points: UDP 无连接、不可靠、面向报文、首部仅 8 字节；QUIC 在用户态于 UDP 之上实现可靠传输、多路复用与内置加密；避免 TCP 内核与中间设备的束缚，获得流级独立、0-RTT 与连接迁移
+sources:
+  - name: Cloudflare Blog·HTTP/3 使用统计
+    url: https://blog.cloudflare.com/http3-usage-one-year-on/
+  - name: RFC 9000：QUIC v1 传输协议
+    url: https://www.rfc-editor.org/rfc/rfc9000.html
+  - name: 稀土掘金·2026 年最新计算机面试题八股清单
+    url: https://juejin.cn/post/7613420190982914100
+  - name: dev.to·HTTP/3 与 QUIC 生产部署指南（2026）
+    url: https://dev.to/linou518/http3-and-quic-in-production-a-practical-deployment-guide-for-2026-3n8e
 ---
 
 ## 生活类比
@@ -61,6 +71,8 @@ UDP（User Datagram Protocol，用户数据报协议）是传输层里的「极�
 但 UDP 解决不了「既要快又要可靠」的场景，TCP 又有两大顽疾：内核实现难以演进、队头阻塞与握手往返拖慢连接。QUIC（Quick UDP Internet Connections）的思路是**用 UDP 做地基，在用户态自建一栋楼**：可靠传输、按流复用、TLS 1.3 级别的内置加密，全部用软件实现，绕开内核与中间网络设备对 TCP 的束缚。
 
 它带来三个直观收益。其一，**流之间独立**，一个流丢包只影响自己，其他流照常前进，消除了 HTTP/2 在 TCP 上的队头阻塞；其二，**握手快**，复用历史会话参数时 0-RTT 就能发业务数据，而 TCP 加 TLS 1.2 要三次往返才能发出第一个请求；其三，**连接迁移**，连接由连接 ID 标识而非「源 IP、源端口、目的 IP、目的端口」四元组，手机从 WiFi 切到 4G 不必重建连接。代价是所有本可由内核统一完成的工作都要在应用层做，CPU 消耗与实现复杂度上升。
+
+截至 2026-09：QUIC 与 HTTP/3 的生产部署持续增长，但按 Cloudflare 统计，HTTP/3 流量占比约 28%、仍未过半；招聘面试已把 HTTP/3 与 QUIC 列为加分项，掌握本课原理即可从容应对。
 
 ```quiz
 - type: single

@@ -3,6 +3,12 @@ id: java-jmm
 title: Java 内存模型与 volatile
 module: 09-Java与Spring
 level: L2
+hot2026: false
+sources:
+  - name: 牛客网：27届暑期后端高频面试题汇总（字节腾讯美团等）
+    url: https://www.nowcoder.com/discuss/889150185626955776
+  - name: 阿里云开发者社区：2026 大厂后端技术岗笔面试高频 100 题
+    url: https://developer.aliyun.com/article/1735787
 oneLiner: JMM 约束共享变量的可见与有序，volatile 是轻量同步
 prerequisites: [java-thread]
 links:

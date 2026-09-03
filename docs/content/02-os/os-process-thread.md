@@ -3,6 +3,14 @@ id: os-process-thread
 title: 进程与线程
 module: 02-操作系统
 level: L1
+hot2026: false
+sources:
+  - name: 牛客网：操作系统高频面试真题统计
+    url: https://www.nowcoder.com/discuss/786947890961735680
+  - name: JavaGuide：操作系统常见面试题
+    url: https://javaguide.cn/cs-basics/operating-system/operating-system-basic-questions-01.html
+  - name: 掘金：硬核揭秘线程与进程的底层原理
+    url: https://juejin.cn/post/7459381630885707810
 oneLiner: 进程是资源分配的单位，线程是调度执行的单位
 prerequisites: []
 links:

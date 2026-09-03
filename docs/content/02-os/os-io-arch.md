@@ -3,6 +3,14 @@ id: os-io-arch
 title: Reactor 与 Proactor 模型
 module: 02-操作系统
 level: L3
+hot2026: false
+sources:
+  - name: 美团技术团队：Java NIO 浅析
+    url: https://tech.meituan.com/2016/11/04/nio.html
+  - name: JavaGuide：I/O 多路复用详解
+    url: https://javaguide.cn/cs-basics/operating-system/io-multiplexing.html
+  - name: man7.org：io_uring_enter(2) 手册页
+    url: https://man7.org/linux/man-pages/man2/io_uring_enter.2.html
 oneLiner: 用事件分发与回调组织高并发 I/O 的两种经典架构
 prerequisites: [os-io-model]
 links:

@@ -3,6 +3,7 @@ id: sec-secrets
 title: 密钥与敏感数据管理
 module: 08-安全与稳定性
 level: L2
+hot2026: false
 oneLiner: 密钥集中保管、按需下发、日志脱敏、支持轮换可追溯
 prerequisites: ["sec-encrypt"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 把密钥硬编码在代码里有什么问题？正确做法是什么？
   points: 密钥随版本历史扩散难以作废；应改用配置中心或 KMS 注入、按环境隔离、定期轮换；日志与报错需脱敏并管控权限
+sources:
+  - name: 网信办：《中华人民共和国个人信息保护法》全文
+    url: http://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm
+  - name: CISA Alert：npm 供应链事件中的凭据轮换指引
+    url: https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem
 ---
 
 ## 生活类比

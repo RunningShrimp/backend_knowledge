@@ -3,6 +3,7 @@ id: dist-clock
 title: 时钟与事件排序
 module: 06-分布式系统
 level: L2
+hot2026: false
 oneLiner: 各机器时钟互有偏差还可能回拨,排事件先后要靠逻辑时钟而非墙上时间
 prerequisites: [dist-why]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 为什么分布式系统不能直接用机器时间戳给事件排序?
   points: 各机时钟有漂移、NTP 同步有误差且可能回拨,时间戳无法可靠反映因果;主流做法是用 Lamport 逻辑时钟等按事件因果定序,物理时钟只作辅助
+sources:
+  - name: 美团技术团队：Leaf 分布式 ID 生成系统
+    url: https://tech.meituan.com/2017/04/21/mt-leaf.html
+  - name: JavaGuide：2026 最新分布式系统面试题总结
+    url: https://javaguide.cn/distributed-system/distributed-system-interview-questions.html
 ---
 
 ## 生活类比

@@ -3,6 +3,14 @@ id: os-deadlock
 title: 死锁：条件与避免
 module: 02-操作系统
 level: L2
+hot2026: false
+sources:
+  - name: 牛客网：操作系统面试高频（死锁）
+    url: https://www.nowcoder.com/discuss/733251014760964096
+  - name: JavaGuide：操作系统常见面试题
+    url: https://javaguide.cn/cs-basics/operating-system/operating-system-basic-questions-01.html
+  - name: 掘金：2.5w 字操作系统面试题
+    url: https://juejin.cn/post/6934500044057870350
 oneLiner: 多个执行流互相持有并等待对方资源导致永久卡死的僵局
 prerequisites: [os-lock]
 links:

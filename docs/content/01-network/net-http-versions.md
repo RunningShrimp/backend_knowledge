@@ -3,6 +3,7 @@ id: net-http-versions
 title: HTTP/1.1、HTTP/2 与 HTTP/3 演进
 module: 01-计算机网络
 level: L2
+hot2026: false
 oneLiner: 从串行短连接到多路复用与 QUIC，每次演进都在消灭等待
 prerequisites: [net-http-basics]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: HTTP/1.1、HTTP/2、HTTP/3 各自解决了什么问题？
   points: 1.1 长连接复用通道但应用层队头阻塞仍在；2 用二进制分帧与多路复用并行传输并压缩头部，TCP 层队头阻塞仍在；3 基于 QUIC 与 UDP，流间独立并支持 0-RTT 与连接迁移
+sources:
+  - name: RFC 9113：HTTP/2
+    url: https://www.rfc-editor.org/rfc/rfc9113.html
+  - name: Cloudflare Blog·HTTP/3 使用统计
+    url: https://blog.cloudflare.com/http3-usage-one-year-on/
+  - name: 稀土掘金·2026 年最新计算机面试题八股清单
+    url: https://juejin.cn/post/7613420190982914100
 ---
 
 ## 生活类比

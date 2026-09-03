@@ -3,6 +3,7 @@ id: db-index
 title: 索引与 B+ 树
 module: 03-数据库与存储
 level: L1
+hot2026: false
 oneLiner: 索引是排好序的目录，让查询从全表扫描变成定点查找
 prerequisites: [db-rdbms]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 为什么用 B+ 树而不是 B 树或哈希表？
   points: 叶子节点链表利于范围查询；树高更低减少磁盘 IO；哈希不支持范围与排序
+sources:
+  - name: 美团技术团队：MySQL索引原理及慢查询优化
+    url: https://tech.meituan.com/2014/06/30/mysql-index.html
+  - name: 小林coding：MySQL索引面试题
+    url: https://www.xiaolincoding.com/mysql/index/index_interview.html
+  - name: JavaGuide：MySQL常见面试题总结
+    url: https://javaguide.cn/database/mysql/mysql-questions-01.html
 ---
 
 ## 生活类比

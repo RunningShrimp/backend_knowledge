@@ -1,0 +1,150 @@
+{
+  "hotExisting": ["net-udp-quic", "java-virtual-thread", "sec-zero-trust"],
+  "newChapters": {
+    "net": {
+      "id": "net-ch5",
+      "title": "2026 网络新趋势",
+      "points": [
+        { "id": "net-ipv6", "title": "IPv6 过半时代与双栈改造", "level": "L2", "hot2026": true, "prerequisites": ["net-ip-basics"], "estMinutes": 12 },
+        { "id": "net-tls-acme", "title": "证书有效期缩短与 ACME 自动化", "level": "L2", "hot2026": true, "prerequisites": ["net-tls"], "estMinutes": 12 }
+      ]
+    },
+    "os": {
+      "id": "os-ch5",
+      "title": "云原生 OS 视野",
+      "points": [
+        { "id": "os-container", "title": "容器底层：Namespace 与 Cgroup", "level": "L2", "hot2026": true, "prerequisites": ["os-process-thread"], "estMinutes": 15 },
+        { "id": "os-ebpf", "title": "eBPF：内核可编程与可观测", "level": "L2", "hot2026": true, "prerequisites": ["os-file-io"], "estMinutes": 15 }
+      ]
+    },
+    "db": {
+      "id": "db-ch5",
+      "title": "2026 存储新格局",
+      "points": [
+        { "id": "db-vector-search", "title": "数据库向量检索：pgvector 与原生向量", "level": "L2", "hot2026": true, "prerequisites": ["db-index", "ai-embedding"], "estMinutes": 15 },
+        { "id": "db-cloudnative", "title": "云原生数据库与存算分离", "level": "L2", "hot2026": true, "prerequisites": ["db-replication", "dist-consistent-hash"], "estMinutes": 15 }
+      ]
+    },
+    "cache": {
+      "id": "cache-ch5",
+      "title": "缓存 2026",
+      "points": [
+        { "id": "cache-hot-big-key", "title": "热点 Key 与大 Key 治理", "level": "L2", "hot2026": false, "prerequisites": ["cache-redis-data"], "estMinutes": 15 },
+        { "id": "cache-redis8", "title": "Redis 8 与内置查询引擎", "level": "L2", "hot2026": true, "prerequisites": ["cache-redis-data"], "estMinutes": 12 },
+        { "id": "cache-valkey", "title": "Valkey 与 Dragonfly：缓存替代品浪潮", "level": "L2", "hot2026": true, "prerequisites": ["cache-redis-data"], "estMinutes": 12 }
+      ]
+    },
+    "mq": {
+      "id": "mq-ch5",
+      "title": "消息队列 2026",
+      "points": [
+        { "id": "mq-kraft", "title": "KRaft：Kafka 去 ZooKeeper 时代", "level": "L2", "hot2026": true, "prerequisites": ["mq-storage"], "estMinutes": 12 }
+      ]
+    },
+    "dist": {
+      "id": "dist-ch5",
+      "title": "分布式 2026",
+      "points": [
+        { "id": "dist-cloud-native", "title": "云原生一致性：etcd 与 Kubernetes", "level": "L2", "hot2026": true, "prerequisites": ["dist-raft"], "estMinutes": 12 },
+        { "id": "dist-chaos", "title": "混沌工程与容灾演练", "level": "L2", "hot2026": true, "prerequisites": ["dist-split-brain"], "estMinutes": 12 }
+      ]
+    },
+    "arch": {
+      "id": "arch-ch5",
+      "title": "2026 架构新趋势",
+      "points": [
+        { "id": "arch-aigateway", "title": "AI 网关：大模型流量基础设施", "level": "L3", "hot2026": true, "prerequisites": ["arch-gateway", "ai-llm-stream"], "estMinutes": 20 },
+        { "id": "arch-otel", "title": "OpenTelemetry 统一可观测", "level": "L2", "hot2026": true, "prerequisites": ["arch-observability"], "estMinutes": 12 },
+        { "id": "arch-platform-eng", "title": "平台工程与内部开发者平台", "level": "L2", "hot2026": true, "prerequisites": ["arch-microservice"], "estMinutes": 12 }
+      ]
+    },
+    "sec": {
+      "id": "sec-ch5",
+      "title": "2026 安全新前线",
+      "points": [
+        { "id": "sec-supply-chain", "title": "软件供应链安全：SBOM 与 SLSA", "level": "L2", "hot2026": true, "prerequisites": ["sec-secrets"], "estMinutes": 15 },
+        { "id": "sec-passkey", "title": "Passkey 与无密码认证", "level": "L2", "hot2026": true, "prerequisites": ["sec-authn"], "estMinutes": 12 }
+      ]
+    },
+    "java": {
+      "id": "java-ch4",
+      "title": "Java 2026",
+      "points": [
+        { "id": "java-lts25", "title": "Java 21→25 LTS：语言新特性", "level": "L2", "hot2026": true, "prerequisites": [], "estMinutes": 15 },
+        { "id": "java-zgc", "title": "分代 ZGC 与 GC 演进", "level": "L2", "hot2026": true, "prerequisites": ["java-gc"], "estMinutes": 12 },
+        { "id": "java-spring-ai", "title": "Spring AI 与 Java 的 LLM 生态", "level": "L2", "hot2026": true, "prerequisites": ["spring-ioc"], "estMinutes": 15 }
+      ]
+    },
+    "go": {
+      "id": "go-ch4",
+      "title": "Go 2026",
+      "points": [
+        { "id": "go-newlang", "title": "Go 1.24→1.27：语言与标准库演进", "level": "L2", "hot2026": true, "prerequisites": ["go-interface"], "estMinutes": 15 },
+        { "id": "go-greentea", "title": "Green Tea GC 与运行时演进", "level": "L2", "hot2026": true, "prerequisites": ["go-gc"], "estMinutes": 12 }
+      ]
+    },
+    "py": {
+      "id": "py-ch4",
+      "title": "Python 与 Node 2026",
+      "points": [
+        { "id": "py-freethread", "title": "free-threading：无 GIL 的 Python", "level": "L2", "hot2026": true, "prerequisites": ["py-gil"], "estMinutes": 15 },
+        { "id": "node-lts", "title": "Node 24 LTS 与原生 TypeScript", "level": "L2", "hot2026": true, "prerequisites": ["node-typescript"], "estMinutes": 12 }
+      ]
+    },
+    "ai": {
+      "id": "ai",
+      "name": "12-AI原生后端与2026趋势",
+      "dir": "12-ai-native",
+      "type": "ai",
+      "color": "#a855f7",
+      "summary": "LLM 应用后端、RAG、Agent 服务化与 AI 治理：2026 新考纲",
+      "chapters": [
+        {
+          "id": "ai-ch1",
+          "title": "LLM 应用后端基础",
+          "points": [
+            { "id": "ai-llm-stream", "title": "LLM 流式输出与 SSE", "level": "L2", "hot2026": true, "prerequisites": ["net-websocket"], "estMinutes": 15 },
+            { "id": "ai-prompt-mgmt", "title": "Prompt 模板管理与版本化", "level": "L1", "hot2026": true, "prerequisites": [], "estMinutes": 10 },
+            { "id": "ai-token-quota", "title": "Token 计费与限流配额", "level": "L2", "hot2026": true, "prerequisites": ["arch-ratelimit"], "estMinutes": 12 }
+          ]
+        },
+        {
+          "id": "ai-ch2",
+          "title": "RAG 与向量检索",
+          "points": [
+            { "id": "ai-embedding", "title": "Embedding 与向量相似度", "level": "L1", "hot2026": true, "prerequisites": [], "estMinutes": 12 },
+            { "id": "ai-vector-db", "title": "向量数据库选型", "level": "L2", "hot2026": true, "prerequisites": ["ai-embedding", "db-index"], "estMinutes": 15 },
+            { "id": "ai-rag-pipeline", "title": "RAG 管道：分块、召回与重排", "level": "L2", "hot2026": true, "prerequisites": ["ai-vector-db"], "estMinutes": 18 }
+          ]
+        },
+        {
+          "id": "ai-ch3",
+          "title": "Agent 与工具调用",
+          "points": [
+            { "id": "ai-func-calling", "title": "Function Calling 原理", "level": "L2", "hot2026": true, "prerequisites": [], "estMinutes": 12 },
+            { "id": "ai-mcp", "title": "MCP 协议与工具服务化", "level": "L2", "hot2026": true, "prerequisites": ["ai-func-calling"], "estMinutes": 12 },
+            { "id": "ai-agent-orch", "title": "Agent 编排、记忆与状态", "level": "L3", "hot2026": true, "prerequisites": ["ai-func-calling"], "estMinutes": 20 }
+          ]
+        },
+        {
+          "id": "ai-ch4",
+          "title": "推理服务与成本",
+          "points": [
+            { "id": "ai-inference-serving", "title": "推理服务与 vLLM", "level": "L2", "hot2026": true, "prerequisites": ["ai-llm-stream"], "estMinutes": 15 },
+            { "id": "ai-kv-cache", "title": "KV Cache 与 Prefix Caching", "level": "L3", "hot2026": true, "prerequisites": ["ai-inference-serving", "cache-why"], "estMinutes": 15 },
+            { "id": "ai-semantic-cache", "title": "语义缓存与成本优化", "level": "L2", "hot2026": true, "prerequisites": ["cache-pattern", "ai-embedding"], "estMinutes": 12 }
+          ]
+        },
+        {
+          "id": "ai-ch5",
+          "title": "治理、安全与评估",
+          "points": [
+            { "id": "ai-gateway", "title": "AI 网关与多模型路由", "level": "L3", "hot2026": true, "prerequisites": ["arch-gateway", "ai-llm-stream"], "estMinutes": 18 },
+            { "id": "ai-eval", "title": "LLM 评估与可观测", "level": "L2", "hot2026": true, "prerequisites": ["arch-observability"], "estMinutes": 12 },
+            { "id": "ai-safety", "title": "Prompt 注入防护与输出安全", "level": "L2", "hot2026": true, "prerequisites": ["sec-injection"], "estMinutes": 12 }
+          ]
+        }
+      ]
+    }
+  }
+}

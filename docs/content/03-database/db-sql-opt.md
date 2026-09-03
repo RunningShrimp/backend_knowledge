@@ -3,6 +3,7 @@ id: db-sql-opt
 title: 执行计划与慢查询优化
 module: 03-数据库与存储
 level: L2
+hot2026: false
 oneLiner: 看懂执行计划，才知道 SQL 慢在哪、索引为何没生效
 prerequisites: [db-index]
 links:
@@ -13,6 +14,15 @@ links:
 interview:
   q: 线上一条 SQL 突然变慢，你怎么排查？
   points: 先用 EXPLAIN 看访问类型与扫描行数；确认索引是否失效（对列用函数、隐式类型转换、违背最左前缀）；对比扫描行数与返回行数的比例；再考虑改写 SQL、建覆盖索引或补统计信息，最后回归验证
+sources:
+  - name: 美团技术团队：MySQL索引原理及慢查询优化
+    url: https://tech.meituan.com/2014/06/30/mysql-index.html
+  - name: 美团技术团队：数据库全量SQL分析与审计系统性能优化之旅
+    url: https://tech.meituan.com/2022/06/09/the-route-of-database-get-audit-sql-optimize.html
+  - name: pdai.tech：美团基于代价的慢查询优化建议
+    url: https://pdai.tech/md/db/sql-mysql/sql-mysql-sql-costmodel-mt.html
+  - name: JavaGuide：MySQL常见面试题总结
+    url: https://javaguide.cn/database/mysql/mysql-questions-01.html
 ---
 
 ## 生活类比

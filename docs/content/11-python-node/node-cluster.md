@@ -3,6 +3,12 @@ id: node-cluster
 title: cluster 与 worker_threads
 module: 11-Python与Node
 level: L2
+hot2026: false
+sources:
+  - name: cluster — Node.js 官方文档
+    url: https://nodejs.org/api/cluster.html
+  - name: worker_threads — Node.js 官方文档
+    url: https://nodejs.org/api/worker_threads.html
 oneLiner: cluster 起多进程吃满多核，worker_threads 用线程分摊计算
 prerequisites: [node-loop, os-process-thread]
 links:

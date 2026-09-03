@@ -3,6 +3,12 @@ id: go-pprof
 title: pprof 性能分析
 module: 10-Go
 level: L3
+hot2026: false
+sources:
+  - name: Golang常见面试题 - LearnKu
+    url: https://learnku.com/articles/62720
+  - name: 字节跳动 Go 微服务性能优化实践 - 火山引擎
+    url: https://developer.volcengine.com/articles/7317093617242210342
 oneLiner: 官方采样剖析工具，覆盖 CPU、堆、goroutine 与锁竞争
 prerequisites: [go-gmp, go-memory]
 links:

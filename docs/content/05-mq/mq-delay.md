@@ -3,6 +3,14 @@ id: mq-delay
 title: 延迟消息与定时任务
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: 博客园（面渣逆袭作者）：美团面试——对比分析 RocketMQ/Kafka/RabbitMQ
+    url: https://www.cnblogs.com/crazymakercircle/p/18867144
+  - name: RocketMQ 官网：中文文档
+    url: https://rocketmq.apache.org/zh/docs/
+  - name: 牛客网：RocketMQ 之高频面试题大全
+    url: https://www.nowcoder.com/discuss/513579530276167680
 oneLiner: 延迟消息让消息到点才被消费，订单超时关单是它的招牌场景
 prerequisites: [mq-partition]
 links:

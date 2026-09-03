@@ -3,6 +3,7 @@ id: sec-oncall
 title: 故障应急与复盘
 module: 08-安全与稳定性
 level: L3
+hot2026: false
 oneLiner: 先止损再根因，恢复优先于定位，复盘对事不对人
 prerequisites: ["sec-release"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 线上故障的应急处理流程是什么？
   points: 快速发现并确认影响面；止损优先于根因定位（回滚、降级、扩容、切流）；恢复后验证业务指标；复盘输出时间线、根因与带负责人的改进项
+sources:
+  - name: InfoQ：美团亿级流量系统的质量风险防控和稳定性治理实践
+    url: https://www.infoq.cn/article/ttxf2f9zlrkfqa8xt7nk
+  - name: 阿里云：企业级高可用架构解决方案
+    url: https://developer.aliyun.com/solution/ehasl/index
 ---
 
 ## 生活类比

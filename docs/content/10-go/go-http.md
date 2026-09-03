@@ -3,6 +3,12 @@ id: go-http
 title: net/http 与 Web 服务
 module: 10-Go
 level: L1
+hot2026: false
+sources:
+  - name: Golang Fiber SSE 流式通信实践 - 稀土掘金
+    url: https://juejin.cn/post/7458293568401375259
+  - name: 使用 Go 语言开发网关插件 - 阿里云 AI 网关
+    url: https://help.aliyun.com/zh/api-gateway/ai-gateway/user-guide/develop-gateway-plug-ins-using-the-go-language
 oneLiner: 标准库内置 HTTP 服务端，每个连接由独立 goroutine 服务
 prerequisites: []
 links:

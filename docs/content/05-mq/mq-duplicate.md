@@ -3,6 +3,14 @@ id: mq-duplicate
 title: 至少一次与幂等去重
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: 牛客网：RocketMQ 之高频面试题大全
+    url: https://www.nowcoder.com/discuss/513579530276167680
+  - name: JavaGuide：Kafka 常见问题总结
+    url: https://javaguide.cn/high-performance/message-queue/kafka-questions-01.html
+  - name: JavaBetter：23 道 RocketMQ 八股文
+    url: https://javabetter.cn/sidebar/sanfene/rocketmq.html
 oneLiner: 至少一次投递必然可能重复，消费端要用唯一键做幂等去重
 prerequisites: [mq-ack]
 links:

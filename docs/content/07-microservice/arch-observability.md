@@ -3,6 +3,7 @@ id: arch-observability
 title: 可观测性三支柱
 module: 07-微服务与架构设计
 level: L2
+hot2026: false
 oneLiner: 用指标、日志、链路回答系统内部发生了什么
 prerequisites: ["arch-microservice"]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 可观测性三支柱分别解决什么问题？
   points: 指标适合看趋势与触发告警；日志信息最丰富适合查根因；链路追踪还原一次请求的跨服务路径；三者联动实现从告警发现到下钻定位
+sources:
+  - name: 阿里云开发者社区
+    url: https://developer.aliyun.com/article/1739884
+  - name: OSCHINA
+    url: https://my.oschina.net/emacs_7994310/blog/19671946
+  - name: InfoQ
+    url: https://www.infoq.cn/article/hhcu8rmumahuw9vtukac
 ---
 
 ## 生活类比
@@ -58,6 +66,8 @@ interview:
 第一支柱是指标（Metrics）：QPS、延迟分位数（P99）、错误率、资源占用这类数值时间序列。它们体积极小、可以长期保存，适合回答「发生了什么」并驱动告警，但看不到单个请求的细节。第二支柱是日志（Logging）：服务运行中输出的离散事件记录，信息最丰富，适合回答「为什么发生」，但量大、成本高，难以直接做趋势判断，通常要配合采集与检索系统（以 ELK 为例）。第三支柱是追踪（Tracing）：给一次请求发一张「全程车票」（TraceID），记录它经过的每个服务与耗时，适合回答「慢在哪一跳、错在哪一跳」。
 
 三者的价值在于联动：指标告警发现问题（错误率 5% 超过阈值）→ 按标签筛出异常时段与涉及服务 → 下钻到该时段的慢链路与错链路 → 再打开具体请求的日志看根因。只有日志没有指标，你无法第一时间知道出了事；只有指标没有日志和链路，你只能知道「着火了」却找不到火源。以 Prometheus、OpenTelemetry 为例的生态，正是围绕这三类数据与统一标签体系构建的。
+
+截至 2026-09：三大支柱完成了一次标准化收口——Spring Cloud 已弃用 Sleuth，全面转向 OpenTelemetry；OTel 把 Trace、Metrics、Logs 三大信号合并为一套供应商中立的统一标准，正在成为三支柱数据的统一埋点与采集层，详见本模块新章节「OpenTelemetry 统一可观测」。
 
 ```quiz
 - type: multi

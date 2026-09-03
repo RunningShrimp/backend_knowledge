@@ -3,6 +3,7 @@ id: sec-authn
 title: 认证：Session 与 JWT
 module: 08-安全与稳定性
 level: L1
+hot2026: false
 oneLiner: 认证回答「你是谁」，Session 靠服务端记忆，JWT 靠签名自证
 prerequisites: []
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: JWT 相比 Session 的优缺点？
   points: 无状态易扩展；但无法主动失效、令牌泄露风险大、载荷增大；适合短时效加刷新机制
+sources:
+  - name: 牛客网：Web开发必问 Cookie、Session 和 JWT
+    url: https://www.nowcoder.com/discuss/911575941543911424
+  - name: 掘金：既然 JWT 这么好，为什么大厂还在用 Session？
+    url: https://juejin.cn/post/7599965904617881646
+  - name: IETF RFC 7519：JSON Web Token (JWT)
+    url: https://datatracker.ietf.org/doc/html/rfc7519
 ---
 
 ## 生活类比

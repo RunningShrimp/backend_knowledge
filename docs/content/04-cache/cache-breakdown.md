@@ -3,6 +3,7 @@ id: cache-breakdown
 title: 缓存击穿
 module: 04-缓存
 level: L2
+hot2026: false
 oneLiner: 热点 key 过期瞬间，大量并发同时回源拖垮数据库
 prerequisites: [cache-pattern]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 缓存击穿是怎么发生的？有哪些应对方案？
   points: 某个被高并发访问的热点 key 在过期瞬间，大量请求同时未命中并同时回源；主流方案是互斥锁重建，只放一个请求去查库，其余等待；或用逻辑过期，物理上不删除、异步刷新；热点数据也可预热并延长有效期
+sources:
+  - name: 牛客网：腾讯面试缓存穿透、击穿和雪崩
+    url: https://www.nowcoder.com/discuss/757655282469134336
+  - name: 小林 coding《Redis 常见面试题》
+    url: https://www.xiaolincoding.com/redis/base/redis_interview.html
+  - name: 掘金：字节飞书后端一面面经
+    url: https://juejin.cn/post/7338731016738308133
 ---
 
 ## 生活类比

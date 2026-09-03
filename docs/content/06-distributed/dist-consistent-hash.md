@@ -3,6 +3,7 @@ id: dist-consistent-hash
 title: 一致性哈希
 module: 06-分布式系统
 level: L2
+hot2026: false
 oneLiner: 节点与键落在同一哈希环上顺时针归属,扩缩容只需迁移相邻一小段数据
 prerequisites: [dist-why]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 一致性哈希解决了普通取模分片的什么问题?
   points: 取模在节点数变化时几乎全部键换归属、缓存大面积失效;哈希环让增删节点只影响相邻弧段,配合虚拟节点解决数据倾斜
+sources:
+  - name: 掘金：【微服务&分布式】八股总结
+    url: https://juejin.cn/post/7399985797539758090
+  - name: JavaGuide 面试突击版：分布式系统常见面试题总结
+    url: https://interview.javaguide.cn/distributed-system/distributed-system.html
 ---
 
 ## 生活类比

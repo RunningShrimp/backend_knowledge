@@ -3,6 +3,7 @@ id: sec-injection
 title: SQL 注入、XSS 与 CSRF
 module: 08-安全与稳定性
 level: L2
+hot2026: false
 oneLiner: 注入靠数据与代码混淆得逞，防护核心是两者严格分离
 prerequisites: ["sec-owasp", "db-rdbms"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: SQL 注入、XSS、CSRF 的区别与防护？
   points: 注入攻击服务端数据层，靠参数化查询；XSS 劫持浏览器执行脚本，靠输出转义与 HttpOnly；CSRF 借用户身份伪造请求，靠 Token 与 SameSite
+sources:
+  - name: 博客园：常见网络攻击及防御方法总结（XSS、SQL 注入等）
+    url: https://www.cnblogs.com/yuezongke/p/17381914.html
+  - name: JavaGuide：Web 安全常见面试题总结
+    url: https://interview.javaguide.cn/system-design/security-interview-questions.html
 ---
 
 ## 生活类比

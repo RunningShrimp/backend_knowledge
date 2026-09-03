@@ -3,6 +3,7 @@ id: net-ip-basics
 title: IP 地址与子网
 module: 01-计算机网络
 level: L1
+hot2026: false
 oneLiner: IP 地址由网络号与主机号组成，子网掩码划定同网段的边界
 prerequisites: []
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 10.0.0.0/8 表示什么？如何判断两个 IP 是否同网段？
   points: 点分十进制表示 32 位地址；斜线后的数字是网络号位数；掩码按位与后比较网络号；常见私有段有 10/8、172.16/12、192.168/16
+sources:
+  - name: GitHub·CyC2018/CS-Notes
+    url: https://github.com/CyC2018/CS-Notes
+  - name: JavaGuide·计算机网络常见面试题总结
+    url: https://javaguide.cn/cs-basics/network/other-network-questions.html
+  - name: 牛客网·计算机网络基础常考面试题题库
+    url: https://www.nowcoder.com/ta/review-network
 ---
 
 ## 生活类比

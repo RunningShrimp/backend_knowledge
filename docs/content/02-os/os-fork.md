@@ -3,6 +3,14 @@ id: os-fork
 title: fork 与写时复制
 module: 02-操作系统
 level: L2
+hot2026: false
+sources:
+  - name: man7.org：fork(2) 手册页
+    url: https://man7.org/linux/man-pages/man2/fork.2.html
+  - name: 小林coding：图解系统
+    url: https://www.xiaolincoding.com/os/
+  - name: 掘金：2.5w 字操作系统面试题
+    url: https://juejin.cn/post/6934500044057870350
 oneLiner: 创建子进程时先共用父进程内存页，写入时才真正复制
 prerequisites: [os-process-thread]
 links:

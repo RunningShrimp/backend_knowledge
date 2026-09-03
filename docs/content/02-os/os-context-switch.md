@@ -3,6 +3,14 @@ id: os-context-switch
 title: 上下文切换与进程调度
 module: 02-操作系统
 level: L2
+hot2026: false
+sources:
+  - name: 牛客网：操作系统高频面试真题统计
+    url: https://www.nowcoder.com/discuss/786947890961735680
+  - name: 阿里云开发者社区：操作系统面试高频考点
+    url: https://developer.aliyun.com/article/1324362
+  - name: JavaGuide：操作系统常见面试题
+    url: https://javaguide.cn/cs-basics/operating-system/operating-system-basic-questions-01.html
 oneLiner: CPU 在多个进程线程间保存现场并挑选下一个任务的机制
 prerequisites: [os-process-thread]
 links:

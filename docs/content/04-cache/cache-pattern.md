@@ -3,6 +3,7 @@ id: cache-pattern
 title: 旁路缓存与读写模式
 module: 04-缓存
 level: L1
+hot2026: false
 oneLiner: 应用自己先查缓存，未命中再查库并回填的旁路缓存模式
 prerequisites: [cache-why]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 讲讲旁路缓存（Cache Aside）的读写流程，为什么写操作推荐删缓存而不是更新缓存？
   points: 读路径为先查缓存，未命中查库并回填；写路径为先更新数据库再删除缓存；删除而非更新是因为并发写可能让旧值覆盖新值，且懒加载能避免把冷数据写进缓存
+sources:
+  - name: 美团技术团队《缓存那些事》
+    url: https://tech.meituan.com/2017/03/17/cache-about.html
+  - name: 腾讯云开发者社区《Redis 与 MySQL 双写一致性》
+    url: https://cloud.tencent.com/developer/article/1835316
 ---
 
 ## 生活类比

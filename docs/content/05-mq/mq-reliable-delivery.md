@@ -3,6 +3,14 @@ id: mq-reliable-delivery
 title: 消息不丢失全链路
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: 掘金：Kafka 面试题
+    url: https://juejin.cn/post/7566195186750980136
+  - name: JavaGuide：Kafka 常见问题总结
+    url: https://javaguide.cn/high-performance/message-queue/kafka-questions-01.html
+  - name: 牛客网：腾讯面试——大厂必问消息队列场景面试题
+    url: https://www.nowcoder.com/discuss/765502779900162048
 oneLiner: 生产端确认、Broker 持久化副本、消费端手动确认，三段都可靠才不丢
 prerequisites: [mq-ack, mq-duplicate]
 links:

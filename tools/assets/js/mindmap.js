@@ -148,6 +148,8 @@
     var lvl = $('mm-pop-level');
     lvl.textContent = p.level;
     lvl.className = 'badge level-' + p.level;
+    var hotEl = $('mm-pop-hot');
+    if (hotEl) hotEl.hidden = !p.hot2026;
     $('mm-pop-oneliner').textContent = p.oneLiner || '';
     $('mm-pop-go').setAttribute('href', p.href);
     $('mm-pop-path').onclick = function () { highlightAncestors(id); };

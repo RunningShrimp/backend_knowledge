@@ -3,6 +3,12 @@ id: spring-bean-lifecycle
 title: Bean 生命周期与循环依赖
 module: 09-Java与Spring
 level: L2
+hot2026: false
+sources:
+  - name: 牛客网：2026 Java 后端开发面试真题汇总（含 AI 工程方向）
+    url: https://www.nowcoder.com/discuss/864594486704291840
+  - name: 阿里云开发者社区：2026 大厂后端技术岗笔面试高频 100 题
+    url: https://developer.aliyun.com/article/1735787
 oneLiner: 实例化到销毁八步走，三级缓存化解字段循环依赖
 prerequisites: [spring-ioc]
 links:

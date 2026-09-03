@@ -3,6 +3,16 @@ id: mq-ack
 title: 消息确认与重试
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: 掘金：Kafka 面试题
+    url: https://juejin.cn/post/7566195186750980136
+  - name: JavaGuide：Kafka 常见问题总结
+    url: https://javaguide.cn/high-performance/message-queue/kafka-questions-01.html
+  - name: JavaBetter：23 道 RocketMQ 八股文
+    url: https://javabetter.cn/sidebar/sanfene/rocketmq.html
+  - name: 牛客网：RocketMQ 之高频面试题大全
+    url: https://www.nowcoder.com/discuss/513579530276167680
 oneLiner: 消费成功手动确认推进位点，失败重试配退避，耗尽后进死信队列兜底
 prerequisites: [mq-partition]
 links:

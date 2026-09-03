@@ -86,6 +86,29 @@ for (const f of contentHtml) {
   for (const pre of mp.prerequisites) {
     if (!(mp.prerequisites || []).includes(pre)) err(`${id}: 前置缺失 ${pre}`);
   }
+
+  // ---- v2: hot2026 与 sources ----
+  if (page.hot2026 !== !!mp.hot2026) err(`${id}: hot2026 不一致 html=${page.hot2026} map=${mp.hot2026}`);
+  const srcs = page.sources;
+  if (!Array.isArray(srcs) || srcs.length < 2) {
+    err(`${id}: sources 少于 2 条（实际 ${Array.isArray(srcs) ? srcs.length : '缺失'}）`);
+  } else {
+    let nonNowcoder = 0;
+    for (const s of srcs) {
+      if (!s || typeof s.name !== 'string' || !s.name || typeof s.url !== 'string' || !s.url) {
+        err(`${id}: source 缺 name/url`); continue;
+      }
+      let u = null;
+      try { u = new URL(s.url); } catch { /* 非法 */ }
+      if (!u || (u.protocol !== 'http:' && u.protocol !== 'https:')) {
+        err(`${id}: source URL 非法（须 http/https）: ${s.url}`); continue;
+      }
+      const host = u.hostname.toLowerCase();
+      if (host !== 'nowcoder.com' && !host.endsWith('.nowcoder.com')) nonNowcoder++;
+    }
+    if (nonNowcoder === 0) err(`${id}: sources 无域名非 nowcoder.com 的来源`);
+  }
+
   if (/undefined|NaN(?![a-zA-Z])/.test(raw.replace(/undefined/g, (m, o, s2) => (s2.indexOf('scripts-undefined-guard') > -1 ? m : m)))) {
     // 粗查页面明文 undefined/NaN（排除代码示例中的正常出现太复杂，仅提示级）
   }
@@ -220,9 +243,27 @@ for (let depth = 1; depth <= 3; depth++) {
 const unreachable = [...byPath.keys()].filter((p) => !seen.has(p) && p.startsWith('content'));
 if (unreachable.length) err(`超过 3 次点击不可达 ${unreachable.length} 页: ${unreachable.slice(0, 5).join(', ')}...`);
 
+// ---- 6. v2 专项：总点数 / 热点一致性 / trend.html ----
+if (mapPoints.size !== 196) err(`总点数 ${mapPoints.size} ≠ 196`);
+
+const hotTotal = [...mapPoints.values()].filter((p) => p.hot2026).length;
+const trendFile = path.join(SITE, 'trend.html');
+if (!fs.existsSync(trendFile)) {
+  err('缺少 trend.html');
+} else {
+  const s = fs.readFileSync(trendFile, 'utf8');
+  const m = s.match(/data-hot-total="(\d+)"/);
+  if (!m) err('trend.html 缺少热点计数标记（data-hot-total）');
+  else if (parseInt(m[1], 10) !== hotTotal) err(`trend.html 热点数 ${m[1]} ≠ 地图 ${hotTotal}`);
+  if (!s.includes('id="hot-points"')) err('trend.html 缺少「热点知识点」区块');
+  if (!s.includes('id="trend-list"')) err('trend.html 缺少「调研趋势清单」区块');
+  if (!s.includes('截至 2026-09')) err('trend.html 缺少「截至 2026-09」标注');
+}
+
 // ---- 汇总 ----
 console.log('================ 验收结果 ================');
 console.log(`一致性: md=${mdFiles.length} html内容页=${contentHtml.length} 地图=${mapPoints.size}`);
+console.log(`v2: 热点 ${hotTotal} 个 | hot2026/sources 逐点已校验 | trend.html 与地图一致`);
 console.log(`例题: ${quizStats.total} 道 | 题型分布: ${JSON.stringify(quizStats.byType)}`);
 console.log(`code 题实跑: ${codeQuestions.length} 题, 失败用例 ${codeFail}`);
 console.log(`本地链接检查: ${linkCount} 条`);

@@ -3,6 +3,7 @@ id: arch-slo
 title: SLO 与错误预算
 module: 07-微服务与架构设计
 level: L3
+hot2026: false
 oneLiner: 用可度量的可靠性目标与错误预算平衡稳定与迭代
 prerequisites: ["arch-observability"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: SLI、SLO 与错误预算是什么关系？
   points: SLI 是从指标提炼的服务质量度量，SLO 是对其设定的目标值；错误预算等于 1 减 SLO，是允许失败的额度；预算驱动发布节奏、告警与优先级决策
+sources:
+  - name: 美团技术团队（孵化业务快速落地与优化）
+    url: https://tech.meituan.com/2017/06/29/fuhua-haiwai.html
+  - name: 阿里云开发者社区
+    url: https://developer.aliyun.com/article/1739884
 ---
 
 ## 生活类比

@@ -3,6 +3,7 @@ id: arch-ratelimit
 title: 限流算法
 module: 07-微服务与架构设计
 level: L2
+hot2026: false
 oneLiner: 用计数器或令牌桶控制单位时间请求量，保护系统不被压垮
 prerequisites: []
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 令牌桶和漏桶的区别？
   points: 漏桶恒定速率流出、削峰填谷；令牌桶允许突发（桶内积攒的令牌）；限流维度有 IP、用户、接口等
+sources:
+  - name: 腾讯云开发者社区
+    url: https://cloud.tencent.com/developer/article/2442037
+  - name: Sentinel 官方文档
+    url: https://sentinelguard.io/zh-cn/docs/introduction.html
+  - name: 美团技术团队（孵化业务快速落地与优化）
+    url: https://tech.meituan.com/2017/06/29/fuhua-haiwai.html
 ---
 
 ## 生活类比

@@ -3,6 +3,12 @@ id: java-jvm-tuning
 title: JVM 调优与 OOM 排查
 module: 09-Java与Spring
 level: L3
+hot2026: false
+sources:
+  - name: 阿里云开发者社区：2026 大厂后端技术岗笔面试高频 100 题
+    url: https://developer.aliyun.com/article/1735787
+  - name: 牛客网：27届暑期后端高频面试题汇总（字节腾讯美团等）
+    url: https://www.nowcoder.com/discuss/889150185626955776
 oneLiner: 先定位再调参，用数据说话而不是背口诀
 prerequisites: [java-gc, os-oom]
 links:

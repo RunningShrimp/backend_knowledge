@@ -3,6 +3,7 @@ id: db-locks
 title: 数据库锁与死锁排查
 module: 03-数据库与存储
 level: L2
+hot2026: false
 oneLiner: 行锁防止并发改坏数据，死锁靠等待图检测并回滚一方
 prerequisites: [db-isolation]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 线上出现死锁怎么排查与预防？
   points: 死锁日志能看到两个事务各自持有与等待的锁；预防靠统一加锁顺序、缩小事务粒度与持锁时长、用索引精确命中行避免锁扩大；InnoDB 默认开启死锁检测，回滚改动量较小的事务
+sources:
+  - name: JavaGuide：MySQL常见面试题总结
+    url: https://javaguide.cn/database/mysql/mysql-questions-01.html
+  - name: JavaGuide 面试突击版：MySQL 面试题总结
+    url: https://interview.javaguide.cn/database/mysql.html
+  - name: 沉默王二：60 道 MySQL 精选面试题
+    url: https://javabetter.cn/interview/mysql-60.html
 ---
 
 ## 生活类比

@@ -3,6 +3,7 @@ id: sec-hash
 title: 哈希、加盐与密码存储
 module: 08-安全与稳定性
 level: L2
+hot2026: false
 oneLiner: 密码不能明文存，加盐慢哈希让拖库者也难以还原
 prerequisites: []
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 为什么密码要加盐存储？
   points: 防彩虹表与相同密码同哈希；盐应随机且每用户独立；应使用 bcrypt 等慢哈希而非单纯快哈希
+sources:
+  - name: OWASP Password Storage Cheat Sheet（官方速查表）
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - name: GitHub：OWASP CheatSheetSeries 官方仓库
+    url: https://github.com/OWASP/CheatSheetSeries
 ---
 
 ## 生活类比
@@ -55,6 +61,8 @@ interview:
 但单纯的快哈希（如 MD5、SHA-256 直接哈希密码）并不够。攻击者手里有**彩虹表**——预先算好海量常见密码与哈希的对照表，反查秒出结果；更简单的证据是：两个用户的密码哈希一模一样，说明密码大概率就是 123456。于是有了**加盐（Salt）**：为每个用户生成一段随机字符串，与密码拼接后再哈希，库里同时存盐和哈希值。相同密码因盐不同而哈希不同，彩虹表按明文直接反查全部失效，攻击者只能对每个用户单独试。
 
 最后一层是**慢哈希**：bcrypt、scrypt、Argon2 这类专为密码设计的算法，计算时故意消耗几十到几百毫秒。登录一秒内完成没问题，但攻击者离线穷举时，每个候选密码都要付同样的时间成本，暴力破解从「一小时跑完」变成「跑不完」。三者叠加——慢哈希、独立随机盐、参数足够强——才是密码存储的工业标准。
+
+**截至 2026-09**，答案基线还要再升一级：OWASP 密码存储速查表已把 **Argon2id 列为首选算法**，bcrypt 与 PBKDF2 降为备选。因此「为什么不用 MD5 或 SHA-256 存密码」的完整回答是：先答快哈希可被 GPU 与彩虹表批量穷举，再答应改用专为密码设计的慢哈希，并点明当前首选 Argon2id——它内存开销可调、兼顾抗 GPU 与抗侧信道特性；只答 bcrypt 已不是最完整的版本。
 
 ```quiz
 - type: single

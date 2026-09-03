@@ -3,6 +3,12 @@ id: node-typescript
 title: TypeScript 后端实践
 module: 11-Python与Node
 level: L2
+hot2026: false
+sources:
+  - name: "Modules: TypeScript — Node.js 官方文档"
+    url: https://nodejs.org/api/typescript.html
+  - name: Node.js 24.0.0 官方 Release Notes
+    url: https://nodejs.org/en/blog/release/v24.0.0
 oneLiner: 类型在编码期拦住参数错拼与结构不符，运行时仍需校验
 prerequisites: [node-async]
 links:

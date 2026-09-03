@@ -3,6 +3,7 @@ id: dist-idempotent
 title: 幂等设计
 module: 06-分布式系统
 level: L2
+hot2026: false
 oneLiner: 同一请求执行多次与一次效果相同,让重试与重复消息变得安全
 prerequisites: [dist-retry]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 接口非幂等时,工程上有哪些幂等化手段?
   points: 唯一业务键加数据库唯一约束兜底、幂等键去重表记录首次结果、状态机单向流转、前端防抖配合后端校验;核心是先识别操作天然是否幂等,再选层级兜底
+sources:
+  - name: 美团技术团队：资金安全治理之对账体系建设
+    url: https://tech.meituan.com/2018/03/21/balance-accounts.html
+  - name: Javabetter 面渣逆袭：分布式八股
+    url: https://javabetter.cn/sidebar/sanfene/fenbushi.html
 ---
 
 ## 生活类比

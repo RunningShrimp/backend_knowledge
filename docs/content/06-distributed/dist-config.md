@@ -3,6 +3,7 @@ id: dist-config
 title: 配置中心
 module: 06-分布式系统
 level: L2
+hot2026: false
 oneLiner: 把易变配置从代码剥离集中托管,变更秒级推送全网实例生效
 prerequisites: [dist-why]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 配置中心和把配置放本地文件相比,核心优势是什么?
   points: 集中管理一次修改全网生效、变更实时推送无需重启、支持灰度与一键回滚、有审计与权限;同时要用本地快照兜底,避免配置中心自身成为单点
+sources:
+  - name: JavaGuide：2026 最新分布式系统面试题总结
+    url: https://javaguide.cn/distributed-system/distributed-system-interview-questions.html
+  - name: 掘金：【微服务&分布式】八股总结
+    url: https://juejin.cn/post/7399985797539758090
 ---
 
 ## 生活类比

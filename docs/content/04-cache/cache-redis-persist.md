@@ -3,6 +3,7 @@ id: cache-redis-persist
 title: RDB 与 AOF 持久化
 module: 04-缓存
 level: L2
+hot2026: false
 oneLiner: 以 Redis 为例：RDB 定期快照恢复快，AOF 追加命令更少丢数据
 prerequisites: [cache-redis-data]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: RDB 和 AOF 的原理与取舍是什么？
   points: RDB 是某时刻的全量二进制快照，文件小恢复快，但两次快照间的数据会丢；AOF 追加记录每条写命令，按刷盘策略最多丢约一秒，文件大恢复慢并需重写压缩；生产常见两者同开，AOF 保数据、RDB 做冷备与快速恢复（以 Redis 为例）
+sources:
+  - name: redis.io：持久化官方文档
+    url: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+  - name: 小林 coding《Redis 常见面试题》
+    url: https://www.xiaolincoding.com/redis/base/redis_interview.html
+  - name: 牛客网：Redis 十大高频面试题详解
+    url: https://www.nowcoder.com/discuss/775780163052236800
 ---
 
 ## 生活类比

@@ -3,6 +3,7 @@ id: sec-release
 title: 灰度发布与回滚
 module: 08-安全与稳定性
 level: L2
+hot2026: false
 oneLiner: 小流量验证再逐步放大，异常一键回滚把损失锁在灰度内
 prerequisites: ["sec-graceful"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 灰度发布怎么做？与蓝绿发布有什么区别？
   points: 按用户或比例逐步放量并观察核心指标；蓝绿是双环境整批切换、回滚快但成本翻倍；金丝雀小流量先行，配合指标门禁与一键回滚
+sources:
+  - name: 阿里云开发者：分布式全链路灰度发布的探索与实践
+    url: https://developer.aliyun.com/article/781121
+  - name: 阿里云：企业级高可用架构解决方案
+    url: https://developer.aliyun.com/solution/ehasl/index
 ---
 
 ## 生活类比

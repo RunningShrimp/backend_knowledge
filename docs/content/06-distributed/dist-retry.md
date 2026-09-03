@@ -3,6 +3,7 @@ id: dist-retry
 title: 超时、重试与退避
 module: 06-分布式系统
 level: L2
+hot2026: false
 oneLiner: 网络只有不确定没有失败,用超时切割等待,退避加抖动对冲抖动
 prerequisites: [dist-rpc]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 为什么重试要加指数退避和随机抖动?
   points: 下游故障时固定间隔重试会让请求量成倍放大形成重试风暴;指数退避逐次拉长间隔给下游喘息,随机抖动打散重试时刻避免调用方同步踩踏;同时必须设次数上限并只重试幂等操作
+sources:
+  - name: JavaGuide：2026 最新分布式系统面试题总结
+    url: https://javaguide.cn/distributed-system/distributed-system-interview-questions.html
+  - name: Javabetter 面渣逆袭：分布式八股
+    url: https://javabetter.cn/sidebar/sanfene/fenbushi.html
 ---
 
 ## 生活类比

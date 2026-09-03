@@ -3,6 +3,7 @@ id: net-routing
 title: 路由与转发
 module: 01-计算机网络
 level: L2
+hot2026: false
 oneLiner: 路由器按最长前缀匹配查表逐跳转发，TTL 递减防止数据包绕圈
 prerequisites: [net-ip-basics]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 路由器是如何决定把数据包转发到哪里的？
   points: 路由表记录目的网段与下一跳；多条命中时按最长前缀匹配选最具体的；无匹配走默认路由 0.0.0.0/0；路由可静态配置或由 RIP、OSPF、BGP 动态学习；转发时 TTL 减一并改写链路层地址
+sources:
+  - name: GitHub·CyC2018/CS-Notes
+    url: https://github.com/CyC2018/CS-Notes
+  - name: 牛客网·计算机网络基础常考面试题题库
+    url: https://www.nowcoder.com/ta/review-network
+  - name: 稀土掘金·一文带你掌握计算机网络常见面试题
+    url: https://juejin.cn/post/7644781814766927923
 ---
 
 ## 生活类比

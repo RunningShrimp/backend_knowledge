@@ -3,6 +3,7 @@ id: net-tls
 title: HTTPS 与 TLS 握手
 module: 01-计算机网络
 level: L2
+hot2026: false
 oneLiner: TLS 在 TCP 之上先验身份、商定对称密钥，再全程加密通信
 prerequisites: [net-http-basics, net-tcp-handshake]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: HTTPS 建立连接的过程是怎样的？证书起什么作用？
   points: TCP 握手后进行 TLS 握手；ClientHello 与 ServerHello 交换随机数与加密套件；证书链验证服务器身份防冒充；通过密钥交换算出对称会话密钥；之后用对称加密通信，实现防窃听、防篡改、防冒充
+sources:
+  - name: 牛客网·计算机网络超高频面试题和答案总结
+    url: https://www.nowcoder.com/discuss/928201
+  - name: 稀土掘金·滴滴网络编程专项面经
+    url: https://juejin.cn/post/7676694450111660041
+  - name: Let's Encrypt·即将推出的功能
+    url: https://letsencrypt.org/zh-cn/upcoming-features/
 ---
 
 ## 生活类比
@@ -63,6 +71,8 @@ HTTP 明文传输，同一 WiFi 下的任何人都能看你的请求、甚至改
 一个经典设计值得体会：证书和密钥交换用**非对称加密**（公钥人人可得、私钥只有服务器有），数据传输用**对称加密**（快）。前者解决「怎么把信任建立起来」，后者解决「怎么高效地加密海量数据」，各取所长。
 
 代价也要清楚：TLS 握手多消耗一至两个往返，加解密消耗 CPU；TLS 1.3 把握手压缩到 1-RTT（复用会话时 0-RTT），QUIC 更是把它内置进建连过程——这是后文 UDP 与 QUIC 一课的伏笔。
+
+截至 2026-09 还有一条行业新规：CA/B 论坛已收紧证书有效期上限——2026 年 3 月起为 200 天，后续还将缩至 47 天，证书的签发与续期靠 ACME 自动化完成已成刚需，详见「证书有效期缩短与 ACME 自动化」一课。
 
 ```quiz
 - type: single

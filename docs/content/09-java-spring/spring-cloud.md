@@ -3,6 +3,12 @@ id: spring-cloud
 title: Spring Cloud 微服务落地
 module: 09-Java与Spring
 level: L3
+hot2026: false
+sources:
+  - name: Spring 官方博客：Spring Boot 4.0.0 available now（2025-11-20）
+    url: https://spring.io/blog/2025/11/20/spring-boot-4-0-0-available-now
+  - name: spring.io：Spring Boot 项目页（官方项目矩阵）
+    url: https://spring.io/projects/spring-boot
 oneLiner: 注册、网关、熔断、配置全家桶拼装微服务地基
 prerequisites: [spring-ioc, arch-registry]
 links:
@@ -63,6 +69,8 @@ interview:
 组件地图按一次请求的旅程走一遍：服务启动时向**注册中心**（Nacos、Consul、Eureka）上报地址，消费方拉取实例列表——注册发现的通用原理见 arch 域「服务注册与发现」，此处不展开；调用侧用 **OpenFeign** 把远程调用写成接口方法，**LoadBalancer** 在实例列表里挑一个；为防雪崩配置**熔断降级**（Resilience4j CircuitBreaker，思想见 arch 域「熔断、降级与舱壁隔离」）；外部流量统一走**网关**做路由、鉴权与限流；**配置中心**动态下发配置；最后用 Micrometer Tracing 与 Zipkin 把一次请求的跨服务轨迹串起来（可观测三支柱见 arch 域）。
 
 要清醒的是：全家桶解决的是「工程效率」，不解决「分布式复杂性」。网络分区、最终一致性、幂等该自己想的还得自己想——**用组件不等于用对了架构**。
+
+截至 2026-09：Spring Boot 4.0 已于 2025-11-20 GA（基于 Spring Framework 7、全量模块化、Jackson 3），2026 年演进到 4.1/4.2，配套的 Spring Cloud 版本列车同步切换，「Boot 3→4 迁移与模块化 starter 拆分」正在成为微服务面试的新问法。
 
 ```quiz
 - type: design

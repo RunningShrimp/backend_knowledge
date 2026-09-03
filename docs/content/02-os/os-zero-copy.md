@@ -3,6 +3,14 @@ id: os-zero-copy
 title: 零拷贝：sendfile 与 mmap
 module: 02-操作系统
 level: L2
+hot2026: false
+sources:
+  - name: JavaGuide：零拷贝详解
+    url: https://javaguide.cn/cs-basics/operating-system/zero-copy.html
+  - name: 阿里云开发者社区：说说 Netty 的零拷贝技术
+    url: https://developer.aliyun.com/article/1532085
+  - name: 美团技术团队：Java NIO 浅析
+    url: https://tech.meituan.com/2016/11/04/nio.html
 oneLiner: 让数据不再在内核态与用户态之间来回搬运的传输优化
 prerequisites: [os-file-io]
 links:

@@ -3,6 +3,7 @@ id: cache-redis-data
 title: Redis 数据结构与场景
 module: 04-缓存
 level: L2
+hot2026: false
 oneLiner: 以 Redis 为例：五种结构对应计数、对象、队列、去重与排行
 prerequisites: [cache-pattern]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: Redis 有哪些常用数据结构？分别适合什么场景？
   points: String 存序列化值或做计数器；Hash 存对象并支持字段级读写；List 做简单队列或最新列表；Set 做去重、标签与共同关注；ZSet 做排行榜与按分数范围查询；选型取决于访问模式而不仅是存储形状（以 Redis 为例）
+sources:
+  - name: 牛客网：Redis 十大高频面试题详解
+    url: https://www.nowcoder.com/discuss/775780163052236800
+  - name: 小林 coding《Redis 常见面试题》
+    url: https://www.xiaolincoding.com/redis/base/redis_interview.html
+  - name: redis.io：What's New in Redis 8.0
+    url: https://redis.io/docs/latest/develop/whats-new/8-0/
 ---
 
 ## 生活类比
@@ -60,6 +68,8 @@ interview:
 选型的关键不是数据「长什么样」，而是**访问模式**。同样是用户资料：只整体读写就用 String 存 JSON；频繁单改某字段、或按字段读取，Hash 更合适。同样是 id 集合：要判存在与去重用 Set；还要按分数排序取前 N 名，就得上 ZSet。结构选错不是不能用，而是把本该常数级或对数级的操作逼成应用层全量读写，性能与正确性（如并发覆盖）双输。
 
 以 Redis 为例还有两条纪律。其一，所有结构都可以叠加过期时间，但同名写操作会覆盖整个 key 的值与 TTL。其二，Redis 的命令在主流部署模式下由单线程执行，INCR 这类命令天然原子，这也是它做计数器与简单限流器备受青睐的原因。
+
+**截至 2026-09**：Redis 8.0（2025-05 GA）已把原 Stack 组件收编进内核——Query Engine、JSON、时序与概率结构随发行版内置，并新增面向相似检索的 Vector set（beta），选型时多数场景不再需要单独安装模块，详见本域新点「Redis 8 与内置查询引擎」（cache-redis8）。
 
 ```quiz
 - type: single

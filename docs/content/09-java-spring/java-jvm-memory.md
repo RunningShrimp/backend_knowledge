@@ -3,6 +3,12 @@ id: java-jvm-memory
 title: JVM 内存区域
 module: 09-Java与Spring
 level: L2
+hot2026: false
+sources:
+  - name: 牛客网：27届暑期后端高频面试题汇总（字节腾讯美团等）
+    url: https://www.nowcoder.com/discuss/889150185626955776
+  - name: 阿里云开发者社区：2026 大厂后端技术岗笔面试高频 100 题
+    url: https://developer.aliyun.com/article/1735787
 oneLiner: 线程私有栈与共享堆分区而治，对象都在堆上分配
 prerequisites: [os-virtual-memory]
 links:

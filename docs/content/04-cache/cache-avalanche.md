@@ -3,6 +3,7 @@ id: cache-avalanche
 title: 缓存雪崩
 module: 04-缓存
 level: L2
+hot2026: false
 oneLiner: 大量 key 同时失效或缓存整体宕机，洪峰压垮数据库
 prerequisites: [cache-pattern]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 缓存雪崩和击穿有什么区别？如何预防雪崩？
   points: 雪崩是大面积 key 同时失效或缓存实例整体不可用，影响大量 key；击穿只是单个热点 key 过期瞬间的并发回源；预防手段有过期时间加随机抖动、多级缓存、缓存集群高可用与预热，以及限流熔断兜底
+sources:
+  - name: 牛客网：腾讯面试缓存穿透、击穿和雪崩
+    url: https://www.nowcoder.com/discuss/757655282469134336
+  - name: 阿里云开发者社区《Redis 缓存穿透和雪崩相关概念》
+    url: https://developer.aliyun.com/article/1098715
+  - name: CSDN《Redis 面试题——缓存雪崩、穿透、击穿问题》
+    url: https://blog.csdn.net/m0_74007708/article/details/137069055
 ---
 
 ## 生活类比

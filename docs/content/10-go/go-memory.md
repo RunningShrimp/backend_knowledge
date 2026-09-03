@@ -3,6 +3,14 @@ id: go-memory
 title: 内存分配与逃逸分析
 module: 10-Go
 level: L2
+hot2026: false
+sources:
+  - name: Golang面试题 - 腾讯云开发者社区
+    url: https://cloud.tencent.com/developer/article/2156354
+  - name: Golang面试核心知识点 - CSDN
+    url: https://bbs.csdn.net/weixin_33416697/article/details/100207517
+  - name: Go 1.24 Release Notes - go.dev
+    url: https://go.dev/doc/go1.24
 oneLiner: 编译器用逃逸分析决定对象放栈还是堆，分层缓存加速分配
 prerequisites: [os-memory-alloc]
 links:
@@ -55,6 +63,8 @@ interview:
 ## 正文讲解
 
 在 C 语言里返回局部变量的指针是经典事故：函数返回后栈帧销毁，指针成了悬垂指针。同样的代码在 Go 里却安然无恙——秘密是逃逸分析（escape analysis）：编译器在编译期分析每个变量的地址会不会"逃出"当前函数，如果会，就把它分配到堆上，生命周期由 GC 接管；如果不会，就留在栈上，函数返回时随栈帧整体作废，连回收的动作都不需要。哪些写法会引发逃逸？最常见的是返回局部变量的指针；把变量赋给 interface 类型或被闭包捕获；以及编译期尺寸过大的对象。排查手段是编译命令 `go build -gcflags=-m`，输出会逐行告诉你哪些变量 moved to heap（此细节以 Go 1.21 编译器行为为准）。逃逸为什么值得在意？因为堆才是 GC 的地盘，逃逸越多，标记扫描越重，分配速率越高 GC 越频繁（详见 Go GC 知识点）。分配器这边同样做了分层设计（与操作系统域内存分配器与内存池的通用思想同源，这里只讲 Go 特有部分）：小对象按 8 字节倍数的尺寸规格分级，每个 P 独享一个 mcache 小缓存，分配完全无锁；mcache 亏空时向按规格分类的 mcentral 批量领取，再不够才由 mheap 向操作系统申请内存页。这条"就近无锁、逐级补货"的流水线，正是 Go 高并发下分配开销依然可控的原因。
+
+截至 2026-09：map 作为最常见的堆分配对象之一，其底层已在 Go 1.24 换用 Swiss Tables 实现，并引入新的内部互斥锁，官方数据显示整体 CPU 开销下降约 2%–3%——「哈希桶 + 渐进式扩容」的旧标准答案已过时，面试作答时需按新实现更新，详见 go-newlang 知识点与 Go 1.24 Release Notes。
 
 ```quiz
 - type: single

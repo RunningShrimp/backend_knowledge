@@ -3,6 +3,12 @@ id: py-asgi
 title: WSGI 到 ASGI 演进
 module: 11-Python与Node
 level: L3
+hot2026: false
+sources:
+  - name: PEP 3333 – Python Web Server Gateway Interface
+    url: https://peps.python.org/pep-3333/
+  - name: ASGI 官方规格站
+    url: https://asgi.readthedocs.io/en/latest/
 oneLiner: WSGI 一请求一同步调用，ASGI 用异步通道支撑长连接与推送
 prerequisites: [py-asyncio, py-framework]
 links:

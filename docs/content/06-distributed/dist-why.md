@@ -3,6 +3,7 @@ id: dist-why
 title: 从单机到分布式
 module: 06-分布式系统
 level: L1
+hot2026: false
 oneLiner: 单机扛不住时把服务与数据摊到多台机器,代价是部分失败与网络复杂性
 prerequisites: []
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 分布式系统解决了什么问题、又引入了什么新问题?
   points: 解决单机的性能、容量与可用性天花板;引入部分失败、网络不可靠、无全局时钟与数据一致性难题
+sources:
+  - name: JavaGuide：2026 最新分布式系统面试题总结
+    url: https://javaguide.cn/distributed-system/distributed-system-interview-questions.html
+  - name: GitHub：awesome-distributed-systems
+    url: https://github.com/theanalyst/awesome-distributed-systems
 ---
 
 ## 生活类比

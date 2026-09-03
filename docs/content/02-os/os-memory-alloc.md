@@ -3,6 +3,14 @@ id: os-memory-alloc
 title: 内存分配器与内存池
 module: 02-操作系统
 level: L2
+hot2026: false
+sources:
+  - name: 掘金：后端面试必看 Linux 高频面试题
+    url: https://juejin.cn/post/7629679767084040243
+  - name: kernel.org：内存管理官方文档
+    url: https://www.kernel.org/doc/html/latest/admin-guide/mm/index.html
+  - name: 小林coding：图解系统
+    url: https://www.xiaolincoding.com/os/
 oneLiner: 用户态的 malloc free 与内存池在内核之上二次管理内存
 prerequisites: [os-virtual-memory]
 links:

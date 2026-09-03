@@ -3,6 +3,12 @@ id: java-gc
 title: 垃圾回收与收集器
 module: 09-Java与Spring
 level: L2
+hot2026: false
+sources:
+  - name: OpenJDK：JEP 363 移除 CMS 收集器（JDK 14）
+    url: https://openjdk.org/jeps/363
+  - name: OpenJDK：JEP 474 ZGC 分代模式默认化（JDK 23）
+    url: https://openjdk.org/jeps/474
 oneLiner: 可达性分析判定生死，分代回收让朝生夕死的对象快速消亡
 prerequisites: [java-jvm-memory]
 links:
@@ -59,6 +65,8 @@ C 语言程序员写完 `malloc` 要记得 `free`；Java 程序员似乎从没�
 有了判定还不够快，于是引入**分代假设**：绝大多数对象朝生夕死，熬过一轮轮回收的对象会活得久。JVM 把堆分成新生代与老年代——新对象在新生代的 Eden 区出生，Eden 满了触发 Minor GC，用复制算法把活对象搬到 Survivor 区；每熬过一次 Minor GC 年龄加一，达到阈值（默认 15）晋升老年代。老年代回收更重，通常伴随更长停顿。
 
 收集器也在演进（版本语境：JDK 8 默认 Parallel 追求吞吐；JDK 9 起 G1 成为默认，把堆划成 Region 争取可预期的停顿；JDK 17/21 时代的 ZGC、Shenandoah 能把停顿压到毫秒级甚至亚毫秒级）。选型的核心是**吞吐与停顿的权衡**。而当 GC 追不上分配速度时，最终就会走向内存耗尽——操作系统层的表现见 os 域「OOM」，Java 层的排查见下一篇「JVM 调优与 OOM 排查」。
+
+截至 2026-09：GC 面试答案基线已更新——CMS 早已于 JDK 14 被移除（JEP 363），「CMS 与 G1 对比」不再是有效答案；分代 ZGC 自 JDK 23 默认开启（JEP 474），JDK 24 更移除了非分代模式（JEP 490），低延迟收集器的默认答案已经换人，详见新篇「分代 ZGC 与 GC 演进」（java-zgc）。
 
 ```quiz
 - type: single

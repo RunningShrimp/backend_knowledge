@@ -3,6 +3,7 @@ id: arch-api-versioning
 title: API 版本与兼容性
 module: 07-微服务与架构设计
 level: L2
+hot2026: false
 oneLiner: 用版本号管理 API 变更，保证老客户端不受破坏
 prerequisites: ["arch-api"]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: API 怎么做版本管理与兼容？
   points: 常见 URI /v1 与 Header 两种版本策略；向后兼容优先（只增不改不删）；不兼容变更走新版本、双跑迁移、公告后下线旧版；内部服务间 API 同样适用
+sources:
+  - name: 博客园
+    url: https://www.cnblogs.com/jzssuanfa/p/21513139
+  - name: 夸智网
+    url: https://www.kuazhi.com/post/716269030.html
 ---
 
 ## 生活类比

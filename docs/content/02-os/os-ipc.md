@@ -3,6 +3,14 @@ id: os-ipc
 title: 进程间通信 IPC
 module: 02-操作系统
 level: L2
+hot2026: false
+sources:
+  - name: 牛客网：【操作系统】面试题汇总
+    url: https://www.nowcoder.com/discuss/825678
+  - name: 掘金：大厂高频面试题之操作系统篇
+    url: https://juejin.cn/post/7093352552917860389
+  - name: JavaGuide：操作系统常见面试题
+    url: https://javaguide.cn/cs-basics/operating-system/operating-system-basic-questions-01.html
 oneLiner: 独立进程之间借内核中转或共享内存交换数据的各种通道
 prerequisites: [os-process-thread]
 links:

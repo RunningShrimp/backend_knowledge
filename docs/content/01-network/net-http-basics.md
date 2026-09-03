@@ -3,6 +3,7 @@ id: net-http-basics
 title: HTTP 报文、方法与状态码
 module: 01-计算机网络
 level: L1
+hot2026: false
 oneLiner: 用统一格式的报文完成请求与响应，方法和状态码约定沟通的语义
 prerequisites: [net-overview]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 常见 HTTP 方法与状态码有哪些？分别表示什么含义？
   points: GET 读、POST 交、PUT 替、DELETE 删；方法有幂等差异；2xx 成功；3xx 重定向；4xx 客户端错误；5xx 服务端错误；HTTP 无状态靠 Cookie 补充
+sources:
+  - name: RFC 9110：HTTP Semantics
+    url: https://www.rfc-editor.org/rfc/rfc9110.html
+  - name: 稀土掘金·计算机网络精选50道面试题
+    url: https://juejin.cn/post/7005108837489311758
+  - name: 牛客网·计算机网络超高频面试题和答案总结
+    url: https://www.nowcoder.com/discuss/928201
 ---
 
 ## 生活类比

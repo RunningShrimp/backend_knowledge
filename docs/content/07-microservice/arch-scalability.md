@@ -3,6 +3,7 @@ id: arch-scalability
 title: 无状态与水平扩展
 module: 07-微服务与架构设计
 level: L3
+hot2026: false
 oneLiner: 把状态移出服务实例，让加机器就能线性提升容量
 prerequisites: ["arch-evolution", "dist-consistent-hash"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 为什么要无状态？怎么做？
   points: 无状态实例可任意增减，配合负载均衡实现水平扩展；Session、本地文件、定时任务等状态外置到 Redis、对象存储与分布式调度；数据层则靠分片与一致性哈希扩展
+sources:
+  - name: CSDN
+    url: https://blog.csdn.net/huzhangka7378/article/details/161360707
+  - name: 腾讯云开发者社区
+    url: https://cloud.tencent.com/developer/article/2442037
 ---
 
 ## 生活类比

@@ -3,6 +3,12 @@ id: py-deploy
 title: Python 部署实践
 module: 11-Python与Node
 level: L2
+hot2026: false
+sources:
+  - name: uv — Astral 官方文档
+    url: https://docs.astral.sh/uv/
+  - name: Django 官方 ASGI 部署指南
+    url: https://docs.djangoproject.com/en/stable/howto/deployment/asgi/
 oneLiner: 虚拟环境锁依赖，应用服务器托管进程，Nginx 在前反代
 prerequisites: [py-asgi]
 links:
@@ -55,6 +61,8 @@ interview:
 「在我机器上明明是好的」——这句话的后端版本，几乎都发生在部署环节。Python 部署的三件套，分别解决三个问题。
 
 第一件是虚拟环境（virtualenv，简称 venv）：项目 A 要 requests 2.28，项目 B 要 2.31，都装进系统全局必然打架。venv 为每个项目建一份独立的包目录，配合 requirements.txt 或 uv 等工具锁定版本，保证任何机器上装出来的依赖完全一致；如今更常见的做法是直接打成容器镜像，本质是把「虚拟环境」连解释器一起锁死。
+
+截至 2026-09：Astral 出品的 uv（Rust 实现）统一了 pip、venv、pyenv 的能力并自带跨平台锁文件 uv.lock，已成为现代 Python 工具链的事实标准——本节的「虚拟环境加锁文件」如今常被一条 uv 命令覆盖。
 
 第二件是应用服务器：flask run 或 python main.py 是开发服务器，单进程、无守护、性能弱，官方文档明确声明不要用于生产。生产上用 Gunicorn（WSGI）或 uvicorn（ASGI）托管应用：master 进程管理多个 worker，worker 挂掉自动拉起。worker 数通常设为 CPU 核数或核数的两倍左右，IO 密集可更多；Gunicorn 还能用 max-requests 让 worker 处理若干请求后定期自杀重生，缓解内存泄漏——注意这只是止血，根因仍要修。
 

@@ -3,6 +3,7 @@ id: cache-local
 title: 本地缓存与分布式缓存
 module: 04-缓存
 level: L1
+hot2026: false
 oneLiner: 进程内缓存最快但各节点不一致，集中式缓存一致但多一跳网络
 prerequisites: [cache-why]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 本地缓存和分布式缓存各自的优缺点是什么？如何选型？
   points: 本地缓存零网络开销、实现简单，但容量受进程限制且多实例间不一致；分布式缓存全局一份、可水平扩容，但多一次网络往返且依赖其可用性；常见做法是本地缓存热点小数据，分布式缓存做全局一致的底座
+sources:
+  - name: 美团技术团队《缓存那些事》
+    url: https://tech.meituan.com/2017/03/17/cache-about.html
+  - name: Spring Framework 官方缓存文档
+    url: https://docs.spring.io/spring-framework/reference/integration/cache/store-configuration.html
+  - name: GitHub：ben-manes/caffeine
+    url: https://github.com/ben-manes/caffeine
 ---
 
 ## 生活类比

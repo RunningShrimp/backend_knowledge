@@ -3,6 +3,7 @@ id: arch-evolution
 title: 从单体到微服务
 module: 07-微服务与架构设计
 level: L1
+hot2026: false
 oneLiner: 系统如何从单块应用演进为按业务拆分的微服务
 prerequisites: []
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 单体和微服务各自的优缺点是什么？
   points: 单体开发、部署、排查都简单，但耦合重、发布风险大、只能整体扩容；微服务独立部署、故障隔离、按需扩容，代价是分布式复杂性与运维成本；架构应随团队与业务规模演进，微服务不是银弹
+sources:
+  - name: 掘金
+    url: https://juejin.cn/post/7539932143432138767
+  - name: Martin Fowler
+    url: https://martinfowler.com/bliki/MonolithFirst.html
+  - name: 夸智网
+    url: https://www.kuazhi.com/post/716269030.html
 ---
 
 ## 生活类比

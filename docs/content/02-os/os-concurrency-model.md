@@ -3,6 +3,14 @@ id: os-concurrency-model
 title: 并发模型选型：线程池、协程与事件循环
 module: 02-操作系统
 level: L3
+hot2026: false
+sources:
+  - name: 牛客网：进程线程协程对比
+    url: https://www.nowcoder.com/discuss/353148753949433856
+  - name: 掘金：硬核揭秘线程与进程的底层原理
+    url: https://juejin.cn/post/7459381630885707810
+  - name: 美团技术团队：Java NIO 浅析
+    url: https://tech.meituan.com/2016/11/04/nio.html
 oneLiner: 用多线程、协程或事件循环组织并发并权衡开销与场景
 prerequisites: [os-io-arch, os-lock]
 links:

@@ -3,6 +3,12 @@ id: go-channel
 title: Channel 与 CSP 模型
 module: 10-Go
 level: L2
+hot2026: false
+sources:
+  - name: 字节后端一面面经 - 牛客网
+    url: https://www.nowcoder.com/discuss/648273029868400640
+  - name: Go Channel 面试题 - golangstar
+    url: https://golangstar.cn/go_series/go_interview/channel_interview.html
 oneLiner: 通过通信共享内存，channel 是 goroutine 之间传值的管道
 prerequisites: [go-goroutine]
 links:

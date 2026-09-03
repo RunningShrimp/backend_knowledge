@@ -3,6 +3,7 @@ id: sec-graceful
 title: 优雅停机与无损发布
 module: 08-安全与稳定性
 level: L2
+hot2026: false
 oneLiner: 先摘流量、再排空在途请求、最后退出进程，发布才无感
 prerequisites: []
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 优雅停机的完整流程是什么？
   points: 收到停机信号后先从注册中心或负载均衡摘除流量、等待在途请求排空、释放连接与资源、超过宽限期强杀兜底；顺序错会放大报错
+sources:
+  - name: 阿里云开发者：分布式全链路灰度发布的探索与实践
+    url: https://developer.aliyun.com/article/781121
+  - name: InfoQ：美团亿级流量系统的质量风险防控和稳定性治理实践
+    url: https://www.infoq.cn/article/ttxf2f9zlrkfqa8xt7nk
 ---
 
 ## 生活类比

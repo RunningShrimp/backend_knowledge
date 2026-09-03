@@ -3,6 +3,12 @@ id: py-asyncio
 title: asyncio 与协程
 module: 11-Python与Node
 level: L2
+hot2026: false
+sources:
+  - name: asyncio — Python 官方文档
+    url: https://docs.python.org/3/library/asyncio.html
+  - name: Python面经 - 牛客网
+    url: https://www.nowcoder.com/feed/main/detail/38645c0fc0644293b888b7befb422311
 oneLiner: 协程在 await 处主动让出，事件循环趁机调度其他任务
 prerequisites: [py-gil, os-io-model]
 links:

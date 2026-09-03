@@ -3,6 +3,12 @@ id: node-deploy
 title: Node 部署与优雅退出
 module: 11-Python与Node
 level: L2
+hot2026: false
+sources:
+  - name: cluster — Node.js 官方文档
+    url: https://nodejs.org/api/cluster.html
+  - name: Node.js 版本生命周期（endoflife.date API）
+    url: https://endoflife.date/api/nodejs.json
 oneLiner: 收到 SIGTERM 先停止接新请求，排空存量后再退出
 prerequisites: [node-cluster, sec-graceful]
 links:

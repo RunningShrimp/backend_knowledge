@@ -3,6 +3,7 @@ id: cache-why
 title: 为什么需要缓存
 module: 04-缓存
 level: L1
+hot2026: false
 oneLiner: 用一层更快的存储挡在数据库前面，拿空间与一致性成本换吞吐
 prerequisites: []
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 为什么要引入缓存？它解决了什么问题、又付出了什么代价？
   points: 数据库读受磁盘 I/O 与连接数限制；缓存用内存级速度承接热点读，降低延迟并保护数据库；代价是多存一份副本带来的不一致风险、失效与淘汰的复杂度以及额外运维成本
+sources:
+  - name: 美团技术团队《缓存那些事》
+    url: https://tech.meituan.com/2017/03/17/cache-about.html
+  - name: 小林 coding《Redis 常见面试题》
+    url: https://www.xiaolincoding.com/redis/base/redis_interview.html
 ---
 
 ## 生活类比

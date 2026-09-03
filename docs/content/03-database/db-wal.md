@@ -3,6 +3,7 @@ id: db-wal
 title: WAL 与崩溃恢复
 module: 03-数据库与存储
 level: L2
+hot2026: false
 oneLiner: 先把变更追加到日志再改数据，崩溃后靠重放日志恢复
 prerequisites: [db-txn]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 为什么先写 redo log 再改数据页？redo log 与 binlog 有什么区别？
   points: 顺序追加日志远快于随机改写数据页，还能把脏页刷新推迟合并；redo log 是 InnoDB 引擎层物理日志保证崩溃恢复，binlog 是服务层逻辑日志用于复制与归档；两者以两阶段提交保持一致
+sources:
+  - name: 小林coding：图解MySQL
+    url: https://www.xiaolincoding.com/mysql/
+  - name: JavaGuide 面试突击版：MySQL 面试题总结
+    url: https://interview.javaguide.cn/database/mysql.html
 ---
 
 ## 生活类比

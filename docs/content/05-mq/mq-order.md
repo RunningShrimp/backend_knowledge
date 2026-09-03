@@ -3,6 +3,14 @@ id: mq-order
 title: 消息顺序性保证
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: 掘金：Kafka 面试题
+    url: https://juejin.cn/post/7566195186750980136
+  - name: JavaGuide：Kafka 常见问题总结
+    url: https://javaguide.cn/high-performance/message-queue/kafka-questions-01.html
+  - name: 牛客网：RocketMQ 之高频面试题大全
+    url: https://www.nowcoder.com/discuss/513579530276167680
 oneLiner: 全局有序代价高，通常按 key 路由到同一分区换取分区内有序
 prerequisites: [mq-partition]
 links:

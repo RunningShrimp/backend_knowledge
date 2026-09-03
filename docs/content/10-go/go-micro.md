@@ -3,6 +3,12 @@ id: go-micro
 title: Go 微服务生态
 module: 10-Go
 level: L3
+hot2026: false
+sources:
+  - name: 字节跳动 Go 微服务性能优化实践 - 火山引擎
+    url: https://developer.volcengine.com/articles/7317093617242210342
+  - name: awesome-go - GitHub
+    url: https://github.com/avelino/awesome-go
 oneLiner: gRPC、etcd、Prometheus 等 Go 系组件撑起云原生主力栈
 prerequisites: [go-http, arch-microservice]
 links:

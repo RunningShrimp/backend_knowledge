@@ -3,6 +3,7 @@ id: dist-gossip
 title: Gossip 协议
 module: 06-分布式系统
 level: L3
+hot2026: false
 oneLiner: 节点随机互传消息如八卦扩散,对数轮次传遍全网,适合大规模成员同步
 prerequisites: [dist-clock]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: Gossip 协议为什么在大规模集群里比中心化注册中心更抗用?
   points: 每轮每节点只与少量随机邻居交换状态,负载均摊无单点,消息量随节点数近似线性而传播轮数仅 O(log N);代价是收敛非即时、有冗余流量,只保证最终一致
+sources:
+  - name: JavaGuide：2026 最新分布式系统面试题总结
+    url: https://javaguide.cn/distributed-system/distributed-system-interview-questions.html
+  - name: 掘金：【微服务&分布式】八股总结
+    url: https://juejin.cn/post/7399985797539758090
 ---
 
 ## 生活类比

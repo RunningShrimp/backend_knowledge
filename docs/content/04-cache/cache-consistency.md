@@ -3,6 +3,7 @@ id: cache-consistency
 title: 缓存与数据库一致性
 module: 04-缓存
 level: L2
+hot2026: false
 oneLiner: 缓存是副本不是真相，先更库再删缓存也有短暂不一致窗口
 prerequisites: [cache-pattern]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 如何保证缓存与数据库的一致性？
   points: 常用先更新数据库再删除缓存的写路径；它只能做到最终一致，存在极小概率的旧值回填窗口；缩小窗口可用延迟双删、订阅 binlog 异步删除，过期时间做最后兜底；强一致字段应绕过缓存直读数据库
+sources:
+  - name: 腾讯云开发者社区《Redis 与 MySQL 双写一致性》
+    url: https://cloud.tencent.com/developer/article/1835316
+  - name: 博客园（疯狂创客圈）《如何保障 MySQL 和 Redis 数据一致性》
+    url: https://www.cnblogs.com/crazymakercircle/p/17171827.html
+  - name: 小林 coding《Redis 常见面试题》
+    url: https://www.xiaolincoding.com/redis/base/redis_interview.html
 ---
 
 ## 生活类比

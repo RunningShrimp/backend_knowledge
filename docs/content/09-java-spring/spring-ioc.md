@@ -3,6 +3,12 @@ id: spring-ioc
 title: IoC 与依赖注入
 module: 09-Java与Spring
 level: L1
+hot2026: false
+sources:
+  - name: 牛客网：2026 Java 后端开发面试真题汇总（含 AI 工程方向）
+    url: https://www.nowcoder.com/discuss/864594486704291840
+  - name: 阿里云开发者社区：2026 大厂后端技术岗笔面试高频 100 题
+    url: https://developer.aliyun.com/article/1735787
 oneLiner: 对象创建与装配的控制权交给容器，业务只声明依赖
 prerequisites: []
 links:

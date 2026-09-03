@@ -3,6 +3,14 @@ id: spring-tx
 title: Spring 事务与失效场景
 module: 09-Java与Spring
 level: L2
+hot2026: false
+sources:
+  - name: HeapDump 性能社区：美团二面 Spring 事务不生效的 15 种场景
+    url: https://heapdump.cn/article/5542790
+  - name: 博客园：京东面试——Spring 事务与 10 种失效场景
+    url: https://www.cnblogs.com/crazymakercircle/p/18580295
+  - name: CSDN：@Transactional 失效的 10 种场景
+    url: https://blog.csdn.net/qq_45038038/article/details/135872315
 oneLiner: 注解事务靠代理开关连接，绕过代理即事务失效
 prerequisites: [spring-bean-lifecycle, db-txn]
 links:

@@ -3,6 +3,7 @@ id: net-dns
 title: DNS：域名如何变成 IP
 module: 01-计算机网络
 level: L1
+hot2026: false
 oneLiner: 通过多级缓存与逐级查询，把域名翻译成机器通信所需的 IP 地址
 prerequisites: [net-overview]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 一次完整的 DNS 解析会经历哪些环节？
   points: 浏览器与操作系统缓存；hosts 文件静态解析；本地 DNS 服务器递归查询；根、顶级域、权威服务器逐级应答；结果按 TTL 缓存
+sources:
+  - name: 稀土掘金·一文带你掌握计算机网络常见面试题
+    url: https://juejin.cn/post/7644781814766927923
+  - name: JavaGuide·计算机网络常见面试题总结
+    url: https://javaguide.cn/cs-basics/network/other-network-questions.html
+  - name: 牛客网·计算机网络基础常考面试题题库
+    url: https://www.nowcoder.com/ta/review-network
 ---
 
 ## 生活类比

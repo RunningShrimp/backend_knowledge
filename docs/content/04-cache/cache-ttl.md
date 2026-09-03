@@ -3,6 +3,7 @@ id: cache-ttl
 title: 过期时间与删除策略
 module: 04-缓存
 level: L1
+hot2026: false
 oneLiner: 给缓存数据设寿命，到期后靠惰性删除与定期删除回收
 prerequisites: [cache-pattern]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 缓存的过期时间是怎么工作的？以 Redis 为例，过期 key 是如何被删除的？
   points: 每个 key 可设 TTL，到期后逻辑上不可见；以 Redis 为例采用惰性删除加定期删除的组合，访问时检查过期、后台周期性抽查清理；key 到期不等于立即释放内存，重复 SET 不带过期参数还会清掉原有 TTL
+sources:
+  - name: 小林 coding《Redis 常见面试题》
+    url: https://www.xiaolincoding.com/redis/base/redis_interview.html
+  - name: 牛客网：Redis 十大高频面试题详解
+    url: https://www.nowcoder.com/discuss/775780163052236800
 ---
 
 ## 生活类比

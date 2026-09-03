@@ -3,6 +3,12 @@ id: go-goroutine
 title: Goroutine 与并发单元
 module: 10-Go
 level: L1
+hot2026: false
+sources:
+  - name: Golang 社招面经集合 - 牛客网
+    url: https://www.nowcoder.com/discuss/842908696819593216
+  - name: Go 语言笔试面试题(并发编程) - 极客兔兔
+    url: https://geektutu.com/post/qa-golang-3.html
 oneLiner: go 关键字启动的轻量协程，由运行时调度，成本远低于线程
 prerequisites: [os-process-thread]
 links:

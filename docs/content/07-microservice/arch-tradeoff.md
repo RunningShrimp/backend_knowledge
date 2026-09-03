@@ -3,6 +3,7 @@ id: arch-tradeoff
 title: 架构权衡与 ADR
 module: 07-微服务与架构设计
 level: L3
+hot2026: false
 oneLiner: 架构没有银弹，用 ADR 记录每个关键决策的取舍
 prerequisites: ["arch-microservice"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 什么是 ADR？架构决策应该怎么做？
   points: ADR 记录背景、候选选项、决策与后果；康威定律指出组织结构影响架构；决策要区分可逆与不可逆，可逆的快速试错，不可逆的充分论证并留档
+sources:
+  - name: Martin Fowler
+    url: https://martinfowler.com/bliki/MonolithFirst.html
+  - name: 掘金
+    url: https://juejin.cn/post/7539932143432138767
 ---
 
 ## 生活类比
@@ -62,6 +68,8 @@ interview:
 架构决策记录（ADR，Architecture Decision Record）就是这样一份轻量文档，通常一页纸，包含四要素：背景（为什么现在要做这个决策）、候选选项（至少两个，被否决的也要写明原因）、决策（选了什么）、后果（这个选择带来哪些收益与代价、什么信号出现时应该重新评估）。它解决的是「半年后没人记得当时为什么这么选」的问题——新人不必考古，复盘时有据可查，推翻旧决策也有明确的出发点。
 
 做决策还有两个实用心法。其一是可逆性分级：可逆的决策（选个消息队列、起个服务名）应当快速试错，不必争论太久；不可逆的决策（数据库分片键、对外 API 契约）才值得反复论证——把争论的火力对准真正昂贵的决定。其二是康威定律（Conway's Law）：系统结构会趋同于组织的沟通结构，五人团队照搬大厂的百人微服务矩阵，通常是灾难的开始。好的架构决策永远把「我们是谁」当作与「业务是什么」同等级的输入。
+
+截至 2026-09：「微服务不是银弹」仍在被反复验证——「Monolith First」回潮，社区广泛讨论 Amazon Prime Video 把微服务/Serverless 架构回退为单体以大幅降本的案例，说明拆与不拆始终要回到团队与业务约束上做权衡，而非追随潮流。
 
 ```quiz
 - type: single

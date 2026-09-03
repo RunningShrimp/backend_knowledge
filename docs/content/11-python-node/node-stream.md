@@ -3,6 +3,12 @@ id: node-stream
 title: Stream 流式处理
 module: 11-Python与Node
 level: L2
+hot2026: false
+sources:
+  - name: stream — Node.js 官方文档
+    url: https://nodejs.org/api/stream.html
+  - name: Buffer — Node.js 官方文档
+    url: https://nodejs.org/api/buffer.html
 oneLiner: 数据分块流动边到边处理，内存占用不随文件大小增长
 prerequisites: [node-loop]
 links:

@@ -3,6 +3,12 @@ id: mq-pushpull
 title: 推模式与拉模式
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: 美团技术团队：消息队列设计精要
+    url: https://tech.meituan.com/2016/07/01/mq-design.html
+  - name: 牛客网：消息队列高频面试题
+    url: https://www.nowcoder.com/discuss/382858431475052544
 oneLiner: 推模式实时但可能压垮消费者，拉模式由消费端控速但有空轮询
 prerequisites: [mq-model]
 links:

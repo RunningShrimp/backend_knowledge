@@ -3,6 +3,14 @@ id: mq-why
 title: 削峰、解耦、异步
 module: 05-消息队列
 level: L1
+hot2026: false
+sources:
+  - name: 牛客网：腾讯面试——大厂必问消息队列场景面试题
+    url: https://www.nowcoder.com/discuss/765502779900162048
+  - name: JavaGuide：2026 消息队列面试题总结
+    url: https://javaguide.cn/high-performance/message-queue/message-queue-interview-questions.html
+  - name: 小林 coding：消息队列面试题
+    url: https://www.xiaolincoding.com/interview/mq.html
 oneLiner: 消息队列用「排队」换取系统的削峰能力、模块解耦与异步提速
 prerequisites: []
 links:

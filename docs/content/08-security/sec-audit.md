@@ -3,6 +3,7 @@ id: sec-audit
 title: 最小权限与安全审计
 module: 08-安全与稳定性
 level: L1
+hot2026: false
 oneLiner: 权限按需最小化分配，操作全留痕让每次变更可追溯
 prerequisites: []
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 什么是最小权限原则？审计日志应该记录什么？
   points: 只授予完成任务所必需的权限并定期回收；审计记录谁、何时、从哪里、对什么、做了什么、结果如何；日志要防篡改并保留足够期限
+sources:
+  - name: 网信办：《中华人民共和国个人信息保护法》全文
+    url: http://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm
+  - name: 掘金：如何解决垂直越权与水平越权问题
+    url: https://juejin.cn/post/7447449185144143909
 ---
 
 ## 生活类比

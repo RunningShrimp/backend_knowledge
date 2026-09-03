@@ -3,6 +3,14 @@ id: mq-cdc
 title: CDC 变更数据捕获
 module: 05-消息队列
 level: L3
+hot2026: false
+sources:
+  - name: Apache Kafka 官方文档
+    url: https://kafka.apache.org/documentation/
+  - name: JavaGuide：Kafka 常见问题总结
+    url: https://javaguide.cn/high-performance/message-queue/kafka-questions-01.html
+  - name: 掘金：Kafka 面试题
+    url: https://juejin.cn/post/7566195186750980136
 oneLiner: CDC 解析数据库日志把行变更投递给下游，是数据同步的底座
 prerequisites: [mq-storage]
 links:

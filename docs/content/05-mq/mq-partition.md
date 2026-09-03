@@ -3,6 +3,16 @@ id: mq-partition
 title: 分区与消费者组
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: JavaGuide：Kafka 常见问题总结
+    url: https://javaguide.cn/high-performance/message-queue/kafka-questions-01.html
+  - name: 掘金：Kafka 面试题
+    url: https://juejin.cn/post/7566195186750980136
+  - name: 李锋镝的博客：深度解析 Kafka Rebalance
+    url: https://www.lifengdi.com/zhong-jian-jian/4548
+  - name: 牛客网：Kafka 高频面试题及参考答案
+    url: https://www.nowcoder.com/discuss/722529748491993088
 oneLiner: 分区是并行的单位，消费者组内每个分区只被一个消费者消费
 prerequisites: [mq-model]
 links:

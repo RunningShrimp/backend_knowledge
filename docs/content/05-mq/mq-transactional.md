@@ -3,6 +3,14 @@ id: mq-transactional
 title: 事务消息与本地消息表
 module: 05-消息队列
 level: L3
+hot2026: false
+sources:
+  - name: 小林 coding：消息队列面试题
+    url: https://www.xiaolincoding.com/interview/mq.html
+  - name: JavaGuide：2026 消息队列面试题总结
+    url: https://javaguide.cn/high-performance/message-queue/message-queue-interview-questions.html
+  - name: JavaBetter：23 道 RocketMQ 八股文
+    url: https://javabetter.cn/sidebar/sanfene/rocketmq.html
 oneLiner: 先落本地消息表或用半消息机制，保证业务与消息同生共死
 prerequisites: [mq-reliable-delivery]
 links:

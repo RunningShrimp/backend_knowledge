@@ -3,6 +3,7 @@ id: arch-gateway
 title: API 网关
 module: 07-微服务与架构设计
 level: L2
+hot2026: false
 oneLiner: 微服务对外的统一入口，集中处理路由、认证与限流
 prerequisites: ["arch-api", "arch-evolution"]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: API 网关的作用是什么？要注意什么？
   points: 统一入口收敛路由、认证、限流、日志与协议适配；好处是客户端简单、横切逻辑集中；注意网关自身要高可用、低延迟，避免把业务逻辑堆进网关形成单点风险
+sources:
+  - name: 夸智网
+    url: https://www.kuazhi.com/post/716269030.html
+  - name: 博客园
+    url: https://www.cnblogs.com/jzssuanfa/p/21513139
+  - name: CSDN
+    url: https://blog.csdn.net/huzhangka7378/article/details/161360707
 ---
 
 ## 生活类比
@@ -58,6 +66,8 @@ interview:
 API 网关（API Gateway）就是解决这一揽子问题的统一入口。所有外部请求先到达网关，由它完成三件典型的事：一是路由转发，按路径或头部规则把请求送到对应服务，客户端只需要认识网关一个地址；二是横切治理，认证、限流、熔断、灰度分流、日志埋点这些「每个服务都需要但没人想重复写」的逻辑集中在网关做一次，以 Spring Cloud Gateway、Nginx、Istio 网关为例都内建了这些能力；三是协议与聚合适配，对内可以把 HTTP 转成内部 RPC，对外可以为移动端提供聚合接口（BFF，Backend for Frontend 模式）。
 
 网关的收益来自「集中」，风险也来自「集中」。它挡在全部流量面前，自己必须是高可用的——通常部署多实例挂在负载均衡后面；它还必须保持轻——一旦业务逻辑涌进网关，网关就会变成变更最频繁、故障影响最大的模块。主流实践给网关的定位是：管「进门」的事，不管「干活」的事。
+
+截至 2026-09：网关的职责清单正在被大模型流量改写。AI 网关把 LLM 流量治理产品化——Higress 于 2026-03 入驻 CNCF，Envoy AI Gateway 发布 1.0 稳定版，Kong AI Gateway 也已成熟，它们在传统路由与鉴权之外新增了 Token 维度限流、多模型路由与 Fallback 降级等新职责，详见本模块新章节「AI 网关：大模型流量基础设施」。
 
 ```quiz
 - type: single

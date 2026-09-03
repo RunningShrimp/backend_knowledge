@@ -3,6 +3,7 @@ id: db-newsql
 title: 分布式事务与 NewSQL
 module: 03-数据库与存储
 level: L3
+hot2026: false
 oneLiner: 用分布式架构同时提供 SQL 强一致与水平扩展能力
 prerequisites: [db-cap]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: NewSQL 如何同时做到 SQL 强一致与水平扩展？
   points: 数据按键自动分片，每个分片多副本用 Raft 或 Paxos 维护强一致；跨分片事务用两阶段提交（如 Percolator 模型）协调；中心化组件分配全局时间戳实现快照隔离；对上层暴露标准 SQL，分片路由对业务透明
+sources:
+  - name: TiDB 官方文档：版本规则
+    url: https://docs.pingcap.com/zh/tidb/stable/versioning/
+  - name: TiDB 官方文档：版本发布时间线
+    url: https://docs.pingcap.com/zh/tidb/stable/release-timeline
 ---
 
 ## 生活类比
@@ -63,6 +69,8 @@ interview:
 三个关键设计支撑这个承诺。第一，**分片自动化**：键空间被切成一个个 Region（区间），写满了自动分裂，节点增减时自动调度，彻底取代人工的分库分表路由。第二，**多副本共识**：每个 Region 三副本，用 Raft 或 Paxos 让多数派确认写入，任一节点宕机不丢数据、不中断服务——副本间是强一致的，不是主从异步复制那种"慢半拍"。第三，**分布式事务**：跨 Region 的修改用两阶段提交（Two-Phase Commit）协调——先向所有参与者询问"能否提交"，全部确认后再统一下达提交；Google Percolator 论文给出了在 KV 之上实现它的经典方案。再配一个中心组件发放全局递增时间戳（如 TiDB 的 TSO），让"快照读"在任何分片上看到的时间线一致，快照隔离由此成立。
 
 代价要说清楚：跨分片事务的延迟明显高于单机事务，中心授时与 Raft 都引入额外跳数，所以 NewSQL 不是万能替代——**强一致要求高、数据量大到单机扛不住的场景才值得上**；小系统硬上属于杀鸡用牛刀。理解了 NewSQL，你也就把本模块的索引、事务、复制、分片、CAP 全部串成了一条线。
+
+截至 2026-09，TiDB 已进入 v8.5 LTS 时代，并把"agentic 负载 + 原生向量搜索 + ACID"作为新定位，开始服务 AI 时代的新负载；把计算与存储拆开部署的云原生形态，详见「云原生数据库与存算分离」一课。
 
 ```quiz
 - type: single

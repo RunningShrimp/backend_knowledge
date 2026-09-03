@@ -3,6 +3,7 @@ id: sec-authz
 title: 授权与 RBAC
 module: 08-安全与稳定性
 level: L1
+hot2026: false
 oneLiner: 授权回答「你能做什么」，RBAC 用角色把人和权限解耦
 prerequisites: ["sec-authn"]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: RBAC 的核心思想是什么？有什么不足？
   points: 用户、角色、权限三层解耦；授权从逐人配置变成给用户分配角色；不足是角色爆炸与细粒度资源控制偏弱
+sources:
+  - name: 掘金：如何解决垂直越权与水平越权问题
+    url: https://juejin.cn/post/7447449185144143909
+  - name: JavaGuide：认证授权常见面试题
+    url: https://interview.javaguide.cn/system-design/authentication-and-authorization-interview-questions.html
 ---
 
 ## 生活类比

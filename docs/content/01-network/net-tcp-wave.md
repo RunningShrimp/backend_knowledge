@@ -3,6 +3,7 @@ id: net-tcp-wave
 title: TCP 四次挥手与 TIME_WAIT
 module: 01-计算机网络
 level: L2
+hot2026: false
 oneLiner: 四次报文各自确认关闭方向，TIME_WAIT 等迷路报文消亡
 prerequisites: [net-tcp-handshake]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 为什么挥手要四次？TIME_WAIT 为什么要等待 2MSL？
   points: 关闭是双向独立的，各需 FIN 与 ACK 一对；被动方可能还有数据要发，ACK 与 FIN 常分开发送；TIME_WAIT 保证最后的 ACK 丢失时可重传，并让旧报文在网络中自然消亡
+sources:
+  - name: 牛客网·TCP 三次握手四次挥手详解
+    url: https://www.nowcoder.com/discuss/353149856103473152
+  - name: 稀土掘金·计算机网络精选50道面试题
+    url: https://juejin.cn/post/7005108837489311758
+  - name: GitHub·CyC2018/CS-Notes
+    url: https://github.com/CyC2018/CS-Notes
 ---
 
 ## 生活类比

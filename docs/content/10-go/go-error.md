@@ -3,6 +3,12 @@ id: go-error
 title: 错误处理与 errors 包
 module: 10-Go
 level: L2
+hot2026: false
+sources:
+  - name: 字节后端一面面经 - 牛客网
+    url: https://www.nowcoder.com/discuss/648273029868400640
+  - name: Golang面试题 - 小林coding
+    url: https://www.xiaolincoding.com/interview/golang.html
 oneLiner: error 是普通返回值，靠包装链携带上下文并可判定根因
 prerequisites: []
 links:

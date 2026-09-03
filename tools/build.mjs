@@ -5,7 +5,7 @@
  * 职责：
  *   1. 解析 docs/knowledge-map.json 与 docs/content 下全部 md（自写 mini-YAML / mini-Markdown）
  *   2. 校验数据一致性（错误非零退出，警告继续）
- *   3. 全量重建 site/：157 个知识点页 + index/path/review/404 + assets + knowledge.js
+ *   3. 全量重建 site/：全部知识点内容页 + index/path/trend/review/404 + assets + knowledge.js
  *
  * 只使用 Node 内置模块，可重复执行，结果确定。
  */
@@ -201,9 +201,32 @@ function parseInlineScalar(s) {
   if (/^-?\d+$/.test(s)) return parseInt(s, 10);
   if (/^-?\d+\.\d+$/.test(s)) return parseFloat(s);
   if ((s.startsWith('"') && s.endsWith('"') && s.length >= 2) || (s.startsWith("'") && s.endsWith("'") && s.length >= 2)) {
-    return s.slice(1, -1);
+    const inner = s.slice(1, -1);
+    // YAML 双引号标量需解码转义序列；单引号无反斜杠转义，原样返回
+    return s.startsWith('"') ? decodeDoubleQuoted(inner) : inner;
   }
   return s;
+}
+
+// YAML 双引号标量的转义解码（\n \t \r \" \\ \/ \0 \b \f \v \uXXXX）；
+// 未知转义保底保留该字符本身（与旧行为兼容）
+function decodeDoubleQuoted(raw) {
+  return raw.replace(/\\(u[0-9a-fA-F]{4}|[\s\S])/g, (m, c) => {
+    if (c.length === 5 && c[0] === 'u') return String.fromCharCode(parseInt(c.slice(1), 16));
+    switch (c) {
+      case 'n': return '\n';
+      case 't': return '\t';
+      case 'r': return '\r';
+      case '0': return '\0';
+      case 'b': return '\b';
+      case 'f': return '\f';
+      case 'v': return '\v';
+      case '"': return '"';
+      case '\\': return '\\';
+      case '/': return '/';
+      default: return c;
+    }
+  });
 }
 
 function parseInlineArray(s) {
@@ -254,7 +277,8 @@ function parseInlineArray(s) {
     while (p < s.length && s[p] !== q) { if (s[p] === '\\') p++; p++; }
     if (p >= s.length) throw new YamlError('行内字符串未闭合: ' + s);
     p++;
-    return s.slice(start + 1, p - 1).replace(/\\(.)/g, '$1');
+    // 与顶层双引号标量一致：解码转义序列（旧实现的朴素去反斜杠会把 \n 破坏成 n）
+    return decodeDoubleQuoted(s.slice(start + 1, p - 1));
   }
   function parseVal() {
     skipWs();
@@ -380,6 +404,9 @@ for (const mod of map.modules) {
     }
   }
 }
+
+// 热点总数（v2：2026 热点知识点）
+const hotTotal = [...mapPoints.values()].filter((x) => x.meta.hot2026 === true).length;
 
 // 模块内扁平顺序（供上一篇/下一篇与拓扑排序）
 function moduleFlatPoints(mod) {
@@ -565,6 +592,34 @@ for (const filePath of walkMd(CONTENT_DIR)) {
   if (!fm.oneLiner) warn(rel, 'frontmatter 缺少 oneLiner');
   if (!fm.interview || !fm.interview.q || !fm.interview.points) warn(rel, 'frontmatter 缺少 interview.q 或 interview.points');
 
+  // ---- v2：hot2026 与 sources ----
+  if (typeof fm.hot2026 !== 'boolean') {
+    err(rel, 'frontmatter hot2026 缺失或非布尔（须为 true/false），实际 ' + JSON.stringify(fm.hot2026 === undefined ? '(缺失)' : fm.hot2026));
+  } else if (fm.hot2026 !== mp.meta.hot2026) {
+    err(rel, 'hot2026 与地图不一致: md=' + fm.hot2026 + ' map=' + mp.meta.hot2026);
+  }
+
+  const sources = Array.isArray(fm.sources) ? fm.sources : [];
+  if (sources.length < 2) {
+    err(rel, 'sources 至少需要 2 条，实际 ' + sources.length + ' 条');
+  } else {
+    let nonNowcoder = 0;
+    sources.forEach((s, i) => {
+      if (!s || typeof s !== 'object') { err(rel, 'sources[' + i + '] 不是对象'); return; }
+      if (!s.name || typeof s.name !== 'string') err(rel, 'sources[' + i + '] 缺少 name');
+      if (!s.url || typeof s.url !== 'string') { err(rel, 'sources[' + i + '] 缺少 url'); return; }
+      let u = null;
+      try { u = new URL(s.url); } catch (e) { /* 非法 URL */ }
+      if (!u || (u.protocol !== 'http:' && u.protocol !== 'https:')) {
+        err(rel, 'sources[' + i + '] URL 非法（须为 http/https 绝对地址）: ' + s.url);
+        return;
+      }
+      const host = u.hostname.toLowerCase();
+      if (host !== 'nowcoder.com' && !host.endsWith('.nowcoder.com')) nonNowcoder++;
+    });
+    if (nonNowcoder === 0) err(rel, 'sources 中没有域名非 nowcoder.com 的来源（至少需要 1 条）');
+  }
+
   parsedFiles.push({
     file: rel,
     dir,
@@ -574,6 +629,8 @@ for (const filePath of walkMd(CONTENT_DIR)) {
     steps: steps.filter((s) => s && s.title && s.desc),
     quiz,
     links: links.filter((l) => l && l.id),
+    hot2026: fm.hot2026 === true,
+    sources: sources.filter((s) => s && typeof s === 'object' && typeof s.name === 'string' && typeof s.url === 'string'),
   });
 }
 
@@ -627,6 +684,8 @@ for (const parsed of parsedFiles) {
     interview: parsed.fm.interview ? { q: parsed.fm.interview.q, points: parsed.fm.interview.points } : null,
     backlinks: backlinks.get(id) || [],
     quizCount: parsed.quiz.length,
+    hot2026: parsed.hot2026,
+    sources: parsed.sources,
     href: pointHref(id),
   };
 }
@@ -650,7 +709,7 @@ const KB_DATA = {
     chapters: mod.chapters.map((ch) => ({
       id: ch.id,
       title: ch.title,
-      points: ch.points.map((pt) => ({ id: pt.id, title: pt.title, level: pt.level, prerequisites: pt.prerequisites || [], estMinutes: pt.estMinutes || 0 })),
+      points: ch.points.map((pt) => ({ id: pt.id, title: pt.title, level: pt.level, prerequisites: pt.prerequisites || [], estMinutes: pt.estMinutes || 0, hot2026: pt.hot2026 === true })),
     })),
   })),
   flat,
@@ -667,7 +726,7 @@ function pageFooter() {
 }
 
 function pageShell({ root, active, total, title, desc, bodyClass, content, scripts, withData }) {
-  const items = [['index.html', '知识地图', 'map'], ['path.html', '学习路径', 'path'], ['review.html', '复习中心', 'review']];
+  const items = [['index.html', '知识地图', 'map'], ['path.html', '学习路径', 'path'], ['trend.html', '2026 趋势', 'trend'], ['review.html', '复习中心', 'review']];
   const nav = items.map(([href, label, key]) =>
     '<a href="' + root + href + '"' + (active === key ? ' class="active" aria-current="page"' : '') + '>' + label + '</a>'
   ).join('');
@@ -747,12 +806,21 @@ for (const parsed of parsedFiles) {
       + String(parsed.fm.interview.points).split('；').filter(Boolean).map((p) => '<li>' + esc(p.trim()) + '</li>').join('') + '</ul></section>'
     : '';
 
+  // v2：参考来源卡（外链一律新窗打开）
+  const sourcesHtml = parsed.sources.length
+    ? '<section class="card src-card"><h2>参考来源</h2><ul class="src-list">'
+      + parsed.sources.map((s) => '<li><a class="src-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(s.name) + '</b><span class="src-url">' + esc(s.url) + '</span></a></li>').join('')
+      + '</ul></section>'
+    : '';
+
   const stepsIntro = renderMarkdown(parsed.sections['动画分镜'] || '');
 
   const content =
     '<nav class="breadcrumb" aria-label="面包屑"><a href="' + root + 'index.html">知识地图</a> / <a href="' + root + 'index.html#mod-' + esc(mod.id) + '">' + esc(mod.name) + '</a> / <span>' + esc(mp.chapter.title) + '</span></nav>\n'
     + '<div class="page-head"><h1>' + esc(mp.meta.title) + '</h1>'
-    + '<div class="head-meta">' + levelBadge(mp.meta.level) + '<span class="chip-plain">约 ' + esc(String(mp.meta.estMinutes)) + ' 分钟</span></div></div>\n'
+    + '<div class="head-meta">' + levelBadge(mp.meta.level)
+    + (parsed.hot2026 ? '<span class="badge badge-hot" title="2026 热点知识点">🔥 2026 热点</span>' : '')
+    + '<span class="chip-plain">约 ' + esc(String(mp.meta.estMinutes)) + ' 分钟</span></div></div>\n'
     + (parsed.fm.oneLiner ? '<section class="card oneliner-card"><p>' + esc(parsed.fm.oneLiner) + '</p></section>' : '')
     + '<section class="card"><h2>生活类比</h2>' + renderMarkdown(parsed.sections['生活类比'] || '') + '</section>\n'
     + '<section class="card"><h2>动画演示</h2>' + stepsIntro
@@ -767,6 +835,7 @@ for (const parsed of parsedFiles) {
     + (!prereqChips && !linkCards && !backChips ? '<p class="muted">暂无关联</p>' : '')
     + '</section>\n'
     + interviewHtml + '\n'
+    + sourcesHtml + '\n'
     + '<nav class="pager" aria-label="上一篇下一篇">'
     + (prev ? '<a class="pager-item prev" href="' + root + pointHref(prev.id) + '"><span>上一篇</span><b>' + esc(prev.title) + '</b></a>' : '<span class="pager-item prev disabled"></span>')
     + (next ? '<a class="pager-item next" href="' + root + pointHref(next.id) + '"><span>下一篇</span><b>' + esc(next.title) + '</b></a>' : '<span class="pager-item next disabled"></span>')
@@ -783,6 +852,8 @@ for (const parsed of parsedFiles) {
     steps: parsed.steps,
     hasCode,
     hasDesign,
+    hot2026: parsed.hot2026,
+    sources: parsed.sources,
   };
 
   const scripts = ['stepper.js'];
@@ -871,7 +942,11 @@ function buildMindmapSvg() {
       + '<title>' + esc(meta.meta.title) + '</title>'
       + '<rect width="' + p.w + '" height="' + p.h + '" rx="8"/>'
       + '<text x="10" y="20">' + esc(truncLabel(meta.meta.title, 13)) + '</text>'
-      + '<text class="mm-node-level" x="' + (p.w - 6) + '" y="20">' + esc(meta.meta.level) + '</text></g>');
+      + '<text class="mm-node-level" x="' + (p.w - 6) + '" y="20">' + esc(meta.meta.level) + '</text>'
+      + (meta.meta.hot2026
+        ? '<circle class="mm-node-hot-dot" cx="' + (p.w - 2) + '" cy="0" r="8"/><text class="mm-node-hot" x="' + (p.w - 2) + '" y="3.5" text-anchor="middle">🔥</text>'
+        : '')
+      + '</g>');
   }
 
   return '<svg id="mindmap-svg" class="mindmap-svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="知识导图">'
@@ -888,7 +963,9 @@ function buildListView() {
     for (const ch of mod.chapters) {
       out.push('<div class="lv-chapter"><div class="lv-chapter-title">' + esc(ch.title) + '</div><ul class="lv-points">');
       for (const pt of ch.points) {
-        out.push('<li><a href="' + pointHref(pt.id) + '"><span class="lv-dot" data-point="' + esc(pt.id) + '"></span><span class="lv-point-title">' + esc(pt.title) + '</span><span class="lv-meta">' + esc(pt.level) + ' · ' + esc(String(pt.estMinutes)) + 'min</span></a></li>');
+        out.push('<li><a href="' + pointHref(pt.id) + '"><span class="lv-dot" data-point="' + esc(pt.id) + '"></span><span class="lv-point-title">' + esc(pt.title) + '</span>'
+          + (pt.hot2026 ? '<span class="hot-flag" title="2026 热点">🔥</span>' : '')
+          + '<span class="lv-meta">' + esc(pt.level) + ' · ' + esc(String(pt.estMinutes)) + 'min</span></a></li>');
       }
       out.push('</ul></div>');
     }
@@ -903,6 +980,7 @@ const indexContent =
   + '<div class="stat"><b id="st-total">' + mapPoints.size + '</b><span>总点数</span></div>'
   + '<div class="stat"><b id="st-learned">0</b><span>已学</span></div>'
   + '<div class="stat"><b id="st-due">0</b><span>待复习</span></div>'
+  + '<div class="stat"><b id="st-hot">' + hotTotal + '</b><span>热点</span></div>'
   + '<div class="stat legend"><span class="dot dot-new"></span>未学 <span class="dot dot-learned"></span>已学 <span class="dot dot-due"></span>待复习</div>'
   + '</section>\n'
   + '<section class="domain-progress" id="domain-progress" aria-label="各域进度"></section>\n'
@@ -911,7 +989,7 @@ const indexContent =
   + '<div class="mindmap-toolbar"><button id="mm-fit" class="btn btn-sm" type="button">适配容器</button><button id="mm-reset" class="btn btn-sm" type="button">重置视图</button><span class="muted" id="mm-zoom-label">100%</span><span class="muted hide-sm">滚轮/双指缩放 · 拖拽平移 · 点击节点查看详情</span></div>'
   + '<div class="mindmap-viewport" id="mindmap-viewport">' + buildMindmapSvg() + '</div>'
   + '<div class="mm-pop" id="mm-pop" hidden>'
-  + '<div class="mm-pop-head"><span class="badge" id="mm-pop-level"></span><b id="mm-pop-title"></b></div>'
+  + '<div class="mm-pop-head"><span class="badge" id="mm-pop-level"></span><b id="mm-pop-title"></b><span class="badge badge-hot" id="mm-pop-hot" hidden>🔥 2026 热点</span></div>'
   + '<p id="mm-pop-oneliner" class="muted"></p>'
   + '<div class="mm-pop-actions"><a id="mm-pop-go" class="btn btn-primary btn-sm" href="#">进入学习</a><button id="mm-pop-path" class="btn btn-sm" type="button">依赖路径</button><button id="mm-pop-close" class="btn btn-sm" type="button" aria-label="关闭">✕</button></div>'
   + '</div>'
@@ -924,7 +1002,7 @@ fs.writeFileSync(path.join(SITE, 'index.html'), pageShell({
   withData: true,
   total: mapPoints.size,
   title: '知识地图',
-  desc: '后端知识全景导图：11 个领域、157 个知识点',
+  desc: '后端知识全景导图：' + map.modules.length + ' 个领域、' + mapPoints.size + ' 个知识点',
   bodyClass: 'page-index',
   content: indexContent,
   scripts: ['mindmap.js'],
@@ -967,9 +1045,11 @@ function pathItemHtml(pt, mod, externalPre) {
   const chips = (externalPre || []).map((pid) =>
     '<a class="chip chip-pre" href="' + pointHref(pid) + '" title="先修：' + esc(mapPoints.get(pid).meta.title) + '">先修 · ' + esc(truncLabel(mapPoints.get(pid).meta.title, 10)) + '</a>'
   ).join('');
-  return '<li class="path-item" data-point="' + esc(pt.id) + '" data-minutes="' + (pt.estMinutes || 0) + '">'
+  const hot = pt.hot2026 === true;
+  return '<li class="path-item"' + (hot ? ' data-hot="1"' : '') + ' data-point="' + esc(pt.id) + '" data-minutes="' + (pt.estMinutes || 0) + '">'
     + '<label class="path-check"><input type="checkbox" data-learn-toggle="' + esc(pt.id) + '" aria-label="标记已学：' + esc(pt.title) + '"><span class="checkbox-ui" aria-hidden="true"></span></label>'
     + '<a class="path-link" href="' + pointHref(pt.id) + '">' + levelBadge(pt.level) + '<b>' + esc(pt.title) + '</b></a>'
+    + (hot ? '<span class="hot-flag" title="2026 热点">🔥</span>' : '')
     + chips
     + '<span class="path-min">' + esc(String(pt.estMinutes || 0)) + ' 分钟</span></li>';
 }
@@ -1003,12 +1083,17 @@ for (const mod of languageMods) {
   langSections.push('<details class="path-mod" open><summary><span class="lv-dot" data-mod="' + esc(mod.id) + '"></span><b>' + esc(mod.name) + '</b><span class="muted">' + esc(mod.summary || '') + '</span><span class="lv-count" data-mod-count="' + esc(mod.id) + '">0/' + ordered.length + '</span></summary>' + body + '</details>');
 }
 
+// 路径页热点计数（骨架域 + 语言域，AI 域不在路径页中）
+const pathHotTotal = skeletonMods.concat(languageMods)
+  .reduce((s, m) => s + moduleFlatPoints(m).filter((p) => p.hot2026 === true).length, 0);
+
 const pathContent =
   '<section class="hero"><h1>学习路径</h1><p class="muted">先走完 8 个骨架域打好地基，再任选一条语言线深入</p></section>\n'
   + '<section class="card path-summary"><div class="stat"><b id="path-total-min">' + skeletonMods.reduce((s, m) => s + moduleFlatPoints(m).reduce((a, p) => a + (p.estMinutes || 0), 0), 0) + '</b><span>主线总分钟</span></div>'
   + '<div class="stat"><b id="path-done">0</b><span>已学知识点</span></div>'
   + '<div class="stat"><b id="path-done-min">0</b><span>已学分钟</span></div>'
   + '<div class="path-progress-bar"><div class="bar"><i id="path-bar" style="width:0%"></i></div><span id="path-bar-label" class="muted">0%</span></div></section>\n'
+  + '<div class="path-toolbar"><label class="path-check path-filter"><input type="checkbox" id="path-hot-only"><span class="checkbox-ui" aria-hidden="true"></span><span>只看 2026 热点（' + pathHotTotal + '）</span></label></div>\n'
   + '<h2 class="path-line-title">后端主线（8 个骨架域）</h2>\n' + mainSections.join('\n')
   + '<h2 class="path-line-title">语言专线（任选其一深入）</h2>\n' + langSections.join('\n');
 
@@ -1052,6 +1137,138 @@ fs.writeFileSync(path.join(SITE, 'review.html'), pageShell({
 }));
 
 /* ============================================================
+ * 4.5) 2026 趋势页 site/trend.html
+ *   上半部：hot2026 知识点按域聚合；下半部：docs/research/*.md
+ *   「## 2026 趋势清单」小节。行格式：
+ *   - 趋势名 | 一句话依据 | URL(可多个，；分隔) | 状态(已核验/未直接访问原站)
+ *   第 2/4 列可缺省；解析失败的行跳过并计警告，不阻断构建
+ * ============================================================ */
+
+const RESEARCH_DIR = path.join(DOCS, 'research');
+const TREND_AS_OF = '截至 2026-09';
+const TREND_URL_RE = /https?:\/\/[^\s|；;，，（）"'<>]+/g;
+
+function extractTrendSection(text) {
+  const lines = text.split('\n');
+  let start = -1;
+  for (let k = 0; k < lines.length; k++) {
+    if (/^## *2026 *趋势清单/.test(lines[k].trim())) { start = k + 1; break; }
+  }
+  if (start < 0) return null;
+  const out = [];
+  for (let k = start; k < lines.length; k++) {
+    if (/^## /.test(lines[k].trim())) break;
+    out.push(lines[k]);
+  }
+  return out.join('\n');
+}
+
+function parseTrendItems(sectionText, fileName) {
+  const items = [];
+  for (const rawLine of sectionText.split('\n')) {
+    const t = rawLine.trim();
+    if (!t || !t.startsWith('- ')) continue;
+    const content = t.slice(2).trim();
+    if (/^趋势名\s*\|/.test(content)) continue; // 格式图例行，静默跳过
+    const parts = content.split('|').map((s) => s.trim());
+    const urls = [];
+    const descs = [];
+    let status = '';
+    for (let k = 1; k < parts.length; k++) {
+      const p = parts[k];
+      if (!p) continue;
+      const found = p.match(TREND_URL_RE);
+      if (found && found.length) { for (const u of found) if (urls.indexOf(u) < 0) urls.push(u); continue; }
+      if (/已核验|未直接访问原站/.test(p)) {
+        status = p.replace(/^状态\s*[(（]\s*已核验\s*\/\s*未直接访问原站\s*[)）]\s*[:：]?\s*/, '');
+        continue;
+      }
+      descs.push(p.replace(/^(一句话依据|依据|说明)\s*[:：]\s*/, ''));
+    }
+    if (!parts[0] || urls.length === 0) {
+      warn('docs/research/' + fileName, '趋势清单行无法解析（缺少趋势名或 URL），已跳过: ' + t.slice(0, 60));
+      continue;
+    }
+    items.push({
+      name: parts[0],
+      why: descs.join('；'),
+      urls,
+      status,
+      unverified: /未直接访问原站/.test(status),
+    });
+  }
+  return items;
+}
+
+const trendByModule = [];
+let trendItemCount = 0;
+for (const mod of map.modules) {
+  const rf = path.join(RESEARCH_DIR, mod.name + '.md');
+  if (!fs.existsSync(rf)) { warn('docs/research', '缺少调研文件 ' + mod.name + '.md，趋势页跳过该域'); continue; }
+  const section = extractTrendSection(fs.readFileSync(rf, 'utf8'));
+  if (section === null) { warn('docs/research/' + mod.name + '.md', '未找到「## 2026 趋势清单」小节'); continue; }
+  const items = parseTrendItems(section, mod.name + '.md');
+  trendByModule.push({ mod, items });
+  trendItemCount += items.length;
+}
+
+const hotSections = [];
+for (const mod of map.modules) {
+  const pts = [];
+  for (const ch of mod.chapters) for (const pt of ch.points) if (pt.hot2026 === true) pts.push(pt);
+  if (!pts.length) continue;
+  const cards = pts.map((pt) =>
+    '<a class="trend-card" href="' + pointHref(pt.id) + '">'
+    + '<span class="trend-card-top">' + levelBadge(pt.level) + '<span class="trend-card-min">约 ' + esc(String(pt.estMinutes || 0)) + ' 分钟</span></span>'
+    + '<b>' + esc(pt.title) + '</b>'
+    + '<span class="trend-oneliner">' + esc((flat[pt.id] && flat[pt.id].oneLiner) || '') + '</span>'
+    + '</a>'
+  ).join('');
+  hotSections.push('<section class="card trend-mod"><h3>' + esc(mod.name)
+    + '<span class="badge trend-mod-count">' + pts.length + '</span></h3>'
+    + '<div class="trend-grid">' + cards + '</div></section>');
+}
+
+const trendSections = trendByModule.filter((x) => x.items.length).map(({ mod, items }) =>
+  '<section class="card"><h3>' + esc(mod.name)
+  + '<span class="badge trend-mod-count">' + items.length + '</span></h3><ul class="trend-items">'
+  + items.map((it) =>
+      '<li class="trend-item">'
+      + '<div class="trend-item-head"><b class="trend-name">' + esc(it.name) + '</b>'
+      + (it.status ? '<span class="trend-status' + (it.unverified ? ' unverified' : '') + '">' + esc(it.status) + '</span>' : '')
+      + '</div>'
+      + (it.why ? '<p class="trend-why">' + esc(it.why) + '</p>' : '')
+      + '<span class="trend-urls">' + it.urls.map((u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '</a>').join('') + '</span>'
+      + (it.unverified ? '<span class="trend-note">注：该条目标注「未直接访问原站」，依据来自检索摘要或第三方转述，请以原文为准。</span>' : '')
+      + '</li>'
+    ).join('')
+  + '</ul></section>'
+).join('\n');
+
+const trendContent =
+  '<section class="hero"><h1>2026 趋势</h1><p class="muted">2026 热点知识点聚合 · 各域调研趋势清单 · ' + TREND_AS_OF + '</p></section>\n'
+  + '<section class="stats-bar">'
+  + '<div class="stat"><b data-hot-total="' + hotTotal + '">' + hotTotal + '</b><span>热点知识点</span></div>'
+  + '<div class="stat"><b>' + map.modules.length + '</b><span>覆盖领域</span></div>'
+  + '<div class="stat"><b>' + trendItemCount + '</b><span>趋势条目</span></div>'
+  + '</section>\n'
+  + '<h2 id="hot-points" class="trend-section-title">热点知识点（' + hotTotal + '）</h2>\n'
+  + hotSections.join('\n') + '\n'
+  + '<h2 id="trend-list" class="trend-section-title">调研趋势清单（' + TREND_AS_OF + '）</h2>\n'
+  + trendSections + '\n';
+
+fs.writeFileSync(path.join(SITE, 'trend.html'), pageShell({
+  root: './',
+  active: 'trend',
+  total: mapPoints.size,
+  title: '2026 趋势',
+  desc: '2026 热点知识点与各域调研趋势清单（截至 2026-09）',
+  bodyClass: 'page-trend',
+  content: trendContent,
+  scripts: [],
+}));
+
+/* ============================================================
  * 5) 404 回退页
  * ============================================================ */
 
@@ -1087,7 +1304,8 @@ copyDir(ASSETS_SRC, path.join(SITE, 'assets'));
 console.log('构建完成：');
 console.log('  知识点内容页: ' + totalPages + ' 个');
 console.log('  例题总数: ' + totalQuiz + ' 道');
-console.log('  页面: index.html / path.html / review.html / 404.html');
+console.log('  2026 热点: ' + hotTotal + ' 个 / 趋势条目: ' + trendItemCount + ' 条');
+console.log('  页面: index.html / path.html / trend.html / review.html / 404.html');
 console.log('  数据: assets/data/knowledge.js（' + Object.keys(flat).length + ' 个知识点索引, ' + edges.length + ' 条依赖边）');
 console.log('  静态资源: assets/css/style.css + assets/js/*.js');
 if (warnings.length) {

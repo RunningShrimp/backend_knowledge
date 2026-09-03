@@ -3,6 +3,14 @@ id: go-gmp
 title: GMP 调度模型
 module: 10-Go
 level: L3
+hot2026: false
+sources:
+  - name: Golang 社招面经集合 - 牛客网
+    url: https://www.nowcoder.com/discuss/842908696819593216
+  - name: Golang面试题 - 小林coding
+    url: https://www.xiaolincoding.com/interview/golang.html
+  - name: GMP模型 - 深入Go语言之旅
+    url: https://go.cyub.vip/gmp/gmp-model/
 oneLiner: G 是协程任务，M 是内核线程，P 是持有本地队列的调度上下文
 prerequisites: [go-goroutine, os-context-switch]
 links:

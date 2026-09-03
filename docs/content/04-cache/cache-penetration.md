@@ -3,6 +3,7 @@ id: cache-penetration
 title: 缓存穿透
 module: 04-缓存
 level: L2
+hot2026: false
 oneLiner: 查询根本不存在的数据，缓存永远不命中，请求每次打到数据库
 prerequisites: [cache-pattern]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: 缓存穿透和缓存击穿有什么区别？
   points: 穿透是查询根本不存在的数据，缓存与数据库里都没有，每次都回源；击穿是存在的热点 key 过期瞬间的并发回源；穿透靠布隆过滤器与空值缓存拦截，击穿靠互斥重建与逻辑过期化解
+sources:
+  - name: 牛客网：腾讯面试缓存穿透、击穿和雪崩
+    url: https://www.nowcoder.com/discuss/757655282469134336
+  - name: 阿里云开发者社区《Redis 缓存穿透和雪崩相关概念》
+    url: https://developer.aliyun.com/article/1098715
+  - name: 小林 coding《Redis 常见面试题》
+    url: https://www.xiaolincoding.com/redis/base/redis_interview.html
 ---
 
 ## 生活类比

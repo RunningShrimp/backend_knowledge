@@ -3,6 +3,7 @@ id: db-rdbms
 title: 关系模型与 SQL 入门
 module: 03-数据库与存储
 level: L1
+hot2026: false
 oneLiner: 数据组织成行列分明的表，用 SQL 声明你要什么而不是怎么取
 prerequisites: []
 links:
@@ -13,6 +14,15 @@ links:
 interview:
   q: 主键和唯一索引有什么区别？外键为什么在生产中常被禁用？
   points: 主键唯一且非空，一张表只能有一个；唯一索引允许 NULL 且可建多个；外键带来锁开销与级联风险，互联网公司多在应用层保证引用关系
+sources:
+  - name: 小林coding：图解MySQL
+    url: https://www.xiaolincoding.com/mysql/
+  - name: JavaGuide：MySQL常见面试题总结
+    url: https://javaguide.cn/database/mysql/mysql-questions-01.html
+  - name: MySQL 8.4 Reference Manual（官方）
+    url: https://dev.mysql.com/doc/refman/8.4/en/
+  - name: PostgreSQL 18 官方新闻稿（中文）
+    url: https://www.postgresql.org/about/press/presskit18/zh/
 ---
 
 ## 生活类比
@@ -57,6 +67,8 @@ interview:
 它把数据放进一张张二维表：列定义字段名和类型（比如金额必须是数字，填汉字直接报错），行是一条条记录，主键保证每行能被唯一标识、不会出现两条一模一样的记录。SQL（Structured Query Language，结构化查询语言）是操作这些表的标准语言，它最特别的地方在于**声明式**——你只说"我要什么"（给我年龄大于 18 的学生的姓名），而"怎么一步步取"由数据库的优化器决定。这与普通编程语言"一步一步教机器做"的思路完全不同，也是为什么后面要专门学执行计划：优化器偶尔会"想错"。
 
 以 MySQL/InnoDB 为例，表数据本身就按主键组织成一棵 B+ 树，按主键查找天然高效——这正是下一节索引话题的入口。而当多条 SQL 需要"要么全成功、要么全失败"时，就轮到事务登场了。
+
+截至 2026-09，版本选型本身成了面试的新问法：MySQL 已进入 8.4 LTS 时代（8.0 已于 2026-04 结束标准维护），PostgreSQL 18 也已发布，带来异步 I/O、UUIDv7 等新能力——回答"你们项目用什么版本、为什么"时，要能跟上这个节奏。
 
 ```quiz
 - type: single

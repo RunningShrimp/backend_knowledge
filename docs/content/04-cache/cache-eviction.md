@@ -3,6 +3,7 @@ id: cache-eviction
 title: LRU、LFU 与 FIFO 淘汰
 module: 04-缓存
 level: L2
+hot2026: false
 oneLiner: 内存写满后按 LRU、LFU 或 FIFO 策略淘汰旧数据腾空间
 prerequisites: [cache-ttl]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: LRU 和 LFU 有什么区别？以 Redis 为例它用的是哪种？
   points: LRU 淘汰最久未被访问的 key，LFU 淘汰访问频次最低的 key；LRU 实现简单但怕偶发批量扫描污染，LFU 抗扫描但要维护频次与衰减；以 Redis 为例采用近似 LRU（随机采样而非全局排序），4.0 起提供 LFU 模式
+sources:
+  - name: 小林 coding《Redis 常见面试题》
+    url: https://www.xiaolincoding.com/redis/base/redis_interview.html
+  - name: 美团技术团队《缓存那些事》
+    url: https://tech.meituan.com/2017/03/17/cache-about.html
 ---
 
 ## 生活类比

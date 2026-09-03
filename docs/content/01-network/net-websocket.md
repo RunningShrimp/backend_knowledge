@@ -3,6 +3,7 @@ id: net-websocket
 title: WebSocket 与服务端推送
 module: 01-计算机网络
 level: L2
+hot2026: false
 oneLiner: 借一次 HTTP 升级握手获得全双工长连接，双方可随时互发消息
 prerequisites: [net-http-basics]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: WebSocket 与 HTTP 轮询有什么区别？连接是如何建立的？
   points: HTTP 请求响应模型服务器不能主动推送；短轮询延迟高且大量空请求，长轮询挂住请求开销仍大；WebSocket 借带 Upgrade 头的 HTTP 请求握手，服务器回 101 后切换协议；此后全双工收发帧并用心跳保活
+sources:
+  - name: RFC 6455：WebSocket Protocol
+    url: https://www.rfc-editor.org/rfc/rfc6455.html
+  - name: JavaGuide·计算机网络常见面试题总结
+    url: https://javaguide.cn/cs-basics/network/other-network-questions.html
+  - name: 美团技术团队·消息投递服务 Pike 的演进
+    url: https://tech.meituan.com/2021/07/22/Pike-2.0.html
 ---
 
 ## 生活类比

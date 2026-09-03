@@ -3,6 +3,18 @@ id: mq-selection
 title: 消息队列选型
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: 博客园（面渣逆袭作者）：美团面试——对比分析 RocketMQ/Kafka/RabbitMQ
+    url: https://www.cnblogs.com/crazymakercircle/p/18867144
+  - name: 小林 coding：消息队列面试题
+    url: https://www.xiaolincoding.com/interview/mq.html
+  - name: 阿里巴巴中间件：RocketMQ 5.0 存储计算分离新思路
+    url: https://www.cnblogs.com/aliware/p/16322735.html
+  - name: Pulsar 官方文档：架构概念
+    url: https://pulsar.apache.org/docs/concepts-architecture-overview/
+  - name: 牛客网：RocketMQ 之高频面试题大全
+    url: https://www.nowcoder.com/discuss/513579530276167680
 oneLiner: 选型在吞吐、延迟、顺序、事务、堆积与运维成本之间做权衡
 prerequisites: [mq-model]
 links:
@@ -52,6 +64,8 @@ interview:
 实践中容易犯两个错误。一是**只看参数表**：官方宣称的百万级吞吐是在特定集群、特定消息体大小下测的，你的场景必须自己压测。二是**只看当下**：今天只要转发日志，明天要加上订单超时关单，选型时就要把两三年内的功能演进考虑进去。
 
 选型结论通常不唯一，能自圆其说、有压测数据支撑、且团队能驾驭的，就是好选型。
+
+**截至 2026-09**：RocketMQ 5.x 的无状态 Proxy 与存算分离、Pulsar 的分层存储（Broker 无状态加 BookKeeper 分层持久化）已成为选型对照表里的新维度——云原生弹性与存算解耦能力开始和吞吐、延迟一起进入选型权衡。
 
 ```quiz
 - type: single

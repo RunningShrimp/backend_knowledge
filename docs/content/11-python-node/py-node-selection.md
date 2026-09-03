@@ -3,6 +3,12 @@ id: py-node-selection
 title: 后端语言选型
 module: 11-Python与Node
 level: L3
+hot2026: false
+sources:
+  - name: 美团技术团队：复杂环境下落地 Service Mesh 的挑战与实践
+    url: https://tech.meituan.com/2020/12/03/Service-Mesh-in-meituan.html
+  - name: Python面经 - 牛客网
+    url: https://www.nowcoder.com/feed/main/detail/38645c0fc0644293b888b7befb422311
 oneLiner: 团队、生态与场景决定语言，跑分差距远不如架构差距致命
 prerequisites: [py-gil, node-loop, go-goroutine]
 links:

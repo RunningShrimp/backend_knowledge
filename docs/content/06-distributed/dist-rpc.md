@@ -3,6 +3,7 @@ id: dist-rpc
 title: RPC 远程调用
 module: 06-分布式系统
 level: L2
+hot2026: false
 oneLiner: 把跨网络调用包装得像本地函数,背后是代理桩、序列化与网络传输
 prerequisites: [dist-why]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 本地函数调用和 RPC 最本质的区别是什么?
   points: 本地调用要么成功要么抛异常;RPC 有第三种结果——超时后请求结果未知,可能成功可能失败,由此派生出重试、幂等与超时预算等问题
+sources:
+  - name: JavaGuide：2026 最新分布式系统面试题总结
+    url: https://javaguide.cn/distributed-system/distributed-system-interview-questions.html
+  - name: 掘金：【微服务&分布式】八股总结
+    url: https://juejin.cn/post/7399985797539758090
 ---
 
 ## 生活类比

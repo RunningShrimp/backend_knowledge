@@ -3,6 +3,14 @@ id: mq-event-driven
 title: 事件驱动架构与 Saga
 module: 05-消息队列
 level: L3
+hot2026: false
+sources:
+  - name: JavaGuide：2026 消息队列面试题总结
+    url: https://javaguide.cn/high-performance/message-queue/message-queue-interview-questions.html
+  - name: tianpan.co：When Your AI Agent Consumes from Kafka
+    url: https://tianpan.co/blog/2026-04-16-agents-event-driven-architecture-message-queues
+  - name: 美团技术团队：消息队列设计精要
+    url: https://tech.meituan.com/2016/07/01/mq-design.html
 oneLiner: 事件驱动用事件串联服务，Saga 用本地事务加逆序补偿达成最终一致
 prerequisites: [mq-transactional]
 links:

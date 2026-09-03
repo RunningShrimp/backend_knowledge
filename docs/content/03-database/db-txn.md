@@ -3,6 +3,7 @@ id: db-txn
 title: 事务与 ACID
 module: 03-数据库与存储
 level: L1
+hot2026: false
 oneLiner: 事务把多条 SQL 打包成要么全成、要么全不成的原子单元
 prerequisites: [db-rdbms]
 links:
@@ -13,6 +14,13 @@ links:
 interview:
   q: ACID 分别靠什么机制实现？
   points: 原子性靠 undo log 回滚未完成的修改；持久性靠 redo log 先写日志再刷数据页；隔离性靠锁与 MVCC；一致性是前三者共同达成的结果而非独立机制
+sources:
+  - name: JavaGuide 面试突击版：MySQL 面试题总结
+    url: https://interview.javaguide.cn/database/mysql.html
+  - name: 小林coding：图解MySQL
+    url: https://www.xiaolincoding.com/mysql/
+  - name: 牛客：MySQL高频面试题
+    url: https://www.nowcoder.com/discuss/353159643520245760
 ---
 
 ## 生活类比

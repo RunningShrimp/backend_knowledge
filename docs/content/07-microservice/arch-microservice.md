@@ -3,6 +3,7 @@ id: arch-microservice
 title: 服务拆分与 DDD 入门
 module: 07-微服务与架构设计
 level: L2
+hot2026: false
 oneLiner: 按业务边界拆分服务，用限界上下文划清职责
 prerequisites: ["arch-evolution"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 微服务应该怎么拆？DDD 在其中起什么作用？
   points: 主流做法是按业务能力与限界上下文拆，而不是按技术层拆；DDD 用通用语言对齐业务与技术词汇，用限界上下文划定模型边界；拆分粒度要匹配团队规模，警惕分布式单体
+sources:
+  - name: 掘金
+    url: https://juejin.cn/post/7539932143432138767
+  - name: 夸智网
+    url: https://www.kuazhi.com/post/716269030.html
 ---
 
 ## 生活类比

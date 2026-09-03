@@ -3,6 +3,12 @@ id: node-async
 title: Promise 与 async-await
 module: 11-Python与Node
 level: L2
+hot2026: false
+sources:
+  - name: 面试官：说说你对事件循环的理解 - febobo/web-interview Issue #73
+    url: https://github.com/febobo/web-interview/issues/73
+  - name: Node.js 面试题整理 - 牛客网
+    url: https://www.nowcoder.com/discuss/515670730776772608
 oneLiner: 回调地狱被 Promise 链与 async await 改写成同步风格
 prerequisites: [node-loop]
 links:

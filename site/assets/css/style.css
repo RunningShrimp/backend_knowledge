@@ -724,6 +724,148 @@ details.ref-block summary { cursor: pointer; font-weight: 600; min-height: 44px;
 .activity-cell.empty { background: transparent; }
 .level-dist-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
 
+/* ---------- v2：2026 热点徽标 / 参考来源 / 趋势页 / 路径筛选 ---------- */
+
+/* 火焰热点徽标（标题区 / 弹卡）：单行不换行，移动端不破版 */
+.badge-hot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #ef4444, #f59e0b);
+  color: #fff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 列表视图 / 学习路径内联小火焰 */
+.hot-flag { font-size: 13px; line-height: 1; flex-shrink: 0; }
+
+/* 导图节点右上角火焰角标（SVG，压在节点边角上） */
+.mm-node-hot-dot { fill: var(--amber); stroke: #fff; stroke-width: 1; }
+.mm-node-hot { font-size: 9px; pointer-events: none; }
+
+/* 内容页参考来源卡 */
+.src-list { list-style: none; padding: 0; margin: 0; }
+.src-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--text);
+}
+.src-link b { font-size: 15px; color: var(--primary); word-break: break-word; }
+.src-url {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  word-break: break-all;
+}
+.src-link:hover { border-color: var(--primary); text-decoration: none; }
+
+/* 趋势页 */
+.trend-section-title { font-size: 20px; margin: 24px 0 4px; }
+.trend-mod-count {
+  display: inline-block;
+  margin-left: 8px;
+  background: var(--amber-weak);
+  color: #92400e;
+  vertical-align: 2px;
+}
+.trend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.trend-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--text);
+}
+.trend-card b { font-size: 15px; color: var(--primary); word-break: break-word; }
+.trend-card:hover { border-color: var(--primary); text-decoration: none; background: #fff; }
+.trend-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.trend-card-min { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.trend-oneliner { font-size: 13px; color: var(--muted); word-break: break-word; }
+
+.trend-items { list-style: none; padding: 0; margin: 4px 0 0; }
+.trend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px dashed #eef0f4;
+}
+.trend-item:last-child { border-bottom: 0; }
+.trend-item-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.trend-name { font-size: 15px; word-break: break-word; }
+.trend-status {
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 1px 8px;
+  background: var(--green-weak);
+  color: #065f46;
+  white-space: nowrap;
+}
+/* 「未直接访问原站」灰色注释样式 */
+.trend-status.unverified { background: #f3f4f6; color: var(--muted); }
+.trend-why { font-size: 14px; color: #334155; margin: 0; word-break: break-word; }
+.trend-urls { font-size: 12px; word-break: break-all; display: flex; flex-direction: column; }
+.trend-urls a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 0;
+  color: var(--primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.trend-note { font-size: 12px; color: var(--muted); }
+
+/* 学习路径「只看 2026 热点」筛选（复用 path-check 的勾选框外观） */
+.path-toolbar { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; flex-wrap: wrap; }
+.path-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 15px;
+}
+.path-filter input:checked + .checkbox-ui { background: var(--primary); border-color: var(--primary); }
+body.hot-only .path-item:not([data-hot="1"]) { display: none; }
+body.hot-only .path-item[data-hot="1"] { border-bottom: 1px dashed #fde68a; }
+
+/* ---------- v2 响应式补充 ---------- */
+
+@media (max-width: 768px) {
+  /* 顶栏 5 个入口在窄屏换行而非横向滚动 */
+  .site-nav { flex-wrap: wrap; row-gap: 0; }
+}
+
+@media (max-width: 375px) {
+  .site-nav a { padding: 8px 8px; font-size: 14px; }
+  .badge-hot { padding: 2px 8px; font-size: 11px; }
+  .trend-grid { grid-template-columns: 1fr; }
+  .trend-status { white-space: normal; }
+}
+
 /* ---------- 404 ---------- */
 
 .notfound { text-align: center; padding: 60px 20px; }

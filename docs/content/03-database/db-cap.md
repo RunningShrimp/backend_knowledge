@@ -3,6 +3,7 @@ id: db-cap
 title: CAP 与存储选型
 module: 03-数据库与存储
 level: L3
+hot2026: false
 oneLiner: 网络分区不可避免时，只能在一致性与可用性之间取舍
 prerequisites: [db-replication, db-nosql]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 为什么 CAP 三者不可兼得？CP 与 AP 系统的典型代表有哪些？
   points: 分区发生时，拒绝响应是保 C（CP，如 ZooKeeper、HBase），继续响应可能返回旧值是保 A（AP，如 Cassandra、Eureka）；P 不可放弃因为网络分区无法避免；无分区时 C 与 A 可以兼得；BASE（基本可用、软状态、最终一致）是 AP 路线的工程化表达
+sources:
+  - name: 阿里云：PolarDB 产品简介
+    url: https://www.alibabacloud.com/help/zh/polardb/product-introduction
+  - name: TiDB 官方文档：版本规则
+    url: https://docs.pingcap.com/zh/tidb/stable/versioning/
 ---
 
 ## 生活类比

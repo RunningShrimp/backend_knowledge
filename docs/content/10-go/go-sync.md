@@ -3,6 +3,12 @@ id: go-sync
 title: sync 并发原语
 module: 10-Go
 level: L2
+hot2026: false
+sources:
+  - name: 百度二面：Go 并发原语解析 - 牛客网
+    url: https://www.nowcoder.com/discuss/800056972962746368
+  - name: Golang 大厂面试真题 - 稀土掘金
+    url: https://juejin.cn/post/7417846306976874507
 oneLiner: Mutex 等原语为共享内存提供互斥等待与一次性初始化
 prerequisites: [go-goroutine]
 links:

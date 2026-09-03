@@ -3,6 +3,7 @@ id: arch-api
 title: API 设计与 REST
 module: 07-微服务与架构设计
 level: L1
+hot2026: false
 oneLiner: 用资源与 HTTP 方法设计统一、可预测的对外接口
 prerequisites: []
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 什么是 RESTful 风格的 API 设计？
   points: 以资源为中心，URI 用名词表达层级；用 HTTP 方法表达动作语义；用状态码表达结果；接口无状态；统一风格带来可预测性并降低沟通成本
+sources:
+  - name: 夸智网
+    url: https://www.kuazhi.com/post/716269030.html
+  - name: CSDN
+    url: https://blog.csdn.net/huzhangka7378/article/details/161360707
 ---
 
 ## 生活类比

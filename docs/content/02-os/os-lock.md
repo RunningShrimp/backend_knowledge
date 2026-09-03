@@ -3,6 +3,14 @@ id: os-lock
 title: 锁与临界区
 module: 02-操作系统
 level: L1
+hot2026: false
+sources:
+  - name: JavaGuide：操作系统常见面试题
+    url: https://javaguide.cn/cs-basics/operating-system/operating-system-basic-questions-01.html
+  - name: 牛客网：【操作系统】面试题汇总
+    url: https://www.nowcoder.com/discuss/825678
+  - name: 掘金：硬核揭秘线程与进程的底层原理
+    url: https://juejin.cn/post/7459381630885707810
 oneLiner: 保证同一时刻只有一个线程进入共享资源代码区的同步手段
 prerequisites: [os-process-thread]
 links:

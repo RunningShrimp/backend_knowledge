@@ -3,6 +3,7 @@ id: sec-ddos
 title: DDoS 攻击与防护
 module: 08-安全与稳定性
 level: L2
+hot2026: false
 oneLiner: DDoS 用海量请求耗尽带宽或连接，防护靠分层清洗与限流
 prerequisites: []
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: DDoS 攻击分哪几类？防护思路是什么？
   points: 流量型打带宽（UDP 反射放大）、协议型打连接（SYN Flood）、应用型打业务（CC 攻击）；防护靠高防清洗、SYN Cookie、限流验证码与弹性扩容，纵深结合
+sources:
+  - name: Microsoft Learn：Azure DDoS Protection 概述
+    url: https://learn.microsoft.com/zh-cn/azure/ddos-protection/ddos-protection-overview
+  - name: 阿里云：DDoS 防护
+    url: https://www.aliyun.com/product/ddos
 ---
 
 ## 生活类比

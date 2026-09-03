@@ -3,6 +3,7 @@ id: net-tcp-reliable
 title: 重传、滑动窗口与拥塞控制
 module: 01-计算机网络
 level: L2
+hot2026: false
 oneLiner: 序号确认保可靠，滑动窗口提效率，拥塞控制护网络
 prerequisites: [net-tcp-handshake]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: TCP 是如何保证可靠传输的？
   points: 序号与确认应答实现按序去重；超时重传与快速重传兜底丢包；滑动窗口做流量控制；慢启动、拥塞避免、快重传快恢复防止压垮网络
+sources:
+  - name: 美团技术团队·移动网络优化实践 Shark
+    url: https://tech.meituan.com/2017/03/17/shark-sdk.html
+  - name: 牛客网·计算机网络常见面试题总结
+    url: https://www.nowcoder.com/discuss/386115313589383168
+  - name: JavaGuide·计算机网络常见面试题总结
+    url: https://javaguide.cn/cs-basics/network/other-network-questions.html
 ---
 
 ## 生活类比

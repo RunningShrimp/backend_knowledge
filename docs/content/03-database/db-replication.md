@@ -3,6 +3,7 @@ id: db-replication
 title: 主从复制与读写分离
 module: 03-数据库与存储
 level: L1
+hot2026: false
 oneLiner: 主库写 binlog、从库重放，用读写分离分担读压力
 prerequisites: [db-txn]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 主从延迟是怎么产生的？怎么应对？
   points: 从库重放通常是单线程或受大事务拖慢，主库批量提交时从库追不上；应对有写后短时间读主、等待复制位点、半同步复制、监控 Seconds_Behind_Master；复制本身基于 binlog 异步传输
+sources:
+  - name: 小林coding：MySQL面试题
+    url: https://www.xiaolincoding.com/interview/mysql.html
+  - name: JavaGuide：MySQL常见面试题总结
+    url: https://javaguide.cn/database/mysql/mysql-questions-01.html
 ---
 
 ## 生活类比

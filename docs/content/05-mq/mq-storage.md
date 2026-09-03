@@ -3,6 +3,16 @@ id: mq-storage
 title: Kafka 存储原理
 module: 05-消息队列
 level: L2
+hot2026: false
+sources:
+  - name: JavaGuide：Kafka 常见问题总结
+    url: https://javaguide.cn/high-performance/message-queue/kafka-questions-01.html
+  - name: 掘金：Kafka 面试题
+    url: https://juejin.cn/post/7566195186750980136
+  - name: Apache Kafka 4.0.0 发布公告
+    url: https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/
+  - name: 牛客网：Kafka 高频面试题及参考答案
+    url: https://www.nowcoder.com/discuss/722529748491993088
 oneLiner: 顺序追加写日志、页缓存与零拷贝，成就 Kafka 的高吞吐
 prerequisites: [mq-partition]
 links:
@@ -62,6 +72,8 @@ interview:
 配套机制也很务实：日志按大小切成一段段 **segment** 文件，配上**稀疏索引**——不必给每条消息建索引，每隔若干条记一个「位移加文件位置」，查找时先二分索引再顺序扫描一小段，定位又快又省内存。过期数据按时间或大小整段删除，日志压缩（Compact）则为每个 key 只保留最新值。
 
 这套设计的取向很明确：**为吞吐和顺序消费而生**。它不擅长随机删除与原地更新，这正是它与数据库存储引擎分工不同的根源。
+
+**截至 2026-09**：Kafka 4.0（2025-03 发布）起已移除 ZooKeeper 模式、仅支持 KRaft，元数据管理与控制器选举职责已收进 Broker 内部的 Quorum Controller——凡涉及「Kafka 架构里 ZooKeeper 承担什么」的存储与元数据题，标准答案已按此更新，详见新知识点「KRaft：Kafka 去 ZooKeeper 时代」（mq-kraft）。
 
 ```quiz
 - type: single

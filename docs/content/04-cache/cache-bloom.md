@@ -3,6 +3,7 @@ id: cache-bloom
 title: 布隆过滤器
 module: 04-缓存
 level: L2
+hot2026: false
 oneLiner: 位数组加多个哈希，以极小空间回答可能存在或一定不存在
 prerequisites: [cache-penetration]
 links:
@@ -13,6 +14,11 @@ links:
 interview:
   q: 布隆过滤器为什么可能误判？为什么不能删除元素？
   points: 多个元素的哈希位共享同一个位数组，位为 1 只能说明可能存在，位为 0 则一定不存在；误判率随元素增多上升；标准布隆过滤器不支持删除，清零共享位会误伤其他元素，需要删除能力可用计数型等变体
+sources:
+  - name: 阿里云开发者社区《Redis 缓存穿透和雪崩相关概念》
+    url: https://developer.aliyun.com/article/1098715
+  - name: 牛客网：腾讯面试缓存穿透、击穿和雪崩
+    url: https://www.nowcoder.com/discuss/757655282469134336
 ---
 
 ## 生活类比

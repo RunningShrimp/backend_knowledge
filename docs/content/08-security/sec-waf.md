@@ -3,6 +3,7 @@ id: sec-waf
 title: WAF 与反爬虫
 module: 08-安全与稳定性
 level: L2
+hot2026: false
 oneLiner: WAF 在流量进业务前过滤攻击，反爬靠识别限速与分级拦截
 prerequisites: ["sec-owasp"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: WAF 的作用与局限？反爬体系怎么设计？
   points: WAF 按规则过滤常见攻击载荷、有误杀需灰度调参、不能替代代码修复；反爬靠频次统计、设备指纹、验证码与数据分级组合，兼顾体验与合规
+sources:
+  - name: 博客园：常见网络攻击及防御方法总结（XSS、SQL 注入等）
+    url: https://www.cnblogs.com/yuezongke/p/17381914.html
+  - name: 腾讯云开发者：熔断限流实战指南
+    url: https://cloud.tencent.com/developer/article/2611797
 ---
 
 ## 生活类比

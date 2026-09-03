@@ -3,6 +3,7 @@ id: sec-capacity
 title: 容量规划与压测
 module: 08-安全与稳定性
 level: L3
+hot2026: false
 oneLiner: 用峰值流量倒推资源水位，压测验证上限并留出冗余
 prerequisites: ["arch-ratelimit"]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 大促前如何做容量规划？
   points: 从业务指标推峰值 QPS；按单机压测上限与水位目标计算实例数并留冗余；全链路压测找瓶颈；预设限流降级扩容预案
+sources:
+  - name: 阿里云开发者：独家揭秘——阿里怎么做双 11 全链路压测？
+    url: https://developer.aliyun.com/article/723177
+  - name: 阿里云：企业级高可用架构解决方案
+    url: https://developer.aliyun.com/solution/ehasl/index
 ---
 
 ## 生活类比

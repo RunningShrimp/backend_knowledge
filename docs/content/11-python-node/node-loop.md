@@ -3,6 +3,12 @@ id: node-loop
 title: Node 事件循环
 module: 11-Python与Node
 level: L1
+hot2026: false
+sources:
+  - name: Node.js 面试题 - 掘金
+    url: https://juejin.cn/post/7236325900719783995
+  - name: Node.js 面试题整理 - 牛客网
+    url: https://www.nowcoder.com/discuss/515670730776772608
 oneLiner: 单线程事件循环轮流处理回调，IO 交给底层线程池
 prerequisites: []
 links:

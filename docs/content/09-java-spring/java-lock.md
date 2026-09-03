@@ -3,6 +3,12 @@ id: java-lock
 title: synchronized 与 AQS
 module: 09-Java与Spring
 level: L2
+hot2026: false
+sources:
+  - name: 美团技术团队：从 ReentrantLock 的实现看 AQS 的原理及应用
+    url: https://tech.meituan.com/2019/12/05/AQS.html
+  - name: 牛客网：2026 年了，Java 面试还靠纯背八股？
+    url: https://www.nowcoder.com/discuss/919547742072897536
 oneLiner: synchronized 靠锁升级减开销，AQS 用状态加队列实现同步器
 prerequisites: [java-jmm, os-lock]
 links:

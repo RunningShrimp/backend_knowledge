@@ -3,6 +3,14 @@ id: os-virtual-memory
 title: 虚拟内存与地址空间
 module: 02-操作系统
 level: L1
+hot2026: false
+sources:
+  - name: 小林coding：图解系统
+    url: https://www.xiaolincoding.com/os/
+  - name: 掘金：操作系统专题（虚拟内存与局部性原理）
+    url: https://juejin.cn/post/7138018985064267789
+  - name: 掘金：2.5w 字操作系统面试题
+    url: https://juejin.cn/post/6934500044057870350
 oneLiner: 每个进程独享一套假地址，由硬件翻译映射到真实物理内存
 prerequisites: [os-process-thread]
 links:

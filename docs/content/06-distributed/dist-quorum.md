@@ -3,6 +3,7 @@ id: dist-quorum
 title: Quorum 过半机制
 module: 06-分布式系统
 level: L2
+hot2026: false
 oneLiner: 读写都用过半节点,就能容忍少数节点故障且不读到旧数据
 prerequisites: [dist-consistency-model]
 links:
@@ -11,6 +12,11 @@ links:
 interview:
   q: 5 节点集群最多容忍几台故障?
   points: 写入需 3 台确认,因此最多挂 2 台;推而广之 N 台容忍 (N-1)/2 台
+sources:
+  - name: GitHub：etcd-io/etcd
+    url: https://github.com/etcd-io/etcd
+  - name: PingCAP 官方文档：TiDB 最佳实践
+    url: https://docs.pingcap.com/zh/best-practices/tidb-best-practices/
 ---
 
 ## 生活类比

@@ -3,6 +3,16 @@ id: os-io-model
 title: 五种 I/O 模型与 epoll
 module: 02-操作系统
 level: L2
+hot2026: false
+sources:
+  - name: man7.org：epoll(7) 手册页
+    url: https://man7.org/linux/man-pages/man7/epoll.7.html
+  - name: 美团技术团队：Java NIO 浅析
+    url: https://tech.meituan.com/2016/11/04/nio.html
+  - name: JavaGuide：I/O 多路复用详解
+    url: https://javaguide.cn/cs-basics/operating-system/io-multiplexing.html
+  - name: man7.org：io_uring_enter(2) 手册页
+    url: https://man7.org/linux/man-pages/man2/io_uring_enter.2.html
 oneLiner: 从阻塞轮询到事件驱动，一个线程管住成千上万个连接
 prerequisites: [os-file-io]
 links:
@@ -131,6 +141,8 @@ interview:
 epoll 针对性翻新了三处。其一，fd 用 epoll_ctl 注册进内核的红黑树，只注册一次，不用每次调用重传集合；其二，内核在网卡数据到达时通过回调把就绪 fd 挂入就绪链表，事件驱动而非轮询；其三，epoll_wait 只返回就绪列表，活跃连接占比通常很低，扫描成本从「全量」降到「按需」。这就是 epoll 支撑百万长连接的根本原因。第五种异步 I/O（Asynchronous I/O）则更彻底：内核把数据都拷进你的缓冲区之后才通知你，连最后一步搬运都省了，Linux 上的 io_uring 正让它逐渐实用化。
 
 一条记忆主线：前四种在「数据就绪」时通知你，最后的数据拷贝由你自己完成（同步 I/O）；只有异步 I/O 在「数据已就位」时才通知。Redis 单线程模型、Nginx 事件驱动、Netty 的 NIO，底层全是 epoll 这套机制。
+
+> **2026 注记（截至 2026-09）**：高并发网关的 I/O 选型讨论已从 epoll 延伸到 io_uring——它用提交队列（SQ）与完成队列（CQ）两个共享环形缓冲区把「提交请求」和「收割完成」解耦，已从概念走向生产落地。但生产引入仍需权衡内核版本与踩坑案例（社区有 SQPOLL 资源泄漏等翻车实录），存量系统目前仍多以 epoll 为稳妥基线。
 
 ```quiz
 - type: single

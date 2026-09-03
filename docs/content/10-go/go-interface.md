@@ -3,6 +3,12 @@ id: go-interface
 title: 接口与组合
 module: 10-Go
 level: L2
+hot2026: false
+sources:
+  - name: Go语言面试题汇总 - 卡码笔记
+    url: https://notes.kamacoder.com/go/
+  - name: Go 进阶面试题汇总 - golang全栈指南
+    url: https://golangguide.top/golang/%E9%9D%A2%E8%AF%95%E9%A2%98/2.Go%E8%BF%9B%E9%98%B6.html
 oneLiner: 隐式实现的结构化接口，小接口组合构建灵活抽象
 prerequisites: []
 links:

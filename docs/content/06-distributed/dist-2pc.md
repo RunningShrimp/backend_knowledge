@@ -3,6 +3,7 @@ id: dist-2pc
 title: 两阶段提交与 TCC
 module: 06-分布式系统
 level: L3
+hot2026: false
 oneLiner: 先全员预写再统一提交的原子提交协议,及用业务冻结与补偿的 TCC
 prerequisites: [dist-consistency-model]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 2PC 的最大缺陷是什么,TCC 如何规避?
   points: 2PC 在参与者投完 Yes 后被协调者单点阻塞,锁与资源长期占用;TCC 把预留、确认、取消放进业务层,任一步失败都可补偿,不再长时间持有底层锁,但业务侵入大且要防空回滚与悬挂
+sources:
+  - name: 腾讯云开发者社区：分布式系统面试全集通
+    url: https://cloud.tencent.com/developer/article/2587580
+  - name: 掘金：【微服务&分布式】八股总结
+    url: https://juejin.cn/post/7399985797539758090
 ---
 
 ## 生活类比

@@ -3,6 +3,7 @@ id: net-tcp-handshake
 title: TCP 三次握手
 module: 01-计算机网络
 level: L1
+hot2026: false
 oneLiner: 三次报文往来让双方确认彼此收发能力并同步初始序列号
 prerequisites: [net-overview]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 为什么握手是三次而不是两次？
   points: 避免历史连接误建；确认双方收发能力；同步初始序列号
+sources:
+  - name: 牛客网·计算机网络面经话题专区
+    url: https://www.nowcoder.com/creation/subject/c14c7c0c5e1d447a97dca1c9469cec2c
+  - name: 稀土掘金·一文带你掌握计算机网络常见面试题
+    url: https://juejin.cn/post/7644781814766927923
+  - name: GitHub·CyC2018/CS-Notes
+    url: https://github.com/CyC2018/CS-Notes
 ---
 
 ## 生活类比

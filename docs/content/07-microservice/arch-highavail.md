@@ -3,6 +3,7 @@ id: arch-highavail
 title: 高可用设计方法论
 module: 07-微服务与架构设计
 level: L3
+hot2026: false
 oneLiner: 通过冗余、隔离、降级与预案，把故障影响降到可接受
 prerequisites: ["arch-circuit", "db-replication"]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 高可用体系怎么设计？
   points: 消除单点、冗余多副本、故障自动转移；隔离限制爆炸半径；降级预案并定期演练；用可用性几个 9、RPO、RTO 度量，未演练过的预案等于没有预案
+sources:
+  - name: 美团技术团队（服务容错模式）
+    url: https://tech.meituan.com/2016/11/11/service-fault-tolerant-pattern.html
+  - name: 美团技术团队（孵化业务快速落地与优化）
+    url: https://tech.meituan.com/2017/06/29/fuhua-haiwai.html
+  - name: DTStack 技术博客
+    url: https://www.dtstack.com/zh-cn/blogs/bbs-article-12846/
 ---
 
 ## 生活类比

@@ -3,6 +3,7 @@ id: sec-encrypt
 title: 对称与非对称加密
 module: 08-安全与稳定性
 level: L2
+hot2026: false
 oneLiner: 对称快但密钥难分发，非对称解分发却慢，TLS 取两者之长
 prerequisites: ["sec-hash"]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: 对称与非对称加密的区别，HTTPS 如何结合两者？
   points: 对称同一密钥加解密、速度快；非对称公钥加密私钥解密、解决密钥分发；TLS 用非对称完成身份认证与协商，再用对称密钥加密业务数据
+sources:
+  - name: 掘金：高频八股——SSL/TLS 的握手过程
+    url: https://juejin.cn/post/7477133262424195072
+  - name: 博客园：HTTPS、TLS 与加密体系面试总结
+    url: https://www.cnblogs.com/yifeng-coding/p/17031677.html
+  - name: CSDN：对称加密、非对称加密与数字签名
+    url: https://blog.csdn.net/JMW1407/article/details/107550256
 ---
 
 ## 生活类比

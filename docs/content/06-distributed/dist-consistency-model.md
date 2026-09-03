@@ -3,6 +3,7 @@ id: dist-consistency-model
 title: 一致性模型
 module: 06-分布式系统
 level: L2
+hot2026: false
 oneLiner: 强一致、因果一致、最终一致：多副本读写可见性的不同约定
 prerequisites: [dist-why]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: 线性一致和最终一致的区别是什么?各举一个适用场景
   points: 线性一致让多副本表现得像只有一份副本,所有操作有全局唯一顺序,适合账户余额;最终一致允许短暂读到旧值但保证终将一致,适合点赞数、评论等容忍延迟的场景
+sources:
+  - name: 博客园转载美团技术团队：Replication（下）——事务、一致性与共识
+    url: https://www.cnblogs.com/papering/p/16625600.html
+  - name: 小林coding：分布式面试题
+    url: https://www.xiaolincoding.com/interview/cap.html
 ---
 
 ## 生活类比

@@ -3,6 +3,7 @@ id: net-cdn
 title: CDN 内容分发网络
 module: 01-计算机网络
 level: L2
+hot2026: false
 oneLiner: 把内容提前铺到离用户最近的边缘节点，命中就近返回，未命中回源
 prerequisites: [net-dns, net-http-basics]
 links:
@@ -15,6 +16,13 @@ links:
 interview:
   q: CDN 的加速原理是什么？缓存未命中怎么办？
   points: 静态资源复制到各地边缘节点；智能 DNS 把用户解析到就近节点；命中直接返回，未命中回源站取回并缓存；靠 TTL 与主动刷新控制新鲜度；预热可提前铺热资源
+sources:
+  - name: 稀土掘金·CDN 的实现原理
+    url: https://juejin.cn/post/7332836966353092623
+  - name: JavaGuide 面试突击版·高性能系统面试题总结
+    url: https://interview.javaguide.cn/high-performance/high-performance-system-interview-questions.html
+  - name: 稀土掘金·正向代理、反向代理和 CDN 的区别
+    url: https://juejin.cn/post/6844903800365383687
 ---
 
 ## 生活类比

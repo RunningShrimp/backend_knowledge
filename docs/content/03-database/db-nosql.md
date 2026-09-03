@@ -3,6 +3,7 @@ id: db-nosql
 title: NoSQL 家族
 module: 03-数据库与存储
 level: L2
+hot2026: false
 oneLiner: 放弃部分关系约束，换取灵活模型与水平扩展能力
 prerequisites: [db-rdbms]
 links:
@@ -15,6 +16,11 @@ links:
 interview:
   q: KV、文档、宽列、图数据库各自适合什么场景？
   points: KV 适合缓存、会话、配置这类按键访问；文档适合字段多变的画像、内容、订单快照；宽列适合海量写入的时序、日志、消息存储；图适合社交关系、风控图谱等多跳查询；共同点是弱化跨表事务与固定模式，换取扩展性
+sources:
+  - name: MongoDB 8.0 Release Notes（官方中文）
+    url: https://www.mongodb.com/zh-cn/docs/manual/release-notes/8.0
+  - name: 阿里云 PolarDB 数据库内核月报
+    url: http://mysql.taobao.org/monthly/
 ---
 
 ## 生活类比
@@ -63,6 +69,8 @@ interview:
 四个家族对应四种访问模式：**KV 存储**（如 Redis、DynamoDB）把一切简化为按键取值，读写路径极短，是缓存与会话的标配；**文档数据库**（如 MongoDB）存自描述的 JSON 文档，字段可以逐条不同，订单快照、内容管理很贴合；**宽列存储**（如 HBase、Cassandra）按列族组织海量行，写入吞吐极高，扛日志与消息流；**图数据库**（如 Neo4j）把关系当一等公民存点与边，三跳、五跳的关系查询不必像关系库那样反复 JOIN。
 
 代价必须记牢：多数 NoSQL 弱化了跨文档事务与复杂查询，很多默认最终一致。所以选型的正确姿势不是"关系库过时了"，而是**按访问模式分而治之**——交易与强一致场景仍留在关系库，海量、多型、高吞吐的数据交给对应家族，一个系统里多存储共存是常态。
+
+截至 2026-09，这个家族的边界还在松动：MongoDB 8.0 重点打磨了性能（新版 TCMalloc、复制与 reshard 优化），并把向量搜索能力纳入文档数据库——"文档库只管文档"的老印象需要更新。
 
 ```quiz
 - type: single
