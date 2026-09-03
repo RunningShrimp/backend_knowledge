@@ -13,10 +13,10 @@ links:
     reason: 接入第三方 MCP Server 引入新的供应链安全面
 interview:
   q: MCP 是什么？它和 Function Calling 是什么关系？
-  points: MCP 是连接大模型与外部工具、数据源的开放协议，官方规范已迭代至 2025-06-18 版（截至 2026-09）；架构分 Host、Client、Server 三角色；对外暴露工具、资源、提示词三类原语；Function Calling 是模型输出调用意图的模型能力，MCP 把工具做成标准化服务，一个协议层一个能力层；远程 MCP Server 让工具生态跨应用复用
+  points: MCP 是连接大模型与外部工具、数据源的开放协议，官方规范已迭代至 2026-07-28 版（截至 2026-09）；架构分 Host、Client、Server 三角色；对外暴露工具、资源、提示词三类原语；Function Calling 是模型输出调用意图的模型能力，MCP 把工具做成标准化服务，一个协议层一个能力层；远程 MCP Server 让工具生态跨应用复用
 sources:
-  - name: MCP 官方规范（2025-06-18 版）
-    url: https://modelcontextprotocol.io/specification/2025-06-18
+  - name: MCP 官方规范 2026-07-28
+    url: https://modelcontextprotocol.io/specification/2026-07-28
   - name: Anthropic·Model Context Protocol 发布公告
     url: https://www.anthropic.com/news/model-context-protocol
   - name: GitHub·langchain-ai/langchain
@@ -63,7 +63,7 @@ USB-C 接口。早几年每部手机一个专用充电口，换手机换一堆�
 
 ## 正文讲解
 
-Function Calling 解决了「模型会用工具」，但没解决「工具怎么管理」。每个 AI 应用都为自己的工具写一套私有定义：应用 A 接日历写一套，应用 B 再写一套，工具方维护 M 个应用×N 个工具的集成——典型的 M×N 集成噩梦。MCP 的思路是抽出中间层：工具方把能力封装成标准化的 MCP Server，应用方（Host）实现一次 MCP Client，双方按同一协议对话，M×N 塌缩成 M+N。协议由 Anthropic 于 2024 年底开源发布，规范已迭代至 2025-06-18 版（截至 2026-09），支持远程 Server 后各框架（如 LangChain）纷纷提供适配器，已成为大模型连接工具与数据的事实标准（社区观察，InfoQ 2026 趋势报告亦印证）。
+Function Calling 解决了「模型会用工具」，但没解决「工具怎么管理」。每个 AI 应用都为自己的工具写一套私有定义：应用 A 接日历写一套，应用 B 再写一套，工具方维护 M 个应用×N 个工具的集成——典型的 M×N 集成噩梦。MCP 的思路是抽出中间层：工具方把能力封装成标准化的 MCP Server，应用方（Host）实现一次 MCP Client，双方按同一协议对话，M×N 塌缩成 M+N。协议由 Anthropic 于 2024 年底开源发布，规范已迭代至 2026-07-28 版（截至 2026-09），支持远程 Server 后各框架（如 LangChain）纷纷提供适配器，已成为大模型连接工具与数据的事实标准（社区观察，InfoQ 2026 趋势报告亦印证）。
 
 三个角色要分清：**Host** 是用户使用的 AI 应用（如 IDE 助手、聊天客户端）；**Client** 内嵌在 Host 中，与每个 Server 维持一对一连接；**Server** 是暴露能力的轻量服务，可以管一个文件系统、一套数据库或一个 SaaS。Server 对外提供三类原语：**工具（Tools）**，模型可决定调用的函数；**资源（Resources）**，可读取的文件或数据；**提示词（Prompts）**，预置的提示模板。交互流程与 Function Calling 循环同构：initialize 握手协商版本与能力、tools/list 发现工具、模型决策后经 Client 发 tools/call、Server 执行并返回结构化内容。传输上支持本地进程的 stdio 与远程的 HTTP（Streamable HTTP），远程模式让一个团队维护的 Server 服务全公司的 Agent 使用。
 
@@ -82,7 +82,7 @@ Function Calling 解决了「模型会用工具」，但没解决「工具怎么
     选项 A 错：模型仍然要决定「调哪个工具、填什么参数」，MCP 替换的是工具的定义与接入方式，不是模型的决策能力。
     选项 B 对：能力层（模型会调用）与协议层（工具标准化服务化）分工不同，MCP 的交互循环正是建立在工具调用能力之上。
     选项 C 错：MCP 是开放协议，由 Anthropic 开源发布，任何厂商与应用都可以实现。
-    选项 D 错：2025-06-18 版规范已支持远程 MCP Server，可通过 HTTP 访问远程服务。
+    选项 D 错：2026-07-28 版规范已支持远程 MCP Server，可通过 HTTP 访问远程服务。
 - type: scenario
   scenario: |-
     你的团队要给公司内部 AI 助手接入三个能力：查 HR 制度文档、创建日程、查询订单数据库。有同事把一个 GitHub 上星标很高的第三方「全能文件 Server」直接接入了生产 Host，该 Server 申请了整个文件系统的读写权限，两周后发现有内网文档路径被外发。

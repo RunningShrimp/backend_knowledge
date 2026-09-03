@@ -19,8 +19,8 @@ sources:
     url: https://developers.openai.com/api/docs/guides/function-calling
   - name: 牛客网·大模型应用面经合集（字节）
     url: https://www.nowcoder.com/feed/main/detail/0503d45073494879bbe91f5fccd6efbe
-  - name: MCP 官方规范（2025-06-18 版）
-    url: https://modelcontextprotocol.io/specification/2025-06-18
+  - name: MCP 官方规范 2026-07-28
+    url: https://modelcontextprotocol.io/specification/2026-07-28
 ---
 
 ## 生活类比
