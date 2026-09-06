@@ -1,0 +1,26 @@
+# 知识地图 · 后端知识交互式学习站
+
+> 后端知识全景导图：12 个领域、196 个知识点
+
+本站为纯静态中文学习站点，共 184 个页面。以下为内容目录：
+
+## 页面目录
+- [知识地图 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/)
+- [页面不存在 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/404)
+- [CDN 内容分发网络 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-cdn)
+- [DNS：域名如何变成 IP · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-dns)
+- [全局负载均衡与多机房接入 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-gslb)
+- [HTTP 报文、方法与状态码 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-http-basics)
+- [HTTP/1.1、HTTP/2 与 HTTP/3 演进 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-http-versions)
+- [IP 地址与子网 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-ip-basics)
+- [IPv6 过半时代与双栈改造 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-ipv6)
+- [负载均衡：四层与七层 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-lb)
+- [NAT：内网如何访问公网 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-nat)
+- [从输入 URL 到页面显示 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-overview)
+- [路由与转发 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-routing)
+- [TCP 三次握手 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-tcp-handshake)
+- [重传、滑动窗口与拥塞控制 · 后端知识交互式学习站](https://runningshrimp.github.io/backend_knowledge/content/01-network/net-tcp-reliable)
+
+## 相关链接
+- [全部页面列表（站点地图）](https://runningshrimp.github.io/backend_knowledge/sitemap.xml)
+- [GitHub 仓库](https://github.com/RunningShrimp/backend_knowledge)
