@@ -1,6 +1,8 @@
 # 后端知识交互式学习站
 
-面向「已会编程语法、后端零基础」学习者的纯静态交互式学习站：11 个知识域、157 个知识点、459 道可判分例题，覆盖计算机网络、操作系统、数据库、缓存、消息队列、分布式、微服务架构、安全稳定性，以及 Java/Spring、Go、Python/Node 三条语言线。
+[在线学习](https://runningshrimp.github.io/backend_knowledge/)　[全部学习站](https://runningshrimp.github.io/my-navigation/)　[架构师备考](https://runningshrimp.github.io/architect-exam-learning/)
+
+面向「已会编程语法、后端零基础」学习者的纯静态交互式学习站：12 个知识域、196 个知识点、580 道交互例题，覆盖计算机网络、操作系统、数据库、缓存、消息队列、分布式、微服务架构、安全与稳定性、AI 原生后端，以及 Java/Spring、Go、Python/Node 三条语言线。
 
 - **多感官学习**：文字讲解 + SVG 分步动画 + 作答判分 + 生活类比
 - **分级体系**：L1 基础认知 → L2 原理与实战 → L3 架构设计与权衡
@@ -13,7 +15,7 @@
 
 ```bash
 # 方式一（任选其一）
-npx serve site
+npx serve site -l 8080
 # 方式二
 python3 -m http.server 8080 -d site
 ```
@@ -26,34 +28,29 @@ Markdown（`docs/content/`）是内容的**单一事实源**，禁止手改 `sit
 
 ```bash
 node tools/build.mjs     # 全量重建 site/
-node tools/verify.mjs    # 可选：一致性/死链/判题数据验收
+node tools/verify.mjs    # 核对内容、死链和判题数据
 ```
 
-改完任意 `.md` 后执行上面第一条命令即可，页面与内容永不脱节。
+修改课程内容后，先重建站点，再运行校验脚本。
 
-## 三步上线 GitHub Pages
+## 发布到 GitHub Pages
 
-1. **建仓库**：在 GitHub 新建一个空仓库（公开），把本项目推上去：
+源码在 `main`，线上站点从 `gh-pages` 根目录发布。推送源码只触发检查。发布前在仓库根目录运行以下命令。
 
-   ```bash
-   git init
-   git add -A
-   git commit -m "init: 后端知识交互式学习站"
-   git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-   git branch -M main
-   git push -u origin main
-   ```
+```bash
+node tools/build.mjs
+node tools/verify.mjs
+```
 
-2. **开启 Pages**：仓库 **Settings → Pages → Build and deployment → Source 选择 `GitHub Actions`**。
+确认检查通过后，在独立工作区检出最新的 `gh-pages`，将 `site/` 下的内容复制到发布分支的根目录。保留发布分支中的 `.nojekyll` 等配置。检查差异并提交后，推送 `gh-pages`。
 
-3. **完成**：push 到 main 会自动触发 `.github/workflows/pages.yml`——CI 内先执行 `node tools/build.mjs` 从 Markdown 重建站点，再发布 `site/`。一两分钟后访问
-   `https://<你的用户名>.github.io/<仓库名>/`。
+发布后核对线上首页和练习页，并确认 `sitemap.xml`、`robots.txt`、`llms.txt` 和 `sw.js` 均可访问。仅在将 Pages 来源切换为 GitHub Actions 后，才使用手动部署工作流。
 
 ## 目录结构
 
 ```
 ├── docs/
-│   ├── knowledge-map.json        # 知识地图（11 域 / 44 章 / 157 点，含级别与依赖）
+│   ├── knowledge-map.json        # 知识地图（12 域 / 57 章 / 196 点，含级别与依赖）
 │   └── content/<知识域>/<id>.md  # 内容源文件（一知识点一文件）
 ├── tools/
 │   ├── build.mjs                 # 零依赖构建器：md → 全量重建 site/
@@ -66,7 +63,7 @@ node tools/verify.mjs    # 可选：一致性/死链/判题数据验收
 │   ├── path.html                 # L1→L3 分级学习路径（主线 + 3 条语言线）
 │   ├── review.html               # 今日复习 / 错题本 / 学习统计
 │   └── content/<知识域>/<id>.html
-└── .github/workflows/pages.yml   # push 到 main 自动构建并部署
+└── .github/workflows/pages.yml   # 推送时校验，手动运行时可发布
 ```
 
 ## 内容编写规范（速览）
